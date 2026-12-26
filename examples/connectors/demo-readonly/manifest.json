@@ -1,0 +1,10 @@
+{
+  "id": "demo-readonly-sensor",
+  "name": "Demo Read-only Sensor",
+  "version": "0.1.0",
+  "description": "Ejemplo de manifiesto de conector NODO sin acceso a hardware.",
+  "protocol": "simulator",
+  "entrypoint": "connector.py:DemoReadonlySensor",
+  "capabilities": ["telemetry.read"],
+  "permissions": ["telemetry:read"]
+}

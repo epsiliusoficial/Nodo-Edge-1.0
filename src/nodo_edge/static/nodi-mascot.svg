@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Nodi</title>
+  <desc id="desc">Un pequeño compañero de peluche con visor luminoso azul y una campera tecnológica.</desc>
+  <defs>
+    <linearGradient id="fur" x1=".12" y1=".05" x2=".88" y2=".95"><stop stop-color="#fffefa"/><stop offset=".46" stop-color="#e8f0f8"/><stop offset="1" stop-color="#9eacc4"/></linearGradient>
+    <linearGradient id="furLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9d8ec"/></linearGradient>
+    <linearGradient id="hood" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#293f68"/><stop offset=".55" stop-color="#172b4e"/><stop offset="1" stop-color="#0d1b35"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9df9ff"/><stop offset=".48" stop-color="#35c9f4"/><stop offset="1" stop-color="#3979ee"/></linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#17263f"/><stop offset=".55" stop-color="#091525"/><stop offset="1" stop-color="#101d32"/></linearGradient>
+    <radialGradient id="cheek"><stop stop-color="#f4a7b7" stop-opacity=".65"/><stop offset="1" stop-color="#f4a7b7" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .eye-open{transform-box:fill-box;transform-origin:center;animation:nodiBlink 5.8s infinite}
+      .eye-closed{opacity:0;animation:nodiClosed 5.8s infinite}
+      .mascot-float{transform-origin:160px 160px;animation:nodiFloat 5s ease-in-out infinite}
+      @keyframes nodiBlink{0%,45%,49%,100%{opacity:1;transform:scaleY(1)}46.5%,48%{opacity:0;transform:scaleY(.08)}}
+      @keyframes nodiClosed{0%,45%,49%,100%{opacity:0}46.5%,48%{opacity:1}}
+      @keyframes nodiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @media(prefers-reduced-motion:reduce){.eye-open,.eye-closed,.mascot-float{animation:none!important}.eye-open{opacity:1}.eye-closed{opacity:0}}
+    </style>
+  </defs>
+  <ellipse cx="160" cy="293" rx="82" ry="12" fill="#020a18" opacity=".34" filter="url(#shadow)"/>
+  <g class="mascot-float">
+    <!-- Tail and feet are soft silhouettes, not hard geometric blocks. -->
+    <path d="M81 231c-28 7-45 26-38 45 6 17 26 19 44 8 13-8 21-22 29-35l-18-22Z" fill="url(#fur)" stroke="#b8c9df" stroke-width="2"/>
+    <path d="M58 265c12 5 27 1 38-12" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+    <path d="M112 261c-2 17 11 27 29 27 14 0 22-7 23-20l-4-14h-43Z" fill="url(#fur)" stroke="#aabbd2" stroke-width="2"/>
+    <path d="M168 254c-1 17 8 34 26 34 18 0 28-11 26-28l-9-14h-40Z" fill="url(#fur)" stroke="#aabbd2" stroke-width="2"/>
+    <path d="M113 221c-9 16-12 33-2 47 11 15 32 18 50 11 18 9 44 7 57-8 12-14 6-39-4-56l-101 6Z" fill="url(#hood)" stroke="#405d8d" stroke-width="3"/>
+    <path d="M120 226c7 10 21 15 40 15 20 0 34-6 45-16" fill="none" stroke="#5d83bb" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <path d="M138 225c-3 12 5 22 21 22s24-10 21-22" fill="none" stroke="#81eaff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M145 249c0-9 7-15 15-15s15 6 15 15v14h-30Z" fill="#102644" stroke="#4ccff0" stroke-width="2"/>
+    <path d="m160 240 10 6v12l-10 6-10-6v-12Z" fill="none" stroke="url(#cyan)" stroke-width="2.5"/>
+    <path d="m156 244 9 12m-9 0 9-12" fill="none" stroke="#91f6ff" stroke-width="2" stroke-linecap="round"/>
+    <!-- Arms hug the body; continuous rounded contours give the plush a sewn silhouette. -->
+    <path d="M116 218c-20-7-35 3-38 19-3 15 7 29 21 31 12 2 22-5 27-18l7-20-17-12Z" fill="url(#fur)" stroke="#aabbd2" stroke-width="2.2"/>
+    <path d="M204 218c20-7 35 3 38 19 3 15-7 29-21 31-12 2-22-5-27-18l-7-20 17-12Z" fill="url(#fur)" stroke="#aabbd2" stroke-width="2.2"/>
+    <path d="M91 250c6 6 14 8 22 4m116-4c-6 6-14 8-22 4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Ears and head share one soft organic outer contour. -->
+    <path d="M89 98c-14-20-18-43-7-49 13-7 31 10 42 28 23-14 75-14 98 0 11-18 29-35 42-28 11 6 7 29-7 49 14 18 21 39 21 63 0 58-48 97-118 97S42 219 42 161c0-24 7-45 21-63Z" fill="url(#fur)" stroke="#9eb2cf" stroke-width="3"/>
+    <path d="M90 95c-10-16-12-29-7-31 7-3 18 8 26 21m121 10c10-16 12-29 7-31-7-3-18 8-26 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+    <path d="M66 128c10-28 35-48 65-54m58 0c30 6 55 26 65 54" fill="none" stroke="#fff" stroke-opacity=".64" stroke-width="4" stroke-linecap="round"/>
+    <!-- Headset cups and their illuminated rings. -->
+    <path d="M47 133c-7-18-3-37 11-42 14-5 27 5 31 20l2 44c-2 17-15 27-29 21-15-6-20-24-15-43Z" fill="#1b3154" stroke="#9ab5dc" stroke-width="3"/>
+    <path d="M273 133c7-18 3-37-11-42-14-5-27 5-31 20l-2 44c2 17 15 27 29 21 15-6 20-24 15-43Z" fill="#1b3154" stroke="#9ab5dc" stroke-width="3"/>
+    <path d="M58 119c-5 13-5 29 0 42m204-42c5 13 5 29 0 42" fill="none" stroke="url(#cyan)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M66 128c-2 9-2 18 1 27m186-27c2 9 2 18-1 27" fill="none" stroke="#e6fbff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Face visor is one continuous glass contour. -->
+    <path d="M83 134c0-23 20-40 77-40s77 17 77 40v35c0 24-25 40-77 40s-77-16-77-40v-35Z" fill="url(#visor)" stroke="#506d99" stroke-width="3"/>
+    <path d="M96 130c10-17 27-24 49-26" fill="none" stroke="#bdfaff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+    <path d="M106 157c0-9 7-16 15-16s15 7 15 16c0 7-7 12-15 12s-15-5-15-12Z" fill="#6deaff" filter="url(#glow)" class="eye-open"/>
+    <path d="M184 157c0-9 7-16 15-16s15 7 15 16c0 7-7 12-15 12s-15-5-15-12Z" fill="#6deaff" filter="url(#glow)" class="eye-open"/>
+    <path d="M106 159c8 7 20 7 29 0m49 0c8 7 20 7 29 0" fill="none" stroke="#a4f8ff" stroke-width="4" stroke-linecap="round" class="eye-closed"/>
+    <path d="M143 178c8 8 26 8 34 0" fill="none" stroke="#8cefff" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="94" cy="183" rx="17" ry="9" fill="url(#cheek)"/><ellipse cx="226" cy="183" rx="17" ry="9" fill="url(#cheek)"/>
+    <!-- Fine stitching and a small sewn NODO badge. -->
+    <path d="M106 232c17 8 34 12 54 12s37-4 54-12" fill="none" stroke="#8aa5ca" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 5"/>
+    <path d="m160 255 13 7v15l-13 7-13-7v-15Z" fill="#102b50" stroke="url(#cyan)" stroke-width="2.5"/>
+    <path d="M154 274v-10l12 10v-10" fill="none" stroke="#a6f6ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M109 83c16-12 35-17 51-17m51 17c-16-12-35-17-51-17" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

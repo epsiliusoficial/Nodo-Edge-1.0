@@ -1,0 +1,3 @@
+-r requirements-test.in
+-r requirements-build.in
+-r requirements-quality.in

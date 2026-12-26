@@ -1,0 +1,74 @@
+/* NODO 1.13.0 — accessible comfort layer; visual identity remains unchanged. */
+:root{--nodo-control-height:42px;--nodo-panel-gap:14px;--nodo-panel-padding:20px;--nodo-focus:rgba(104,194,219,.82)}
+html{scroll-padding-top:18px;scroll-behavior:smooth}
+body{font-size:14px;line-height:1.52;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.main-content{padding-top:clamp(20px,3vw,36px);padding-bottom:36px}
+.main-content :is(section,article,.panel,.advanced-card,.workspace-info-card){min-width:0}
+.main-content :is(p,.panel-description,.empty-state,.field-help,.form-hint,.muted){line-height:1.6}
+.main-nav{gap:6px}
+.nav-item{min-height:42px;padding:10px 12px;border-radius:9px;line-height:1.35}
+.nav-section-label{padding-top:17px;padding-bottom:6px;letter-spacing:.13em}
+.topbar{min-height:44px;gap:12px}
+.topbar-right{gap:10px}
+.icon-button{width:42px;height:42px;min-width:42px;min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+.button,.hero-actions .button,.office-room-management .button,.nodi-action-planner>.button{min-height:var(--nodo-control-height);padding:9px 14px;line-height:1.25}
+button:not(.nodi-launcher):not(.command-result):not(.office-layout-seat){touch-action:manipulation}
+.main-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea),.sidebar :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select){min-height:var(--nodo-control-height);padding:9px 11px;font:inherit;line-height:1.4}
+.main-content textarea{min-height:96px;resize:vertical}
+.main-content :is(input,select,textarea):disabled{opacity:.62;cursor:not-allowed}
+.main-content :is(label,legend){line-height:1.45}
+.main-content :is(.panel,.advanced-card,.workspace-info-card){scroll-margin-top:18px}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--nodo-focus);outline-offset:3px;box-shadow:0 0 0 4px rgba(104,194,219,.12)}
+:where(button,a,[role=button]){ -webkit-tap-highlight-color:transparent }
+button:disabled,.button:disabled{cursor:not-allowed;opacity:.58;transform:none!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#7387b7;opacity:1}
+::selection{background:rgba(104,194,219,.28);color:#f7fcff}
+
+/* Preferences dialog */
+.ui-preferences-trigger{gap:7px;width:auto;padding:0 12px;color:#a9c0d8}
+.ui-preferences-trigger .ui-icon{width:16px;height:16px}
+.ui-preferences-trigger-label{font-size:12px}
+.ui-preferences-dialog{width:min(560px,calc(100vw - 28px));max-width:none;max-height:min(720px,calc(100dvh - 32px));padding:0;border:1px solid rgba(143,173,215,.22);border-radius:16px;background:linear-gradient(145deg,#131b2d,#0d121f);color:var(--text);box-shadow:0 30px 100px rgba(0,0,0,.6);overflow:auto}
+.ui-preferences-dialog::backdrop{background:rgba(3,7,14,.72);backdrop-filter:blur(4px)}
+.ui-preferences-shell{padding:22px;display:grid;gap:18px}
+.ui-preferences-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.ui-preferences-header h2{margin:0;font-size:21px;letter-spacing:-.04em}
+.ui-preferences-header p:not(.eyebrow){max-width:430px;margin:7px 0 0;color:#8c9cc3;font-size:12px;line-height:1.6}
+.ui-preferences-grid{display:grid;gap:10px}
+.ui-preference-field,.ui-preference-toggle{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.62fr);gap:14px;align-items:center;padding:13px 14px;border:1px solid rgba(151,177,206,.13);border-radius:11px;background:rgba(140,168,203,.045)}
+.ui-preference-field span,.ui-preference-toggle span{display:grid;gap:4px;min-width:0}
+.ui-preference-field b,.ui-preference-toggle b{font-size:12px;color:#edf4fc}
+.ui-preference-field small,.ui-preference-toggle small{font-size:12px;line-height:1.5;color:#8597c0}
+.ui-preference-field select{width:100%;min-width:0;min-height:40px;border:1px solid rgba(151,177,206,.2);border-radius:8px;background:#0f1522;color:#edf4fc;padding:8px 10px;font:inherit;font-size:12px}
+.ui-preference-toggle{grid-template-columns:20px minmax(0,1fr);justify-content:start;cursor:pointer}
+.ui-preference-toggle input{width:18px;height:18px;accent-color:#68c2db}
+.ui-preferences-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:4px}
+.ui-preferences-footer .button{min-height:42px}
+
+/* Comfortable/compact/spacious modes are intentionally subtle and reversible. */
+html[data-ui-density="compact"]{--nodo-control-height:36px;--nodo-panel-gap:10px;--nodo-panel-padding:15px}
+html[data-ui-density="compact"] .nav-item{min-height:36px;padding:8px 10px}
+html[data-ui-density="compact"] .panel{padding:var(--nodo-panel-padding)}
+html[data-ui-density="compact"] .main-content{padding-top:20px}
+html[data-ui-density="spacious"]{--nodo-control-height:48px;--nodo-panel-gap:18px;--nodo-panel-padding:24px}
+html[data-ui-density="spacious"] .nav-item{min-height:48px;padding:13px 13px}
+html[data-ui-density="spacious"] .panel{padding:var(--nodo-panel-padding)}
+html[data-ui-text="large"] body{font-size:15.5px}
+html[data-ui-text="large"] .nav-item,html[data-ui-text="large"] .main-content :is(p,label,small,.panel-description,.empty-state,.button,input,select,textarea){font-size:max(12px,1.08em)}
+html[data-ui-motion="reduced"] *,html[data-ui-motion="reduced"] *::before,html[data-ui-motion="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+html[data-ui-motion="reduced"] body.motion-reveal .reveal-item{opacity:1!important;transform:none!important}
+@media(max-width:760px){
+  .main-content{padding:12px 14px 32px}
+  .topbar{gap:7px;margin-bottom:16px}
+  .topbar-right{gap:6px}
+  .ui-preferences-trigger{width:42px;padding:0}
+  .ui-preferences-trigger-label{display:none}
+  .main-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px;min-height:44px}
+  .button,.hero-actions .button{min-height:42px}
+  .ui-preferences-shell{padding:17px}
+  .ui-preference-field{grid-template-columns:1fr}
+  .ui-preference-field select{min-height:44px}
+  .ui-preferences-footer{position:sticky;bottom:-17px;padding:12px 0 0;background:linear-gradient(0deg,#0d121f 70%,transparent)}
+}
+@media(max-width:430px){.ui-preferences-header h2{font-size:18px}.ui-preferences-footer{flex-direction:column-reverse;align-items:stretch}.ui-preferences-footer .button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

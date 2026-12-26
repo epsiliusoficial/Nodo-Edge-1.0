@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nodo.example/schemas/mqtt-telemetry-v1.json",
+  "title": "NODO MQTT Telemetry v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "device_id", "observed_at", "values"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "device_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "values": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": {"pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,47}$"},
+      "additionalProperties": {
+        "oneOf": [
+          {"type": "number", "minimum": -1000000000, "maximum": 1000000000},
+          {"type": "boolean"},
+          {"type": "string", "maxLength": 256}
+        ]
+      }
+    },
+    "units": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {"pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,47}$"},
+      "additionalProperties": {"type": "string", "minLength": 1, "maxLength": 16}
+    },
+    "quality": {"enum": ["good", "uncertain", "bad"]}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sandbox-echo-demo",
+  "name": "Sandbox Echo Demo",
+  "version": "0.1.0",
+  "description": "Conector de ejemplo para demostrar el contrato handle(dict) -> dict en NODO Sandbox.",
+  "protocol": "http",
+  "entrypoint": "connector.py:handle",
+  "capabilities": ["telemetry.read"],
+  "permissions": ["telemetry:read"],
+  "publisher": "NODO Example",
+  "license": "MIT",
+  "nodo_sdk_min": "0.9.0",
+  "nodo_sdk_max": "0.9.99"
+}

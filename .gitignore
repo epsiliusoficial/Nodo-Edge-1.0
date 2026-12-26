@@ -1,0 +1,56 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.coverage
+.env
+.env.*
+!.env.example
+data/
+build/
+dist/
+*.egg-info/
+.DS_Store
+*node-identity*.json
+*node-heartbeat*.json
+release-artifacts/
+requirements.lock
+requirements-test.lock
+*.cdx.json
+# Required by Docker, CI and the release: never ignore them.
+!ops/server/requirements.lock
+!sbom/*.cdx.json
+!NODO_Edge_Superate_*_direct_SBOM.cdx.json
+
+# Local AI Development Workbench projects and preview artifacts
+projects/
+
+# Ephemeral local acceptance-test data and logs
+/runtime-test-data/
+/uvicorn-test.log
+/uvicorn-test.pid
+
+# Dedicated Python 3.11+ runtime selected by the legacy bootstrap
+.venv-nodo311/
+
+# Private server configuration and user state
+server.env
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.pem
+*.p12
+*.pfx
+*.key
+*.token
+backups/
+secrets/
+user-data/
+
+# Portable installation state: credentials, tokens, databases and local projects
+.nodo-private/

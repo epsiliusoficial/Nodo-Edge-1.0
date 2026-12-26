@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1122">
+  <meta name="nodo-version" content="v1.0.0">
+  <meta name="description" content="Nodo Edge: infraestructura profesional para agentes de IA, herramientas autoextendibles, ejecución gobernada y validación de proyectos.">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=1.0.0">
+  <link rel="manifest" href="/static/app.webmanifest?v=1.0.0">
+  <link rel="apple-touch-icon" href="/static/app-icon-180.png?v=1.0.0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Nodo Edge · Espacio de trabajo</title>
+  <link rel="stylesheet" href="/static/workspace-v216.bundle.css?v=1.0.0">
+  <link rel="stylesheet" href="/static/interface.css?v=1.0.0">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="mainSidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark"><img src="/static/nodo-mark.svg?v=1.0.0" alt="" width="32" height="32"></span>
+        <span><strong>NODO</strong> <small>EDGE</small><span class="sr-only">, inicio</span></span>
+      </a>
+      <div class="environment"><span class="insight"></span> ENTORNO LOCAL</div>
+      <label class="nav-search" for="navSearch"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-search"></use></svg><input id="navSearch" type="search" placeholder="Buscar módulo..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <a class="sidebar-new-chat" id="sidebarNewChat" href="#assistantWorkspace" aria-keyshortcuts="Control+Enter">
+        <svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg>
+        <span>Nuevo chat</span>
+        <kbd aria-hidden="true">Ctrl ↵</kbd>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <div class="nav-section-label" data-section="general">GENERAL</div>
+        <a class="nav-item active" href="#overview" data-group="general"><span class="nav-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-grid"></use></svg></span> Resumen</a>
+        <a class="nav-item" href="#assistantWorkspace" data-group="general"><span class="nav-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-wand"></use></svg></span> Asistente</a>
+        <a class="nav-item" href="#devices" data-group="general"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cpu"></use></svg></span><span class="nav-label">Dispositivos</span></a>
+        <div class="nav-section-label" data-section="build">CREACIÓN</div>
+        <a class="nav-item" href="#tools" data-group="build"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-sliders"></use></svg></span><span class="nav-label">Herramientas IA</span></a>
+        <a class="nav-item" href="#gameGraphicsLabPanel" data-group="build"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cube"></use></svg></span><span class="nav-label">Gráficos para juegos</span></a>
+        <a class="nav-item" href="#nodoStudioPanel" data-group="build"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-layers"></use></svg></span><span class="nav-label">Estudio de escenas</span></a>
+        <a class="nav-item" href="#productionStudioPanel" data-group="build"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-film"></use></svg></span><span class="nav-label">Producción audiovisual</span></a>
+        <div class="nav-section-label" data-section="integrations">INTEGRACIONES</div>
+        <a class="nav-item" href="#connectors" data-group="integrations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plug"></use></svg></span><span class="nav-label">Conectores</span></a>
+        <a class="nav-item" href="#universalAiHub" data-group="integrations"><span class="nav-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-brain"></use></svg></span><span class="nav-label">Modelos de IA</span></a>
+        <a class="nav-item" href="#appDeviceHub" data-group="integrations"><span class="nav-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-monitor"></use></svg></span><span class="nav-label">Apps y dispositivos</span></a>
+        <a class="nav-item" href="#skillLibraryPanel" data-group="integrations"><span class="nav-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-brain"></use></svg></span><span class="nav-label">Guías de trabajo</span></a>
+        <a class="nav-item" href="#activity" data-group="general"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-activity"></use></svg></span><span class="nav-label">Actividad</span></a>
+        <div class="nav-section-label" data-section="operations">OPERACIONES</div>
+        <a class="nav-item" href="#scenarioLab" data-group="operations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-flask"></use></svg></span><span class="nav-label">Simulaciones</span></a>
+        <a class="nav-item" href="#trustSystems" data-group="operations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-shield"></use></svg></span><span class="nav-label">Confianza y repetición</span></a>
+        <a class="nav-item" href="#pluginRegistry" data-group="integrations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-puzzle"></use></svg></span><span class="nav-label">Extensiones</span></a>
+        <a class="nav-item" href="#marketplaceHub" data-group="integrations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-package"></use></svg></span><span class="nav-label">Paquetes</span></a>
+        <div class="nav-section-label" data-section="agents">AGENTES Y EJECUCIÓN</div>
+        <a class="nav-item" href="#agentMarketplaceHub" data-group="agents"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-brain"></use></svg></span><span class="nav-label">Catálogo de agentes</span></a>
+        <a class="nav-item" href="#viewcodePanel" data-group="agents"><span class="nav-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-file"></use></svg></span><span class="nav-label">Cambios de código</span></a>
+        <a class="nav-item" href="#sandboxPanel" data-group="agents"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-box"></use></svg></span><span class="nav-label">Ejecución aislada</span></a>
+        <a class="nav-item" href="#meshPanel" data-group="agents"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-network"></use></svg></span><span class="nav-label">Red entre equipos</span></a>
+        <div class="nav-section-label" data-section="infrastructure">INFRAESTRUCTURA</div>
+        <a class="nav-item" href="#cloudControlPanel" data-group="infrastructure"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cloud"></use></svg></span><span class="nav-label">Equipos administrados</span></a>
+        <div class="nav-section-label" data-section="intelligence">INTELIGENCIA</div>
+        <a class="nav-item" href="#knowledgeEvaluationPanel" data-group="intelligence"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-brain"></use></svg></span><span class="nav-label">Conocimiento y evaluación</span></a>
+        <div class="nav-section-label" data-section="security">SEGURIDAD</div>
+        <a class="nav-item" href="#agentAccess" data-group="security"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-key"></use></svg></span><span class="nav-label">Accesos IA</span></a>
+        <a class="nav-item" href="#approvalQueue" data-group="security"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-check"></use></svg></span><span class="nav-label">Aprobaciones</span></a>
+        <a class="nav-item" href="#assurancePanel" data-group="security"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-check"></use></svg></span><span class="nav-label">Estado de seguridad</span></a>
+        <a class="nav-item" href="#chatBridgePanel" data-group="integrations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-message"></use></svg></span><span class="nav-label">Puente de chat</span></a>
+        <a class="nav-item" href="#chatGptFreeRelay" data-group="integrations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-arrows"></use></svg></span><span class="nav-label">Herramientas desde ChatGPT</span></a>
+        <a class="nav-item" href="#remoteMcpConnector" data-group="integrations"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plug"></use></svg></span><span class="nav-label">Conector MCP remoto</span></a>
+        <a class="nav-item" href="#qaSandboxPanel" data-group="development"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-shield"></use></svg></span><span class="nav-label">Pruebas aisladas</span></a>
+        <a class="nav-item" href="#safety" data-group="security"><span class="nav-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-shield"></use></svg></span><span class="nav-label">Seguridad</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-card"><span class="connection-dot"></span><div><b>Servidor activo</b><small>Solo lectura física</small></div></div>
+        <button id="logoutBtn" class="logout-btn" type="button">Cerrar sesión</button>
+        <div class="version">NODO EDGE <span>v1.0.0</span></div>
+      </div>
+    </aside>
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="Cerrar navegación" tabindex="-1"></button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-heading"><img class="topbar-brand-mark" src="/static/nodo-mark.svg?v=1.0.0" alt="" width="28" height="28"><span><p class="eyebrow">Nodo Edge</p><h1>Tu espacio de trabajo</h1></span></div>
+        <div class="topbar-right">
+          <nav class="workspace-switcher" aria-label="Modo de trabajo">
+            <a href="#assistantWorkspace" data-workspace-mode="chat">Chat</a>
+            <a href="#nodoStudioPanel" data-workspace-mode="code">Código</a>
+            <a href="#tools" data-workspace-mode="tools">Herramientas</a>
+            <a href="#appDeviceHub" data-workspace-mode="apps">Apps</a>
+          </nav>
+          <button id="mobileNavToggle" class="icon-button mobile-nav-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="mainSidebar"><svg class="ui-icon"><use href="/static/icons.svg#icon-menu"></use></svg></button>
+          <button id="commandPaletteTrigger" class="command-trigger" type="button" aria-haspopup="dialog" aria-controls="commandPalette"><svg class="ui-icon"><use href="/static/icons.svg#icon-search"></use></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+          <details class="topbar-more">
+            <summary aria-label="Más opciones" title="Más opciones"><span class="topbar-more-dots" aria-hidden="true">•••</span><span>Más</span></summary>
+            <div class="topbar-more-panel" role="group" aria-label="Acciones secundarias">
+              <span class="live-label"><i></i> SISTEMA EN VIVO</span>
+              <button id="uiPreferencesTrigger" class="icon-button ui-preferences-trigger" type="button" aria-label="Preferencias de comodidad" aria-haspopup="dialog" aria-controls="uiPreferencesDialog" title="Preferencias de comodidad"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-sliders"></use></svg><span class="ui-preferences-trigger-label">Interfaz</span></button>
+              <button id="refreshBtn" class="icon-button" type="button" aria-label="Actualizar"><svg class="ui-icon"><use href="/static/icons.svg#icon-refresh"></use></svg><span>Actualizar</span></button>
+            </div>
+          </details>
+          <div class="avatar" role="img" aria-label="NODO"><img src="/static/nodo-mark.svg?v=1.0.0" alt="" width="27" height="27"></div>
+        </div>
+      </header>
+      <div id="apiDegradedBanner" class="api-degraded-banner hidden" role="status" aria-live="polite"></div>
+
+      <section class="hero-banner hero-command" id="overview" aria-labelledby="homeWelcomeTitle">
+        <svg class="hero-network" viewBox="0 0 680 460" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M40 90 L180 40 L330 110 L470 50 L640 120"/><path d="M180 40 L240 220 L400 270 L470 50"/><path d="M330 110 L400 270 L560 330 L640 120"/><path d="M40 90 L90 280 L240 220"/><path d="M90 280 L210 380 L400 270 L620 440"/><g><path class="pulse" pathLength="100" d="M40 90 L180 40 L330 110 L470 50 L640 120"/><path class="pulse" pathLength="100" d="M180 40 L240 220 L400 270 L470 50"/><path class="pulse" pathLength="100" d="M330 110 L400 270 L560 330 L640 120"/><path class="pulse" pathLength="100" d="M40 90 L90 280 L240 220"/><path class="pulse" pathLength="100" d="M90 280 L210 380 L400 270 L620 440"/></g><circle cx="40" cy="90" r="5"/><circle cx="180" cy="40" r="7"/><circle cx="330" cy="110" r="9"/><circle cx="470" cy="50" r="5"/><circle cx="640" cy="120" r="7"/><circle cx="240" cy="220" r="9"/><circle cx="400" cy="270" r="5"/><circle cx="560" cy="330" r="7"/><circle cx="90" cy="280" r="9"/><circle cx="210" cy="380" r="5"/><circle cx="620" cy="440" r="7"/></svg>
+        <div class="hero-copy">
+          <div class="hero-kicker"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-nodo"></use></svg> NODO · ESPACIO INTELIGENTE</div>
+          <h2 id="homeWelcomeTitle">Todo tu equipo de IA.<br><em>En un mismo lugar.</em></h2>
+          <p>Organizá trabajadores, conectá modelos y revisá cada cambio antes de darlo por terminado. NODO te ayuda a llevar las ideas a proyectos reales.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#assistantWorkspace"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-spark"></use></svg> Crear un proyecto</a>
+          </div>
+          <div class="hero-meta"><span><i class="tiny-dot green"></i> Trabajo supervisado</span><span>·</span><span>Actividad verificable</span><span>·</span><span>Conexiones configurables</span></div>
+        </div>
+        <div class="hero-nodi-stage" aria-label="Nodi, el pequeño guía de NODO">
+          <div class="hero-nodi-aura"></div>
+          <div class="hero-nodi-platform"></div>
+          <img class="hero-nodi-image nodi-plush-image" src="/static/nodi-plush-3d.webp?v=1.0.0" alt="Nodi, mascota y guía de NODO">
+          <svg class="nodi-eyes-overlay" viewBox="0 0 1213 1296" aria-hidden="true">
+            <defs><radialGradient id="nodiEyeGlow"><stop offset="0" stop-color="#dcffff"/><stop offset=".42" stop-color="#67efff"/><stop offset="1" stop-color="#08aef3"/></radialGradient></defs>
+            <g class="nodi-eye-blink" transform="translate(492 493)"><ellipse rx="55" ry="62" fill="#07162a"/><ellipse rx="35" ry="45" fill="url(#nodiEyeGlow)"/><ellipse cy="13" rx="17" ry="28" fill="#05213b"/><ellipse cx="-12" cy="-17" rx="9" ry="12" fill="#ffffff" opacity=".92"/></g>
+            <g class="nodi-eye-blink nodi-eye-blink-right" transform="translate(786 459)"><ellipse rx="55" ry="62" fill="#07162a"/><ellipse rx="35" ry="45" fill="url(#nodiEyeGlow)"/><ellipse cy="13" rx="17" ry="28" fill="#05213b"/><ellipse cx="-12" cy="-17" rx="9" ry="12" fill="#ffffff" opacity=".92"/></g>
+          </svg>
+          <div class="hero-nodi-caption"><b>Hola, soy Nodi</b><span>Te acompaño mientras descubrís NODO.</span></div>
+        </div>
+        <div class="hero-live-metrics" aria-label="Resumen del equipo">
+          <a class="hero-metric" href="#viewcodePanel"><span class="hero-metric-icon violet"><svg class="ui-icon"><use href="/static/icons.svg#icon-file"></use></svg></span><span><small>Actividad registrada</small><b id="homeMetricEvents">—</b><em id="homeMetricEventsHint">Viewcode</em></span></a>
+          <div class="hero-metric-note"><span class="hero-live-indicator"></span><span>Los indicadores se actualizan con la actividad real de NODO.</span></div>
+        </div>
+        <nav class="hero-shortcuts" aria-label="Accesos directos">
+          <a href="#assistantWorkspace"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-spark"></use></svg><b>Hablar con el asistente</b><small>Planificá una tarea o pedí una revisión</small></a>
+          <a href="#tools"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-grid"></use></svg><b>Explorar herramientas</b><small>Buscá por lo que necesitás hacer</small></a>
+        </nav>
+        <section class="home-gallery" id="homeGallerySection" aria-labelledby="homeGalleryTitle" hidden>
+          <h3 id="homeGalleryTitle">Hecho con NODO</h3><p>Resultados reales de sus herramientas. Tocá uno para ver cuál lo creó.</p>
+          <div id="homeGallery"></div>
+        </section>
+      </section>
+      <div class="dashboard-stage" id="liveWorkspace" aria-label="Oficina y actividad del equipo">
+        <section class="panel viewcode-panel" id="viewcodePanel">
+        <div class="panel-heading"><div><p class="eyebrow">Código · cambios y actividad</p><h3>Revisá lo que cambia tu IA</h3></div><span class="count-tag">Historial protegido</span></div>
+        <p class="panel-description">Viewcode reúne las acciones que pasan por NODO, el trabajo de los equipos, las revisiones y las propuestas de cambio de tus IAs. Podés comparar lo que había antes con lo que quieren cambiar, y revisar cada paso antes de decidir.</p>
+        <div class="viewcode-toolbar"><div class="viewcode-stats"><span><b id="viewcodeEventCount">0</b><small>eventos visibles</small></span><span><b id="viewcodeChangeCount">0</b><small>cambios propuestos</small></span><span><b id="viewcodeChainState">—</b><small>integridad de cadena</small></span></div><div><button id="viewcodeVerify" class="button button-secondary" type="button">Verificar historial</button><button id="viewcodeRefresh" class="button button-primary" type="button">Actualizar actividad</button></div></div>
+        <div class="viewcode-coverage" id="viewcodeCoverage">Esperando datos de actividad de NODO…</div>
+        <div class="viewcode-feed" id="viewcodeFeed"><div class="empty-state">Todavía no hay actividad registrada para esta credencial.</div></div>
+        <div class="plugin-footnote">Las tareas, revisiones, llamadas de herramientas y acciones de Superate que pasan por NODO quedan registradas. Los cambios hechos fuera de NODO solo aparecen si la IA conectada los informa. Aprobar una propuesta no modifica archivos automáticamente; los registros permiten revisar la actividad, no garantizan que el resultado sea correcto.</div>
+      </section>
+      </div>
+
+      <section class="ai-workspace" id="assistantWorkspace" aria-labelledby="workspaceTitle">
+        <div class="workspace-head">
+          <div><p class="eyebrow">Asistente</p><h2 id="workspaceTitle">Asistente NODO</h2><p>Conversá, planificá tareas y coordiná herramientas con revisión de cambios y permisos explícitos.</p></div>
+          <div class="workspace-availability"><span class="availability-indicator"></span><div><b>Motor gobernado</b><small>Proveedor configurado en el servidor</small></div></div>
+        </div>
+        <div class="workspace-grid">
+          <div class="workspace-main">
+            <div class="conversation-toolbar"><div><span class="toolbar-title">Conversación</span><span class="toolbar-subtitle">Inferencia API gobernada</span></div><button type="button" id="clearAssistantBtn" class="text-button">Nueva conversación</button></div>
+            <div id="assistantThread" class="assistant-thread" aria-live="polite" aria-relevant="additions text">
+              <div class="workspace-welcome"><div class="welcome-mark"><img src="/static/nodo-mark.svg?v=1.0.0" alt="" width="38" height="38"></div><h3>¿Qué querés resolver hoy?</h3><p>Escribí una tarea, pedí una revisión o diseñá un flujo de especialistas.</p><div class="suggestion-grid"><button type="button" class="suggestion-chip" data-prompt="Auditá la arquitectura de mi proyecto, identificá riesgos prioritarios y proponé correcciones verificables."><svg class="ui-icon"><use href="/static/icons.svg#icon-shield"></use></svg><span><b>Auditar un proyecto</b><small>Riesgos, pruebas y correcciones</small></span></button><button type="button" class="suggestion-chip" data-prompt="Diseñá una aplicación Android moderna, definí su arquitectura, pantallas, datos y estrategia de pruebas."><svg class="ui-icon"><use href="/static/icons.svg#icon-android"></use></svg><span><b>Crear una app Android</b><small>Arquitectura y experiencia móvil</small></span></button><button type="button" class="suggestion-chip" data-prompt="Diseñá un juego 3D profesional con dirección de arte, gameplay, rendimiento, escenas, assets y plan de QA."><svg class="ui-icon"><use href="/static/icons.svg#icon-cube"></use></svg><span><b>Crear un juego 3D</b><small>Diseño, producción y QA</small></span></button><button type="button" class="suggestion-chip" data-prompt="Planificá una mejora de NODO con agentes especializados, criterios de aceptación y validación independiente."><svg class="ui-icon"><use href="/static/icons.svg#icon-network"></use></svg><span><b>Coordinar especialistas</b><small>Plan multiagente revisable</small></span></button><button type="button" class="suggestion-chip" data-prompt="Revisá la ciberseguridad defensiva de mi proyecto local: secretos expuestos, dependencias, cabeceras, cookies y modelo de amenazas. Solo activos propios o autorizados."><svg class="ui-icon"><use href="/static/icons.svg#icon-shield"></use></svg><span><b>Revisar ciberseguridad</b><small>Auditoría defensiva autorizada</small></span></button><button type="button" class="suggestion-chip" data-prompt="Ayudame a estudiar: resumí mis apuntes, generá tarjetas y preguntas, armá un plan de repasos y calculá mis notas con los datos que te dé."><svg class="ui-icon"><use href="/static/icons.svg#icon-calculator"></use></svg><span><b>Preparar un examen</b><small>Apuntes, tarjetas y planificación</small></span></button><button type="button" class="suggestion-chip" data-prompt="Mapeá las brechas de generación multimodal de mi proyecto: imagen, código, 2D, 3D, web/apps, audio, video, datos, seguridad y workflows. Elegí herramientas NODO reales para diagnosticar, asistir, verificar y señalar qué requiere aprobación o un motor/modelo externo. No ejecutes cambios sin mi aprobación."><svg class="ui-icon"><use href="/static/icons.svg#icon-network"></use></svg><span><b>Resolver fallos de IA</b><small>Imagen, código, 2D/3D y más</small></span></button><button type="button" class="suggestion-chip" data-prompt="Realizá una evaluación integral de riesgos del proyecto local: correlacioná hallazgos de código, configuración y secretos; priorizá riesgos; generá un plan de regresión y propuestas de parche que no se apliquen sin mi aprobación."><svg class="ui-icon"><use href="/static/icons.svg#icon-shield"></use></svg><span><b>Evaluación integral</b><small>Correlación, prioridades y verificación</small></span></button><button type="button" class="suggestion-chip" data-prompt="Ayudame a analizar un dataset CSV para un trabajo universitario: perfilá columnas, valores faltantes, tipos y estadísticas descriptivas; explicá límites y no inventes conclusiones."><svg class="ui-icon"><use href="/static/icons.svg#icon-chart"></use></svg><span><b>Analizar datos</b><small>Perfilado descriptivo para investigación</small></span></button></div></div>
+            </div>
+            <form id="assistantComposer" class="assistant-composer">
+              <label class="sr-only" for="assistantPrompt">Mensaje para NODO</label>
+              <textarea id="assistantPrompt" rows="3" maxlength="12000" placeholder="Describí lo que querés construir o resolver..." required></textarea>
+              <div class="composer-footer">
+                <div class="composer-config">
+                  <label><span>Proveedor</span><select id="assistantProvider"><option value="auto">Auto · Adaptive Router</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option><option value="ollama">Ollama local</option><option value="openai-compatible">OpenAI-compatible</option></select></label>
+                  <label class="model-field"><span>Modelo</span><input id="assistantModel" type="text" maxlength="128" placeholder="Ej.: gpt-4.1-mini" required></label>
+                  <details class="assistant-more-options"><summary>Opciones avanzadas</summary><div class="assistant-more-options-fields"><label class="project-memory-field"><span>Proyecto / memoria</span><input id="assistantProjectId" type="text" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.:\-]{0,63}" placeholder="mi_proyecto (opcional)"></label>
+                  <label><span>Objetivo</span><select id="assistantObjective"><option value="balanced">Equilibrado</option><option value="quality">Calidad</option><option value="speed">Velocidad</option><option value="cost">Eficiencia de tokens</option></select></label></div></details>
+                </div>
+                <div class="composer-actions"><button type="submit" id="sendAssistantBtn" class="button button-primary"><svg class="ui-icon"><use href="/static/icons.svg#icon-send"></use></svg> Enviar</button></div>
+              </div>
+              <div class="composer-note"><span>Las claves permanecen en NODO. No las pegues en el chat.</span><span>Enter para enviar · Shift + Enter para saltar de línea.</span></div>
+              <p class="adaptive-routing-note" id="adaptiveRoutingNote">Auto selecciona un modelo usando resultados observados de tus propias ejecuciones. Necesita al menos tres ejecuciones completadas por modelo.</p>
+            </form>
+          </div>
+          <aside class="workspace-aside">
+            <article class="workspace-info-card"><div class="info-card-heading"><svg class="ui-icon"><use href="/static/icons.svg#icon-workflow"></use></svg><span>Orquestación</span></div><b>Del objetivo al DAG</b><p>Dividí una tarea en etapas dependientes y asigná trabajo a múltiples modelos.</p><span class="info-card-tag">REVISIÓN ANTES DE EJECUTAR</span></article>
+            <article class="workspace-info-card"><div class="info-card-heading"><svg class="ui-icon"><use href="/static/icons.svg#icon-shield"></use></svg><span>Calidad y control</span></div><b>Resultados verificables</b><p>Los contratos estructurales, límites de coste y auditoría quedan bajo los controles del motor.</p><span class="info-card-tag">GOBERNANZA ACTIVA</span></article>
+            <article class="workspace-info-card provider-status-card"><div class="info-card-heading"><svg class="ui-icon"><use href="/static/icons.svg#icon-activity"></use></svg><span>Estado del motor</span></div><div class="provider-status-row"><span>OpenAI</span><i id="providerOpenaiStatus" class="status-unknown">Sin consultar</i></div><div class="provider-status-row"><span>Anthropic</span><i id="providerAnthropicStatus" class="status-unknown">Sin consultar</i></div><div class="provider-status-row"><span>Ollama</span><i id="providerOllamaStatus" class="status-unknown">Sin consultar</i></div><button type="button" id="checkProvidersBtn" class="text-button">Actualizar estado</button></article>
+            <article class="workspace-info-card adaptive-route-card"><div class="info-card-heading"><svg class="ui-icon"><use href="/static/icons.svg#icon-route"></use></svg><span>Adaptive Model Router</span></div><b>Elegí con evidencia, no por intuición</b><p>Compara calidad estructural, velocidad y tokens reportados de tus ejecuciones anteriores.</p><button type="button" id="recommendAssistantRouteBtn" class="button button-secondary">Analizar mis modelos</button><div id="adaptiveRouteResult" class="adaptive-route-result" aria-live="polite"><small>Todavía no se consultaron tus mediciones.</small></div><span class="info-card-tag">DATOS PRIVADOS POR USUARIO</span></article>
+          </aside>
+        </div>
+      </section>
+
+
+
+      <section class="metric-grid" aria-label="Indicadores">
+        <article class="metric-card"><div class="metric-head"><span>DISPOSITIVOS TOTALES</span><span class="metric-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-grid"></use></svg></span></div><strong id="deviceCount">—</strong><small><i class="tiny-dot green"></i> Simulados + MQTT + Modbus</small></article>
+        <article class="metric-card"><div class="metric-head"><span>LECTURAS TOTALES</span><span class="metric-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-activity"></use></svg></span></div><strong id="readingCount">—</strong><small>Historial almacenado localmente</small></article>
+        <article class="metric-card"><div class="metric-head"><span>ALERTAS ABIERTAS</span><span class="metric-icon warning-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-shield"></use></svg></span></div><strong id="alertCount">—</strong><small>Requieren revisión de operador</small></article>
+        <article class="metric-card"><div class="metric-head"><span>HERRAMIENTAS IA</span><span class="metric-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cpu"></use></svg></span></div><strong id="toolCount">—</strong><small>Disponibles mediante API / MCP</small></article>
+      </section>
+
+      <section class="content-grid" id="devices">
+        <div class="panel devices-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Telemetría</p><h3>Dispositivos conectados</h3></div><span class="status-pill"><i></i> SIMULADOR ACTIVO</span></div>
+          <div id="deviceList" class="device-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Seguimiento</p><h3>Temperatura · Compresor</h3></div><span class="chart-unit">°C</span></div>
+          <div class="chart-wrap"><canvas id="temperatureChart" width="640" height="270" aria-label="Historial simulado de temperatura"></canvas></div>
+          <div class="chart-legend"><span><i></i> Temperatura medida</span><span class="chart-threshold">Umbral: 82 °C</span></div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel tools-panel" id="tools">
+          <div class="panel-heading"><div><p class="eyebrow">Catálogo</p><h3>Herramientas disponibles</h3></div><span class="count-tag" id="toolBadge">0 herramientas</span></div>
+          <p class="panel-description">Elegí una familia o buscá lo que necesitás hacer. Las tarjetas muestran resultados reales de cada herramienta. «Agregar» crea un acceso rápido: no instala nada ni da permisos.</p>
+          <div class="tool-catalog-toolbar">
+            <label class="tool-catalog-search" for="toolCatalogSearch"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-search"></use></svg><input id="toolCatalogSearch" type="search" placeholder="Buscar una herramienta o tarea…" autocomplete="off"></label>
+            <div class="tool-catalog-filters" role="group" aria-label="Filtrar catálogo de herramientas">
+              <button class="tool-filter is-active" type="button" data-tool-filter="all" aria-pressed="true">Todas</button>
+              <button class="tool-filter" type="button" data-tool-filter="favorites" aria-pressed="false">En mi espacio</button>
+              <button class="tool-filter" type="button" data-tool-filter="observed" aria-pressed="false">Con uso observado</button>
+              <button class="tool-filter" type="button" data-tool-filter="blocked" aria-pressed="false">No disponibles</button>
+            </div>
+            <label class="tool-catalog-sort-label" for="toolCatalogSort">Ordenar
+              <select id="toolCatalogSort" aria-label="Ordenar herramientas">
+                <option value="relevance">Relevancia</option>
+                <option value="az">Nombre A–Z</option>
+                <option value="used">Más utilizadas</option>
+                <option value="success">Mayor tasa de éxito</option>
+                <option value="rated">Mejor valoradas</option>
+              </select>
+            </label>
+          </div>
+          <div id="toolFamilies" class="tool-families" role="group" aria-label="Familias de herramientas"></div>
+          <div id="toolCatalogSummary" class="tool-catalog-summary">Cargando herramientas disponibles…</div>
+          <div id="toolList" class="tool-list"></div>
+          <div class="mcp-note"><span class="mcp-symbol"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cpu"></use></svg></span><div><b>Servidor MCP incluido</b><small>Conectá agentes por stdio local o Streamable HTTP remoto.</small></div><code>python -m nodo_edge.mcp_server</code></div>
+          <div class="mcp-note"><span class="mcp-symbol"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-layers"></use></svg></span><div><b>AI Development Workbench</b><small>Proyectos web, juegos 2D/3D, archivos, pedidos, vistas previas, colisiones, sonido y auditoría. Espacio: <code>NODO_PROJECTS_DIR</code> (predeterminado: ./projects).</small></div></div>
+        </div>
+        <div class="panel activity-panel" id="activity">
+          <div class="panel-heading"><div><p class="eyebrow">Registro</p><h3>Actividad reciente</h3></div><span class="count-tag">Local</span></div>
+          <div id="eventList" class="event-list"><div class="empty-state">Cargando actividad…</div></div>
+        </div>
+      </section>
+
+      <section class="panel advanced-panel" id="gameGraphicsLabPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Gráficos para juegos</p><h3>Producción gráfica 2D / 3D</h3></div><span class="count-tag">33 herramientas gráficas</span></div>
+        <p class="panel-description">Herramientas para planificar la dirección de arte, crear starter assets editables, inspeccionar geometría, preparar materiales PBR, terrenos, shaders y colisiones. No generan por sí solas assets fotorealistas ni garantizan equivalencia AAA: la importación, iluminación, animación y medición final se validan en el motor de destino.</p>
+        <div class="advanced-grid">
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-grid"></use></svg></span><b>2D Art Pipeline</b></div>
+            <ul class="advanced-bullets"><li>Atlas de 32 tiles, autotiles cardinales de 16 máscaras, spritesheets animadas con pivotes/hitboxes/normal map, niveles Tiled `.tmj` con capas, spawn/salida y auditoría heurística de recorrido.</li><li>Fondos SVG editables con cuatro capas de parallax.</li><li>Manifiestos para pivotes, tiles, colisiones y reglas de integración; generación de mapas importables y controles de publicación.</li></ul>
+            <code>dev_2d_atlas_generate · dev_2d_autotile_generate · dev_2d_sprite_sheet_generate · dev_2d_level_layout_generate · dev_2d_background_generate</code>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cube"></use></svg></span><b>3D Materials & Environments</b></div>
+            <ul class="advanced-bullets"><li>Mapas PBR starter: base color, normal, roughness, AO y height 16-bit.</li><li>Props compuestos OBJ/MTL, blueprints de rigging, world partition, presupuestos gráficos por FPS, heightfields y shaders Godot 4.</li><li>LOD planning, inspección multivista, bounds, colisiones y topología.</li></ul>
+            <code>dev_3d_prop_forge_generate · dev_3d_rig_blueprint_generate · dev_3d_uv_projection_generate · dev_3d_mesh_repair · dev_3d_world_partition_plan · dev_graphics_budget_plan · dev_material_texture_generate · dev_terrain_generate · dev_shader_recipe_generate · dev_model_lod_plan</code>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span><svg class="ui-icon"><use href="/static/icons.svg#icon-wand"></use></svg></span><b>Art Direction & Budgets</b></div>
+            <ul class="advanced-bullets"><li>Spritesheets animadas y auditoría de jugabilidad heurística para 2D; rig blueprints, props compuestos, particionado de mundos y presupuestos para 3D.</li><li>Presupuestos heurísticos CPU/GPU por plataforma, FPS objetivo, streaming y particionado de mundos.</li><li>Separación de hero/mid/background assets, streaming, LOD y culling.</li></ul>
+            <code>dev_graphics_pipeline_plan · dev_3d_scene_blockout_generate · dev_3d_world_partition_plan · dev_graphics_budget_plan · dev_graphics_profile_generate</code>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-target"></use></svg></span><b>Calidad visual verificable</b></div>
+            <ul class="advanced-bullets"><li>Auditoría de assets y estructura de mallas.</li><li>Wireframe, normales, vértices, bounds, ejes y marcadores de colisión.</li><li>Quality Gate y reportes de errores; los budgets se miden en hardware real.</li></ul>
+            <code></code>
+          </article>
+        </div>
+        <div class="advanced-footnote">Los assets generados son starters procedurales y documentos de producción. Para juegos de nivel comercial se necesitan modelos/texturas originales de alta calidad, rigging, animación, VFX, motor 3D, iluminación, optimización, licencias de assets y pruebas en el hardware objetivo. NODO no descarga ni incluye assets comerciales.</div>
+      </section>
+
+
+      <section class="panel nodo-studio-panel" id="nodoStudioPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Código y estudio</p><h3>Entorno de desarrollo y escenas</h3></div><span class="count-tag">Con versiones</span></div>
+        <p class="panel-description">Abrí y editá archivos del proyecto en NODO Code. Más abajo conservás el editor de escenas versionadas y los puentes para Godot, Blender o Unreal; su viewport es una proyección del manifiesto, no un render del motor.</p>
+        <section class="nodo-code-ide" id="nodoCodeIde" aria-labelledby="nodoCodeIdeTitle">
+          <header class="nodo-code-ide-head">
+            <div><p class="eyebrow">Archivos del proyecto</p><h3 id="nodoCodeIdeTitle">Editor de código</h3><p>Explorá y editá archivos de tus proyectos locales. Los cambios se guardan únicamente cuando pulsás «Guardar archivo».</p></div>
+            <div class="nodo-code-project-picker"><label for="codeProjectSelect">Proyecto</label><select id="codeProjectSelect"><option value="">Cargando proyectos…</option></select><button id="codeProjectRefresh" class="button button-secondary" type="button">Actualizar archivos</button></div>
+          </header>
+          <div class="nodo-code-ide-layout">
+            <aside class="nodo-code-explorer" aria-label="Explorador de archivos">
+              <div class="nodo-code-explorer-head"><b>Archivos</b><span id="codeFileCount" class="count-tag">0 archivos</span></div>
+              <label class="nodo-code-search-label" for="codeFileSearch">Filtrar archivos</label>
+              <input id="codeFileSearch" type="search" placeholder="Nombre o ruta…" autocomplete="off">
+              <div class="nodo-code-content-search">
+                <label class="nodo-code-search-label" for="codeContentSearch">Buscar dentro del código</label>
+                <div class="nodo-code-content-search-row"><input id="codeContentSearch" type="search" placeholder="Texto, función o variable…" maxlength="200" autocomplete="off"><button id="codeContentSearchButton" class="button button-secondary" type="button">Buscar</button></div>
+                <div id="codeContentSearchResults" class="nodo-code-content-search-results" aria-live="polite"><small>La búsqueda revisa archivos de texto del proyecto sin ejecutar código.</small></div>
+              </div>
+              <div id="codeFileTree" class="nodo-code-file-tree"><div class="empty-state">Seleccioná un proyecto para listar sus archivos.</div></div>
+            </aside>
+            <section class="nodo-code-editor" aria-label="Editor de archivos">
+              <div class="nodo-code-editor-toolbar">
+                <div class="nodo-code-file-title"><b id="codeFileName">Ningún archivo abierto</b><span id="codeFileLanguage" class="nodo-code-language">TEXTO</span><small id="codeFileStatus" role="status" aria-live="polite">Elegí un archivo del explorador.</small></div>
+                <div class="nodo-code-editor-actions"><button id="codeShowDiff" class="button button-secondary" type="button" disabled>Ver diff</button><button id="codeValidateFile" class="button button-secondary" type="button" disabled>Validar</button><button id="codeSendToChat" class="button button-secondary" type="button" disabled>Enviar contexto al chat</button><button id="codeDiscardChanges" class="button button-secondary" type="button" disabled>Descartar</button><button id="codeSaveFile" class="button button-primary" type="button" disabled>Guardar archivo</button></div>
+              </div>
+              <div class="nodo-code-editor-surface">
+                <pre id="codeLineNumbers" class="nodo-code-line-numbers" aria-hidden="true">1</pre>
+                <textarea id="codeFileEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Contenido del archivo" placeholder="Abrí un archivo del proyecto para comenzar…" disabled></textarea>
+              </div>
+              <section id="codeDiffPanel" class="nodo-code-diff-panel" hidden aria-live="polite"><div class="nodo-code-diff-heading"><b>Revisión de cambios</b><span id="codeDiffSummary"></span><button id="codeDiffClose" class="button button-quiet" type="button">Cerrar</button></div><pre id="codeDiffContent"></pre></section>
+              <footer class="nodo-code-editor-footer"><span id="codeEditorPosition">Ln 1, Col 1</span><span>UTF-8 · Guardado manual · Ctrl+S · Ctrl+P archivos · Ctrl+Shift+F buscar</span><span id="codeEditorProjectMeta">Espacio local</span></footer>
+            </section>
+          </div>
+          <p class="nodo-code-safety-note">El editor trabaja dentro del directorio de proyectos de NODO. Rechaza rutas fuera del proyecto y enlaces simbólicos; antes de guardar, compara el SHA-256 del archivo con la versión que abriste para no sobrescribir cambios externos. No ejecuta el código que editás.</p>
+        </section>
+        <div class="studio-project-create">
+          <label>ID nuevo proyecto<input id="studioNewProjectId" maxlength="48" placeholder="forest_quest"></label>
+          <label>Plantilla<select id="studioNewProjectType"><option value="game3d">Videojuego 3D</option><option value="game2d">Videojuego 2D</option><option value="3d-scene">Escena 3D</option><option value="2d-art">Arte 2D</option><option value="web">Web</option></select></label>
+          <label>Descripción<input id="studioNewProjectDescription" maxlength="500" placeholder="Aventura de exploración…"></label>
+          <button id="studioCreateProject" class="button button-secondary" type="button">Crear proyecto</button>
+        </div>
+        <div class="studio-toolbar">
+          <label>Proyecto<select id="studioProjectSelect"><option value="">Cargando proyectos…</option></select></label>
+          <button id="studioRefreshProjects" class="button button-secondary" type="button">Actualizar proyectos</button>
+          <span id="studioRootMeta" class="studio-meta">Espacio local</span>
+        </div>
+        <div class="studio-create-grid">
+          <label>ID de escena<input id="studioSceneId" maxlength="48" value="main_scene" autocomplete="off"></label>
+          <label>Título<input id="studioSceneTitle" maxlength="120" value="Main Scene"></label>
+          <label>Dimensión<select id="studioDimension"><option value="3d">3D</option><option value="2d">2D</option></select></label>
+          <label>Motor destino<select id="studioEngine"><option value="generic">Genérico</option><option value="godot4">Godot 4</option><option value="blender">Blender</option><option value="unreal5">Unreal 5</option><option value="unity_urp">Unity URP</option><option value="threejs">Three.js</option></select></label>
+          <button id="studioCreateScene" class="button button-primary" type="button">Crear escena</button>
+        </div>
+        <div class="studio-workspace">
+          <div class="studio-editor-column">
+            <div class="studio-editor-head"><b>Manifiesto JSON</b><span id="studioSceneVersion" class="plugin-status">Sin escena cargada</span></div>
+            <div class="studio-node-tools">
+              <label>Nuevo nodo ID<input id="studioNewNodeId" maxlength="48" placeholder="mesh_hero"></label>
+              <label>Tipo<select id="studioNewNodeType"><option value="group">Group</option><option value="node2d">Node2D</option><option value="sprite2d">Sprite2D</option><option value="collision2d">Collision2D</option><option value="node3d">Node3D</option><option value="mesh3d">Mesh3D</option><option value="light3d">Light3D</option><option value="camera3d">Camera3D</option><option value="audio">Audio</option><option value="marker">Marker</option></select></label>
+              <button id="studioAddNode" class="button button-secondary" type="button" disabled>Agregar nodo</button>
+              <button id="studioDuplicateNode" class="button button-secondary" type="button" disabled>Duplicar seleccionado</button>
+              <button id="studioDeleteNode" class="button button-secondary" type="button" disabled>Eliminar seleccionado</button>
+            </div>
+            <div class="studio-transform-tools">
+              <label>Pos X<input id="studioPosX" type="number" step="any" value="0"></label><label>Pos Y<input id="studioPosY" type="number" step="any" value="0"></label><label>Pos Z<input id="studioPosZ" type="number" step="any" value="0"></label>
+              <button id="studioApplyTransform" class="button button-secondary" type="button" disabled>Aplicar posición</button>
+            </div>
+            <textarea id="studioSceneJson" spellcheck="false" placeholder="Creá o cargá una escena para editar su manifiesto JSON…" aria-label="Manifiesto de escena JSON"></textarea>
+            <div class="studio-actions">
+              <button id="studioLoadScene" class="button button-secondary" type="button">Cargar escena</button>
+              <button id="studioSaveScene" class="button button-primary" type="button" disabled>Guardar cambios</button>
+              <button id="studioValidateScene" class="button button-secondary" type="button" disabled>Validar</button>
+              <button id="studioSpatialAudit" class="button button-primary" type="button" disabled>Auditar espacio 2D/3D</button>
+            </div>
+            <small class="studio-help">La edición usa control optimista de versión. Si otra IA modifica la escena, NODO rechazará el guardado obsoleto y tendrás que volver a cargarla. La auditoría espacial inspecciona la última versión guardada; guardá el borrador antes de auditar.</small>
+          </div>
+          <div class="studio-viewport-column">
+            <div class="studio-editor-head"><b>Viewport de transformaciones</b><span id="studioViewportMode" class="plugin-status">2D/3D esquemático</span></div>
+            <canvas id="studioSceneViewport" width="900" height="560" aria-label="Previsualización esquemática de nodos de escena"></canvas>
+            <div id="studioNodeList" class="studio-node-list"><span class="empty-state">Cargá una escena para ver sus nodos.</span></div>
+          </div>
+        </div>
+        <div class="studio-ops-grid">
+          <article class="studio-op-card"><b>Inspección del motor</b><p>Detecta los archivos y la estructura reconocible del proyecto.</p><button id="studioScanEngine" class="button button-secondary" type="button">Escanear proyecto</button></article>
+          <article class="studio-op-card"><b>Generar puente de edición</b><p>Crea scripts de intercambio para ejecutar/revisar dentro del editor de destino.</p><button id="studioGenerateBridge" class="button button-secondary" type="button">Generar puente</button></article>
+          <article class="studio-op-card"><b>Snapshot verificable</b><p>Inventario SHA-256 acotado para detectar cambios de archivos.</p><button id="studioSnapshot" class="button button-secondary" type="button">Crear snapshot</button></article>
+          <article class="studio-op-card"><b>Importar cambios del motor</b><p>Aplica transformaciones exportadas por Godot, Blender o Unreal usando la versión cargada; nunca borra nodos faltantes.</p><label>Exchange JSON<input id="studioExchangePath" placeholder="studio/bridges/godot4/export.json"></label><button id="studioImportExchange" class="button button-secondary" type="button" disabled>Importar delta</button></article>
+          <article class="studio-op-card"><b>Variantes de assets</b><p>Genera manifests no destructivos para materiales, LOD, plataformas o iluminación.</p>
+            <label>Asset relativo<input id="studioVariantSource" placeholder="assets/models/hero.glb"></label>
+            <button id="studioCreateVariant" class="button button-secondary" type="button">Crear variante</button>
+          </article>
+          <article class="studio-op-card"><b>Comparación visual</b><p>Compara una captura base y otra actual mediante métricas de píxeles si Pillow está disponible.</p>
+            <label>Baseline<input id="studioCompareBaseline" placeholder="screenshots/baseline.png"></label>
+            <label>Actual<input id="studioCompareCurrent" placeholder="screenshots/current.png"></label>
+            <button id="studioCompareVisuals" class="button button-secondary" type="button">Comparar capturas</button>
+          </article>
+        </div>
+        <section id="studioSpatialSummary" class="studio-spatial-summary" aria-live="polite" hidden></section>
+        <pre id="studioOutput" class="studio-output" aria-live="polite">NODO Studio listo. Seleccioná un proyecto para comenzar.</pre>
+        <div class="advanced-footnote">El estudio de escenas edita manifiestos y genera archivos puente. No inicia motores ni ejecuta scripts de proyectos. El plugin de Godot, el script de Blender y el puente de Unreal deben revisarse y ejecutarse dentro de sus respectivas aplicaciones. La sincronización de transformaciones no equivale a importación completa de mallas, rigs o materiales.</div>
+      </section>
+
+
+      <section class="panel" id="productionStudioPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Producción de recursos</p><h3>Producción audiovisual</h3></div><span class="count-tag">2D, 3D, mods y video</span></div>
+        <p class="panel-description">Ejecutá generadores de producción 2D/3D, herramientas de mods y preparación cinematográfica desde el panel. Cada operación queda limitada al proyecto seleccionado y exige los permisos de la herramienta. Los scripts generados deben revisarse antes de ejecutarse en Blender o en el motor destino.</p>
+        <div class="studio-create-grid production-tool-grid">
+          <label>Proyecto<select id="productionProjectSelect"><option value="">Cargando proyectos…</option></select></label>
+          <label>Herramienta<select id="productionToolSelect">
+            <option value="dev_2d_animation_pipeline_generate">Pipeline de animación 2D</option>
+            <option value="dev_3d_rig_pipeline_export">Exportar starter de rig 3D</option>
+            <option value="dev_scene_lighting_plan_generate">Plan de iluminación</option>
+            <option value="dev_material_suite_generate">Suite de materiales PBR</option>
+            <option value="dev_story_dialogue_graph_generate">Grafo de diálogo + subtítulos</option>
+            <option value="dev_cinematic_delivery_package_generate">Paquete de entrega cinematográfica</option>
+            <option value="dev_mod_safe_install_stage">Staging seguro de mod</option>
+            <option value="dev_3d_production_blueprint_generate">Blueprint de producción 3D</option>
+            <option value="dev_2d_atlas_layout_generate">Layout de atlas 2D</option>
+            <option value="dev_3d_lod_manifest_generate">Plan LOD 3D</option>
+            <option value="dev_mod_release_manifest_generate">Ficha de la versión del mod</option>
+          </select></label>
+        </div>
+        <label class="production-args-label">Argumentos JSON<textarea id="productionToolArguments" spellcheck="false" aria-label="Argumentos JSON para la herramienta de producción">{
+  "asset_id": "hero_animation",
+  "sprite_path": "assets/2d/hero/character_spritesheet.png",
+  "frame_width": 96,
+  "frame_height": 96,
+  "animations": [
+    { "name": "idle", "start_frame": 0, "frame_count": 4, "fps": 8, "loop": true },
+    { "name": "run", "start_frame": 4, "frame_count": 6, "fps": 12, "loop": true }
+  ],
+  "engine": "godot4"
+}</textarea></label>
+        <div class="studio-actions"><button id="productionRunTool" class="button button-primary" type="button">Ejecutar herramienta</button><button id="productionLoadExample" class="button button-secondary" type="button">Cargar ejemplo</button><span id="productionToolStatus" class="plugin-status">Listo para ejecutar</span></div>
+        <pre id="productionToolOutput" class="studio-output" aria-live="polite">Seleccioná un proyecto y una herramienta. Los argumentos se validan con el contrato MCP antes de ejecutar.</pre>
+        <div class="advanced-footnote">Las herramientas generan archivos de producción y starters editables. El staging de mods no instala ni ejecuta código en el juego; Crafting &amp; Building permanece sin verificar; los paquetes cinematográficos son EDL/manifiestos, no renders de video. Todo script exportado requiere revisión y ejecución manual en el programa correspondiente.</div>
+      </section>
+
+      <section class="panel mqtt-panel" id="connectors">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Conexión MQTT</p><h3>Conector de telemetría</h3></div>
+          <span class="status-pill" id="mqttStatusPill"><i></i> NO CONFIGURADO</span>
+        </div>
+        <div class="mqtt-summary">
+          <div><small>Broker</small><b id="mqttBroker">Sin configurar</b></div>
+          <div><small>Mensajes aceptados</small><b id="mqttAccepted">0</b></div>
+          <div><small>Mensajes rechazados</small><b id="mqttRejected">0</b></div>
+          <div><small>Dispositivos MQTT</small><b id="mqttDeviceCount">0</b></div>
+        </div>
+        <div id="mqttHint" class="mqtt-hint">El conector está disponible, pero desactivado. Configurá NODO_MQTT_BROKER y reiniciá NODO para conectarlo.</div>
+        <div id="mqttDeviceList" class="mqtt-device-list"><div class="empty-state">Todavía no hay dispositivos MQTT.</div></div>
+        <div class="mqtt-footnote">Suscripción exclusiva: <code>nodo/v1/devices/+/telemetry</code> · Solo lectura · No publica comandos</div>
+      </section>
+
+      <section class="panel modbus-panel" id="modbusConnector">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Conexión Modbus</p><h3>Lectura industrial controlada</h3></div>
+          <span class="status-pill" id="modbusStatusPill"><i></i> NO CONFIGURADO</span>
+        </div>
+        <div class="mqtt-summary modbus-summary">
+          <div><small>Dispositivos permitidos</small><b id="modbusConfigured">0</b></div>
+          <div><small>Dispositivos leídos</small><b id="modbusReadCount">0</b></div>
+          <div><small>Lecturas guardadas</small><b id="modbusReadingCount">0</b></div>
+          <div><small>Escrituras físicas</small><b>0 · DESHABILITADAS</b></div>
+        </div>
+        <div id="modbusHint" class="mqtt-hint">Configurá puntos de lectura en <code>data/modbus-devices.json</code>. NODO no acepta hosts ni direcciones de registro enviados por agentes.</div>
+        <div id="modbusDeviceList" class="mqtt-device-list"><div class="empty-state">No hay dispositivos Modbus configurados.</div></div>
+        <div class="mqtt-footnote">Solo funciones 1-4 · IP privada/localhost · Lectura manual · Sin escritura de registros ni bobinas</div>
+      </section>
+
+      <section class="ecosystem-grid">
+        <div class="panel scenario-panel" id="scenarioLab">
+          <div class="panel-heading"><div><p class="eyebrow">Simulación</p><h3>Simulaciones reproducibles</h3></div><span class="count-tag">Datos de prueba</span></div>
+          <p class="panel-description">Escenarios deterministas para probar agentes, reglas y conectores con datos ficticios sin tocar equipos físicos.</p>
+          <div id="scenarioList" class="scenario-list"><div class="empty-state">Cargando escenarios…</div></div>
+          <div class="scenario-run-history"><b>Últimas ejecuciones</b><div id="scenarioRuns" class="scenario-runs"><small>Sin ejecuciones registradas.</small></div></div>
+        </div>
+        <div class="panel plugin-panel" id="pluginRegistry">
+          <div class="panel-heading"><div><p class="eyebrow">Extensiones</p><h3>Inspección de conectores</h3></div><span class="count-tag">Solo revisión</span></div>
+          <p class="panel-description">Revisa manifiestos, estructura y huellas SHA-256 de paquetes locales. El código de terceros nunca se ejecuta automáticamente.</p>
+          <div id="pluginList" class="plugin-list"><div class="empty-state">Buscando paquetes…</div></div>
+          <div class="plugin-footnote">Paquetes locales sin ejecución automática · Las firmas autentican publicadores confiados, no certifican la seguridad del código.</div>
+        </div>
+      </section>
+
+      <section class="panel app-device-hub" id="appDeviceHub">
+        <div class="panel-heading"><div><p class="eyebrow">Escritorio y móvil</p><h3>Aplicaciones, editores y dispositivos</h3></div><span class="count-tag">70 aplicaciones</span></div>
+        <p class="panel-description">Buscá software creativo, IDEs, motores, herramientas de oficina, navegadores y apps. NODO ofrece conectores nativos cuando existen, adaptadores MCP/API/extensión cuando la app los permite y control visual local como alternativa. Una ficha de catálogo no significa que el plugin esté instalado ni conectado.</p>
+        <div class="advanced-card">
+          <form id="appCatalogSearchForm" class="advanced-form app-catalog-search-form">
+            <label for="appCatalogQuery">Buscar aplicación o editor<input id="appCatalogQuery" maxlength="200" placeholder="Blender, VS Code, Godot, Krita, Android Studio…"></label>
+            <label for="appCatalogCategory">Categoría<select id="appCatalogCategory"><option value="">Todas las categorías</option><option value="3d">3D</option><option value="cad">CAD</option><option value="2d-art">Arte 2D</option><option value="design">Diseño</option><option value="code">Editores de código</option><option value="mobile-dev">Desarrollo móvil</option><option value="game-dev">Motores de juegos</option><option value="office">Oficina</option><option value="audio">Audio</option><option value="video">Video</option><option value="browser">Navegadores</option><option value="communication">Comunicación</option><option value="science">Ciencia y datos</option><option value="gis">GIS</option><option value="devops">DevOps</option><option value="system">Sistema</option></select></label>
+            <button class="button button-secondary" type="submit">Buscar aplicaciones</button>
+          </form>
+          <div class="app-catalog-summary"><b id="appCatalogCount">70 aplicaciones indexadas</b><small>Conectores nativos, APIs, MCP, extensiones, CLI y automatización visual según disponibilidad.</small></div>
+          <div id="appCatalogResults" class="app-catalog-results"><div class="empty-state">Buscá una aplicación para ver sus métodos de conexión.</div></div>
+        </div>
+        <div class="advanced-card device-agent-card">
+          <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon"><use href="/static/icons.svg#icon-monitor"></use></svg></span><b>Agente local de escritorio y Android</b><span class="count-tag" id="deviceAgentStatusTag">Sin configurar</span></div>
+          <p class="panel-description">Permite inventariar procesos, capturar la pantalla, abrir aplicaciones conocidas y, con permiso explícito, interactuar con la GUI. Android se conecta mediante ADB USB o depuración inalámbrica emparejada manualmente.</p>
+          <div class="device-agent-permissions">
+            <label class="device-agent-toggle"><input type="checkbox" id="deviceAgentLaunchAllowed" checked><span><b>Abrir aplicaciones registradas</b><small>Solo apps verificadas por hash y confirmadas antes de abrirse.</small></span></label>
+            <label class="device-agent-toggle"><input type="checkbox" id="deviceAgentDiscoveryAllowed"><span><b>Detectar programas instalados</b><small>Consulta nombres y ejecutables locales. No abre ni modifica programas.</small></span></label>
+            <label class="device-agent-toggle"><input type="checkbox" id="deviceAgentGuiAllowed"><span><b>Controlar mouse y teclado</b><small>Requiere permiso en el equipo y confirmación en cada acción de control.</small></span></label>
+            <label class="device-agent-toggle"><input type="checkbox" id="deviceAgentMobileAllowed"><span><b>Controlar Android emparejado</b><small>Solo dispositivos ADB autorizados; no accede a llamadas ni mensajes.</small></span></label>
+            <label class="device-agent-toggle device-agent-command-toggle"><input type="checkbox" id="deviceAgentCommandAllowed"><span><b>Ejecutar programas y comandos</b><small>Capacidad avanzada opt-in. Cada solicitud muestra programa, ruta, huella, argumentos y carpeta de trabajo. Puede modificar o borrar datos según los permisos de tu usuario: revisá cada detalle antes de aprobar. Corre sin shell=True ni elevación automática.</small></span></label>
+          </div>
+          <div class="workflow-actions"><button id="deviceAgentConfigure" class="button button-primary" type="button">Guardar permisos</button><button id="deviceAgentRefresh" class="button button-secondary" type="button">Comprobar conexión</button><button id="deviceAgentDiscover" class="button button-secondary" type="button">Detectar apps instaladas</button></div>
+          <div class="device-context-grid">
+            <section class="device-context-card" aria-labelledby="deviceWindowContextTitle">
+              <div class="advanced-title"><b id="deviceWindowContextTitle">Control contextual de ventanas</b><span class="count-tag">Según la ventana</span></div>
+              <p class="panel-description">Identifica ventanas por ID, título, proceso y límites. Cada acción vuelve a comprobar su identidad antes de actuar. En Windows usa UI Automation con pywinauto; Linux/X11 puede leer y accionar elementos con AT-SPI cuando sus bindings y la sesión de accesibilidad están activos.</p>
+              <div class="device-context-actions"><button id="deviceWindowRefresh" class="button button-secondary" type="button">Solicitar ventanas</button><select id="deviceWindowSelect" aria-label="Ventana seleccionada"><option value="">Sin ventanas cargadas</option></select><button id="deviceWindowInspect" class="button button-secondary" type="button" disabled>Inspeccionar UI</button><button id="deviceWindowFocus" class="button button-secondary" type="button" disabled>Enfocar</button></div>
+              <div class="device-context-coordinate-row"><label>X relativa<input id="deviceWindowX" type="number" min="0" max="100000" value="20"></label><label>Y relativa<input id="deviceWindowY" type="number" min="0" max="100000" value="20"></label><button id="deviceWindowClick" class="button button-secondary" type="button" disabled>Solicitar clic</button></div>
+              <div id="deviceWindowResult" class="device-context-result" aria-live="polite">El inventario de ventanas requiere permiso GUI local y aprobación para leer títulos y procesos.</div>
+              <label class="device-context-text-label" for="deviceWindowText">Texto para un campo Edit seleccionado</label><textarea id="deviceWindowText" rows="2" maxlength="2000" placeholder="Texto que se escribirá únicamente después de aprobar la solicitud"></textarea>
+              <div id="deviceWindowElements" class="device-context-elements" aria-live="polite"></div>
+            </section>
+            <section class="device-context-card" aria-labelledby="deviceAndroidContextTitle">
+              <div class="advanced-title"><b id="deviceAndroidContextTitle">Contexto de Android</b><span class="count-tag">Android</span></div>
+              <p class="panel-description">Obtiene modelo, pantalla y jerarquía accesible. Los selectores coinciden de forma exacta y única; cada lectura o toque requiere aprobación y el dispositivo debe permanecer autorizado por ADB.</p>
+              <div class="device-context-actions"><button id="deviceAndroidDiscover" class="button button-secondary" type="button">Solicitar dispositivos</button><select id="deviceAndroidSerial" aria-label="Dispositivo Android"><option value="">Sin dispositivos autorizados</option></select><button id="deviceAndroidInfo" class="button button-secondary" type="button" disabled>Información</button><button id="deviceAndroidInspect" class="button button-secondary" type="button" disabled>Inspeccionar pantalla</button></div>
+              <div id="deviceAndroidResult" class="device-context-result" aria-live="polite">Emparejá el dispositivo manualmente en Android y aceptá el diálogo de depuración USB/Wi-Fi.</div>
+              <label class="device-context-text-label" for="deviceAndroidText">Texto para un campo EditText</label><textarea id="deviceAndroidText" rows="2" maxlength="500" placeholder="Solo letras, números, espacios y puntuación segura"></textarea>
+              <div id="deviceAndroidElements" class="device-context-elements" aria-live="polite"></div>
+            </section>
+          </div>
+          <section class="device-context-card device-adapter-context" aria-labelledby="deviceAdapterContextTitle">
+            <div class="advanced-title"><b id="deviceAdapterContextTitle">Adaptadores de aplicaciones Windows / Linux / macOS</b><span class="count-tag">Según la app</span></div>
+            <p class="panel-description">NODO comprueba lanzadores nativos para abrir proyectos o documentos en cada aplicación. Esto no significa que ya exista control interno completo: las operaciones de escena, capas, timeline o edición avanzada necesitan la API/plugin/MCP específica de cada programa.</p>
+            <div class="device-context-actions"><button id="deviceAdapterCatalog" class="button button-secondary" type="button">Comprobar adaptadores</button><select id="deviceAdapterId" aria-label="Aplicación para adaptador"><option value="vscode">Visual Studio Code</option><option value="vscodium">VSCodium</option><option value="cursor">Cursor</option><option value="blender">Blender</option><option value="godot">Godot</option><option value="krita">Krita</option><option value="gimp">GIMP</option><option value="inkscape">Inkscape</option><option value="libreoffice">LibreOffice</option><option value="qgis">QGIS</option><option value="chrome">Chrome</option><option value="firefox">Firefox</option><option value="edge">Microsoft Edge</option><option value="android-studio">Android Studio</option><option value="obs-studio">OBS Studio</option><option value="audacity">Audacity</option><option value="jupyterlab">JupyterLab</option></select><input id="deviceAdapterTarget" aria-label="Ruta o URL a inspeccionar" type="text" maxlength="2048" placeholder="Ruta absoluta de proyecto/documento o URL HTTP(S)"><button id="deviceAdapterInspect" class="button button-secondary" type="button">Inspeccionar versión</button><button id="deviceAdapterOpen" class="button button-primary" type="button">Solicitar apertura</button></div>
+            <div id="deviceAdapterResult" class="device-context-result" aria-live="polite">Todavía no se comprobó qué adaptadores están instalados en este equipo.</div>
+          </section>
+          <div id="deviceAgentInstalledApps" class="device-agent-installed-apps" aria-live="polite"><div class="empty-state">La detección local está desactivada hasta que la habilites y guardes los permisos.</div></div>
+          <section class="device-approval-center" aria-labelledby="deviceApprovalTitle">
+            <div class="device-approval-heading"><div><p class="eyebrow">Con tu aprobación</p><h4 id="deviceApprovalTitle">Aprobaciones de acciones locales</h4><p>Las solicitudes de los agentes quedan detenidas aquí. Revisá exactamente qué quieren hacer antes de aprobarlas.</p></div><div class="device-approval-toolbar"><span class="count-tag" id="deviceApprovalCount">0 pendientes</span><button id="deviceApprovalRefresh" class="button button-secondary" type="button">Actualizar</button><button id="deviceApprovalAudit" class="button button-quiet" type="button">Ver auditoría</button></div></div>
+            <div id="deviceApprovalAuditPanel" class="device-approval-audit" hidden aria-live="polite"></div>
+            <div id="deviceApprovalList" class="device-approval-list" aria-live="polite"><div class="empty-state">No hay solicitudes pendientes. Las acciones sensibles se mostrarán aquí antes de ejecutarse.</div></div>
+          </section>
+          <dialog class="device-approval-dialog" id="deviceApprovalDialog" aria-labelledby="deviceApprovalDialogTitle">
+            <div class="device-approval-dialog-head"><div><p class="eyebrow">Revisión humana</p><h4 id="deviceApprovalDialogTitle">Revisar solicitud</h4><p id="deviceApprovalDialogMeta">No se ejecutará hasta que lo autorices.</p></div><button class="icon-button" type="button" id="deviceApprovalDialogClose" aria-label="Cerrar revisión">×</button></div>
+            <div class="device-approval-dialog-body"><b id="deviceApprovalDialogAction">Acción solicitada</b><pre id="deviceApprovalDialogPreview"></pre><p>La aprobación autoriza únicamente esta solicitud. No concede permiso permanente al agente. Verificá el ejecutable, argumentos, rutas y posibles efectos antes de continuar.</p></div>
+            <div class="device-approval-dialog-actions"><button type="button" class="button button-secondary" id="deviceApprovalDialogDeny">Rechazar solicitud</button><button type="button" class="button button-primary" id="deviceApprovalDialogApprove">Aprobar y ejecutar</button></div>
+          </dialog>
+          <div id="deviceAgentResult" class="device-agent-result" aria-live="polite">El agente aún no está configurado. El control GUI y Android permanecen desactivados por defecto.</div>
+          <div class="device-agent-command"><code id="deviceAgentStartCommand">python -m nodo_edge.desktop_agent --serve</code><button id="deviceAgentCopyCommand" class="button button-quiet" type="button">Copiar comando</button></div>
+          <article class="advanced-card device-app-register-card">
+            <div class="advanced-title"><b>Registrar otro editor o aplicación</b><span class="count-tag">Programa nativo</span></div>
+            <p class="panel-description">Para aplicaciones que no aparecen en el catálogo: registrá el ejecutable instalado en el mismo equipo donde corre NODO. El archivo se identifica con SHA-256; el registro no lo ejecuta. Después, un agente puede solicitar abrirlo con confirmación explícita.</p>
+            <form id="deviceAgentRegisterForm" class="advanced-form device-app-register-form">
+              <label for="deviceAgentAppId">ID corto<input id="deviceAgentAppId" maxlength="48" pattern="[a-z][a-z0-9-]{1,47}" placeholder="mi-editor" required></label>
+              <label for="deviceAgentAppName">Nombre visible<input id="deviceAgentAppName" maxlength="100" placeholder="Mi editor" required></label>
+              <label for="deviceAgentAppPath">Ruta absoluta del ejecutable<input id="deviceAgentAppPath" maxlength="1024" placeholder="C:\Program Files\Editor\Editor.exe" required></label>
+              <label class="device-agent-toggle device-app-register-confirm"><input type="checkbox" id="deviceAgentRegisterConfirm" required><span><b>Confirmo que seleccioné el ejecutable correcto</b><small>El agente podrá abrir esta aplicación si además se confirma cada acción.</small></span></label>
+              <button class="button button-secondary" id="deviceAgentRegisterButton" type="submit">Registrar aplicación</button>
+            </form>
+            <div class="device-agent-result" id="deviceAgentRegisterResult" aria-live="polite">No hay aplicaciones personalizadas registradas en esta sesión.</div>
+          </article>
+          <small class="plugin-footnote">El agente solo escucha en 127.0.0.1 y usa un token privado. Los programas se pueden lanzar con argv exacto y shell=False solo si activás esta capacidad y aprobás cada solicitud; corren con los permisos actuales de tu usuario, sin elevación automática. Para acciones profundas, usá el plugin/API/MCP propio de cada aplicación. iOS requiere integraciones compatibles de la app, Atajos u otro agente específico; esta ruta móvil ADB es Android.</small>
+        </div>
+      </section>
+
+      <section class="panel skill-library-panel" id="skillLibraryPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Guías de trabajo</p><h3>Biblioteca de habilidades</h3></div><span class="count-tag" id="skillLibraryCount">2.048 guías</span></div>
+        <p class="panel-description">Guías reutilizables para especialidades profesionales. Cada guía contiene un procedimiento, capacidades requeridas, criterios de calidad y límites de seguridad. Las recetas guían a los agentes; no sustituyen las herramientas, permisos o conectores necesarios para ejecutar el trabajo.</p>
+        <form id="skillCatalogSearchForm" class="advanced-form skill-catalog-search-form">
+          <label for="skillCatalogQuery">Buscar guía o tarea<input id="skillCatalogQuery" maxlength="500" placeholder="Ej.: anatomía, depuración, pruebas, documentación…"></label>
+          <label for="skillCatalogDomain">Especialidad<select id="skillCatalogDomain"><option value="">Todas las especialidades</option></select></label>
+          <button class="button button-secondary" type="submit">Buscar guías</button>
+        </form>
+        <div id="skillCatalogResults" class="skill-catalog-results"><div class="empty-state">Buscá una habilidad o elegí una especialidad.</div></div>
+        <article class="advanced-card skill-detail-card"><div class="advanced-title"><b id="skillDetailTitle">Detalle del playbook</b><span class="count-tag" id="skillDetailRisk">Elegí una guía</span></div><div id="skillDetailBody" class="skill-detail-body"><p>Seleccioná “Ver playbook” en un resultado para consultar pasos, capacidades y controles.</p></div></article>
+        <small class="plugin-footnote">Catálogo local generado a partir de 64 especialidades seleccionadas y 32 flujos comunes (2.048 combinaciones). No son 2.048 plugins externos ni garantiza que todos los pasos puedan ejecutarse en un equipo sin sus dependencias.</small>
+      </section>
+
+      <section class="panel marketplace-panel" id="marketplaceHub">
+        <div class="panel-heading"><div><p class="eyebrow">Paquetes y origen</p><h3>Catálogo local de conectores</h3></div><span class="count-tag">Primero en cuarentena</span></div>
+        <p class="panel-description">Importá paquetes ZIP a cuarentena, inspeccioná firmas, compatibilidad y riesgo. Solo los paquetes firmados por una clave confiable y sin hallazgos estáticos de alto riesgo pueden promoverse al catálogo. Ningún plugin se ejecuta.</p>
+        <div class="marketplace-upload">
+          <label for="marketplaceArchive">Paquete ZIP de conector</label>
+          <input id="marketplaceArchive" type="file" accept=".zip,application/zip">
+          <button id="marketplaceImportBtn" class="button button-primary" type="button">Importar a cuarentena</button>
+          <small>Máximo 12 MiB comprimidos / 8 MiB descomprimidos. Requiere token de administrador.</small>
+        </div>
+        <div class="marketplace-columns">
+          <div><h4>Cuarentena</h4><div id="marketplaceQuarantine" class="plugin-list"><div class="empty-state">Cargando paquetes…</div></div></div>
+          <div><h4>Catálogo local</h4><div id="marketplaceCatalog" class="plugin-list"><div class="empty-state">Todavía no hay paquetes promovidos.</div></div></div>
+        </div>
+        <div class="marketplace-detail"><b id="marketplaceDetailTitle">Detalle de cadena de suministro</b><pre id="marketplaceDetail">Seleccioná SBOM o Auditar en un paquete para ver su resultado.</pre></div>
+        <div class="plugin-footnote">NODO SBOM exporta CycloneDX 1.5 a partir de dependencias declaradas. NODO Audit solo compara versiones exactas contra un feed local: nunca declara el proyecto libre de vulnerabilidades si no hay una fuente configurada.</div>
+      </section>
+
+      <section class="panel marketplace-panel" id="agentMarketplaceHub">
+        <div class="panel-heading"><div><p class="eyebrow">Agentes disponibles</p><h3>Catálogo declarativo de agentes</h3></div><span class="count-tag">Firmado, sin ejecutar</span></div>
+        <p class="panel-description">Importá fichas JSON firmadas de agentes, revisá sus capacidades e interfaces y promovelas al catálogo local. Las fichas nunca ejecutan agentes, no llaman direcciones ni conceden los permisos solicitados.</p>
+        <div class="marketplace-upload agent-marketplace-upload">
+          <label for="agentCardFile">Ficha JSON de agente</label>
+          <input id="agentCardFile" type="file" accept=".json,application/json">
+          <button id="agentCardImportBtn" class="button button-primary" type="button">Importar ficha</button>
+          <small>Máximo 64 KiB. Requiere token administrador. El publicador debe estar firmado y su clave debe ser confiable para promover.</small>
+        </div>
+        <div class="marketplace-columns">
+          <div><h4>Cuarentena</h4><div id="agentCardsQuarantine" class="plugin-list"><div class="empty-state">Cargando fichas…</div></div></div>
+          <div><h4>Catálogo local</h4><div id="agentCardsCatalog" class="plugin-list"><div class="empty-state">Todavía no hay agentes promovidos.</div></div></div>
+        </div>
+        <div class="agent-runtime-block">
+          <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cpu"></use></svg></span><b>Ejecución de agentes</b><span class="count-tag" id="agentRuntimeStatus">OCI —</span></div>
+          <p class="panel-description">Vinculá una ficha de agente promovida con un conector firmado del catálogo. El punto de entrada se ejecuta únicamente mediante entorno aislado OCI atestado, sin red y con límites. Esto ejecuta un adaptador de agente; no inicia un modelo LLM.</p>
+          <form id="agentRuntimeBindForm" class="advanced-form agent-marketplace-upload">
+            <label for="agentRuntimeAgentKey">Identificador del agente</label><input id="agentRuntimeAgentKey" maxlength="110" placeholder="agent_helper@1.0.0" required>
+            <label for="agentRuntimeConnectorKey">Identificador del conector</label><input id="agentRuntimeConnectorKey" maxlength="100" placeholder="demo-readonly@1.0.0" required>
+            <button class="button button-secondary" type="submit">Vincular implementación OCI</button>
+          </form>
+          <div id="agentRuntimeBindings" class="plugin-list"><div class="empty-state">Cargando vinculaciones…</div></div>
+          <form id="agentRuntimeRunForm" class="advanced-form agent-marketplace-upload">
+            <label for="agentRuntimeRunKey">Identificador del agente</label><input id="agentRuntimeRunKey" maxlength="110" placeholder="agent_helper@1.0.0" required>
+            <label for="agentRuntimeInput">Entrada JSON (sin secretos)</label><textarea id="agentRuntimeInput" rows="3" spellcheck="false">{}</textarea>
+            <button id="agentRuntimeRunButton" class="button button-primary" type="submit" disabled>Ejecutar en entorno aislado OCI</button>
+            <small>El botón se habilita solo cuando Docker/Podman y la imagen OCI atestada están listos. Requiere administrador.</small>
+          </form>
+          <div class="marketplace-detail"><b>Último resultado</b><pre id="agentRuntimeResult">Sin ejecuciones.</pre></div>
+          <form id="agentBenchmarkForm" class="advanced-form agent-marketplace-upload">
+            <label for="agentBenchmarkAgentKey">Identificador del agente</label><input id="agentBenchmarkAgentKey" maxlength="110" placeholder="agent_helper@1.0.0" required>
+            <label for="agentBenchmarkCases">Casos JSON (case_id, input, expected; máximo 20)</label><textarea id="agentBenchmarkCases" rows="5" spellcheck="false">[{"case_id":"health","input":{},"expected":{"status":"ok"}}]</textarea>
+            <button class="button button-secondary" type="submit">Ejecutar benchmark OCI</button>
+          </form>
+          <div id="agentBenchmarkRuns" class="advanced-list"><small>Sin benchmarks.</small></div>
+        </div>
+        <div class="plugin-footnote">Una firma acredita identidad del publicador e integridad de la ficha, no la calidad del agente. Las fichas siguen siendo declarativas hasta que un administrador las vincula a un paquete de implementación confiable. La ejecución requiere entorno aislado OCI real y atestado; no existe alternativa al proceso principal.</div>
+      </section>
+
+
+      <section class="panel universal-ai-panel" id="universalAiHub">
+        <div class="panel-heading"><div><p class="eyebrow">Modelos y clientes</p><h3>Conectá modelos y clientes de IA</h3></div><span class="count-tag">Protocolos abiertos</span></div>
+        <p class="panel-description">NODO se integra mediante protocolos y contratos compartidos, no por una lista cerrada de marcas. Los clientes compatibles pueden entrar por MCP; los servicios de inferencia también pueden usar el adaptador OpenAI-compatible.</p>
+        <div class="universal-ai-grid" id="universalAiProviders"><article class="universal-provider"><b>OpenAI-compatible</b><span>Chat Completions REST</span><small>Configuración del servidor pendiente de lectura…</small></article></div>
+        <div class="universal-connection-notes">
+          <div><b>MCP</b><p>Conectá Claude, clientes MCP, agentes propios y herramientas externas mediante el servidor MCP local o remoto.</p></div>
+          <div><b>OpenAI-compatible</b><p>Compatible con gateways y servidores que implementen el contrato Chat Completions, por ejemplo OpenRouter, Groq, Together, DeepSeek, Mistral o vLLM.</p></div>
+          <div><b>Adaptadores nativos</b><p>La ejecución integrada también conserva OpenAI, Anthropic y Ollama. Para proveedores propietarios sin MCP ni API compatible se necesita un adaptador adicional.</p></div>
+        </div>
+        <div class="connector-env-guide"><b>Configuración del adaptador compatible</b><code>NODO_OPENAI_COMPATIBLE_BASE_URL=https://tu-gateway/v1</code><code>NODO_OPENAI_COMPATIBLE_API_KEY=tu_clave_en_el_entorno</code><small>Las claves se leen desde el entorno del servidor, nunca se guardan en el navegador ni se devuelven por API. HTTPS obligatorio para direcciones remotas; HTTP solo se permite en loopback.</small></div>
+        <div class="plugin-footnote">“Universal” significa interoperabilidad por protocolos documentados. Una IA que no exponga API, MCP u otra interfaz integrable no puede conectarse automáticamente. Las llamadas siguen sujetas a permisos, límites y costos del proveedor.</div>
+      </section>
+
+      
+
+      
+
+
+
+
+      <section class="panel nodo-sandbox-panel" id="sandboxPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Ejecución aislada</p><h3>Ejecución aislada de conectores</h3></div><span class="status-pill" id="sandboxStatusPill"><i></i> COMPROBANDO</span></div>
+        <div class="sandbox-summary">
+          <div><small>Entorno</small><b id="sandboxRuntime">—</b></div>
+          <div><small>Imagen</small><b id="sandboxImage">—</b></div>
+          <div><small>Red</small><b>NONE</b></div>
+          <div><small>Permisos</small><b>MINIMIZADOS</b></div>
+          <div><small>Atestación</small><b id="sandboxAttestation">—</b></div>
+        </div>
+        <p id="sandboxHint" class="panel-description">Los conectores firmados solo se ejecutan dentro de un contenedor OCI. NODO nunca los importa en el proceso principal.</p>
+        <label class="sandbox-input-label" for="sandboxInput">Entrada JSON para handle(input)</label>
+        <textarea id="sandboxInput" rows="4" spellcheck="false">{}</textarea>
+        <small class="sandbox-footnote">v0.9 admite conectores sin dependencias externas y exige un snapshot privado revalidado. Docker/Podman, imagen local y publicador firmado confiable son obligatorios. No se pasan secretos ni acceso de red al contenedor.</small>
+      </section>
+
+      <section class="panel mesh-panel" id="meshPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Red entre equipos</p><h3>Intercambio seguro entre nodos</h3></div><span class="status-pill" id="meshStatusPill"><i></i> SIN IDENTIDAD</span></div>
+        <div class="mesh-summary">
+          <div><small>Este nodo</small><b id="meshNodeId">Identidad no creada</b></div>
+          <div><small>Pares confiables</small><b id="meshPeerCount">0</b></div>
+          <div><small>Mensajes aceptados</small><b id="meshMessageCount">0</b></div>
+          <div><small>Cola pendiente</small><b id="meshOutboxPending">0</b></div>
+          <div><small>Entregados</small><b id="meshOutboxDelivered">0</b></div>
+          <div><small>Snapshots externos</small><b id="meshSnapshotCount">0</b></div>
+          <div><small>Conflictos de versión</small><b id="meshConflictCount">0</b></div>
+          <div><small>Sync automático</small><b id="meshSyncWorker">MANUAL</b></div>
+          <div><small>Tipos permitidos</small><b>TELEMETRÍA</b></div>
+        </div>
+        <div id="meshIdentityBox" class="mesh-identity">Creá la identidad local con <code>nodo-edge mesh init</code>. La clave privada se cifra con una contraseña y nunca se envía a otros nodos.</div>
+        <div id="meshPeerManager" class="mesh-peer-manager hidden">
+          <h4>Incorporar par confiable</h4>
+          <label for="meshPeerId">Node ID</label><input id="meshPeerId" maxlength="21" placeholder="node_0123456789abcdef">
+          <label for="meshPeerKey">Clave pública Ed25519 (Base64)</label><input id="meshPeerKey" maxlength="128" placeholder="Clave pública compartida por el administrador del otro nodo">
+          <button id="meshEnrollBtn" class="button button-secondary" type="button">Confiar en este par</button>
+          <small>La confianza es explícita y revocable. Nunca aceptes una clave recibida por un canal no verificado.</small>
+        </div>
+        <div class="mesh-columns"><div><h4>Pares registrados</h4><div id="meshPeerList" class="plugin-list"><div class="empty-state">Cargando pares…</div></div></div><div><h4>Mensajes externos recientes</h4><div id="meshMessageList" class="plugin-list"><div class="empty-state">Todavía no hay mensajes.</div></div></div><div><h4>Cola Mesh Sync</h4><div id="meshOutboxList" class="plugin-list"><div class="empty-state">No hay mensajes en cola.</div></div><small class="sandbox-footnote">Para encolar: `nodo-edge mesh sync enqueue --url https://nodo.example/api/mesh/inbox --message mensaje.json`. Para entregar/reintentar: `nodo-edge mesh sync push`.</small></div><div><h4>Estado externo por dispositivo</h4><div id="meshSnapshotList" class="plugin-list"><div class="empty-state">No hay snapshots externos.</div></div></div></div>
+        <div class="plugin-footnote">Mesh Sync conserva sobres firmados en una cola local y reintenta entregas HTTPS con backoff y leases con fencing para descartar resultados tardíos. Los sobres pueden entregarse hasta 7 días después de emitirse. Los conflictos se resuelven determinísticamente por `observed_at` UTC y, en empate, por `snapshot_id`; las versiones con mismo identificador y contenido distinto quedan registradas como conflicto. Los datos recibidos permanecen en un dominio externo no confiable: no se mezclan con telemetría local ni ejecutan acciones.</div>
+      </section>
+
+
+
+
+
+
+      <section class="panel governance-panel" id="governancePanel">
+        <div class="panel-heading"><div><p class="eyebrow">Gobierno</p><h3>Gobernanza multiagente</h3></div><span class="count-tag">Políticas y contexto</span></div>
+        <p class="panel-description">Políticas administrativas de denegación, contexto versionado y compartido por destinatarios explícitos, identidades federadas firmadas y trazas operativas. Los mensajes federados son propuestas: nunca se ejecutan automáticamente.</p>
+        <div class="advanced-grid">
+          <article class="advanced-card">
+            <div class="advanced-title"><span><svg class="ui-icon"><use href="/static/icons.svg#icon-shield"></use></svg></span><b>NODO Policy Engine</b></div>
+            <small>Reglas deny-only que restringen permisos existentes. Nunca conceden permisos ni superan la política de mínimo privilegio.</small>
+            <form id="policyForm" class="advanced-form">
+              <label for="policyTool">Herramienta</label><select id="policyTool"><option value="*">Todas las herramientas</option><option value="list_devices">list_devices</option><option value="read_temperature">read_temperature</option><option value="read_device_status">read_device_status</option><option value="get_history">get_history</option><option value="read_mqtt_device">read_mqtt_device</option><option value="read_modbus_device">read_modbus_device</option><option value="run_simulation">run_simulation</option></select>
+              <label for="policyPrincipal">Principal</label><input id="policyPrincipal" maxlength="120" value="*" placeholder="* o agent:etiqueta">
+              <label for="policyReason">Motivo</label><input id="policyReason" maxlength="300" placeholder="Bloqueo temporal por revisión" required>
+              <button class="button button-secondary" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg> Crear denegación</button>
+            </form>
+            <div id="policyRuleList" class="advanced-list"><small>Cargando reglas…</small></div>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-layers"></use></svg></span><b>Contexto compartido</b></div>
+            <small>Datos JSON con versión, expiración y audiencia específica. No almacena campos típicos de credenciales.</small>
+            <div id="contextItemList" class="advanced-list"><small>Cargando contexto…</small></div>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-arrows"></use></svg></span><b>Federación de agentes</b></div>
+            <small>Registro explícito de claves Ed25519 y recepción de propuestas firmadas con protección anti-replay.</small>
+            <form id="federationForm" class="advanced-form">
+              <label for="federationAgentId">Identificador del agente</label><input id="federationAgentId" maxlength="46" placeholder="agent_remote01" required>
+              <label for="federationLabel">Etiqueta</label><input id="federationLabel" maxlength="80" placeholder="Agente remoto" required>
+              <label for="federationPublicKey">Clave pública Base64</label><input id="federationPublicKey" maxlength="128" placeholder="32 bytes Ed25519" required>
+              <button class="button button-secondary" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg> Confiar en agente</button>
+            </form>
+            <div id="federatedAgentList" class="advanced-list"><small>Cargando agentes federados…</small></div>
+            <div id="federationInboxList" class="advanced-list"><small>Cargando bandeja federada…</small></div>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-activity"></use></svg></span><b>NODO Observability</b></div>
+            <small>Trazas HTTP y de herramientas con latencia y estado. No almacena cuerpos, argumentos ni resultados.</small>
+            <strong id="obsSpanCount">—</strong>
+            <div id="obsSummary" class="advanced-result">Cargando métricas de 60 minutos…</div>
+            <div id="obsTraceList" class="advanced-list"><small>Cargando trazas…</small></div>
+          </article>
+        </div>
+        <div class="advanced-footnote">La federación de agentes autentica propuestas, no establece confianza automática entre agentes. El contexto compartido solo se comparte con principales nombrados. Policy Engine es un overlay de denegación; las concesiones siguen dependiendo de los permisos estáticos. Las trazas tienen retención limitada y excluyen datos sensibles.</div>
+      </section>
+
+      <section class="panel cloud-control-panel" id="cloudControlPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Equipos administrados</p><h3>Organizaciones, sitios y nodos distribuidos</h3></div><span class="count-tag">Control local firmado</span></div>
+        <p class="panel-description">Administrá inventario de instalaciones y nodos enrolados con identidades Ed25519, señales de vida firmadas y configuraciones versionadas. Esta base es local-first: no es un SaaS alojado y nunca ejecuta comandos remotos ni aplica configuraciones automáticamente.</p>
+        <div class="cloud-summary">
+          <div><small>ORGANIZACIONES</small><b id="cloudOrgCount">—</b></div>
+          <div><small>SITIOS</small><b id="cloudSiteCount">—</b></div>
+          <div><small>NODOS ONLINE</small><b id="cloudOnlineCount">—</b></div>
+          <div><small>NODOS DESACTUALIZADOS</small><b id="cloudStaleCount">—</b></div>
+          <div><small>CONFIG DRIFT</small><b id="cloudDriftCount">—</b></div>
+        </div>
+        <div class="advanced-grid">
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-cloud"></use></svg></span><b>Organizaciones y sitios</b></div>
+            <form id="cloudOrgForm" class="advanced-form">
+              <label for="cloudOrgName">Nueva organización</label><input id="cloudOrgName" maxlength="100" placeholder="Mi organización" required>
+              <button class="button button-secondary" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg> Crear organización</button>
+            </form>
+            <div id="cloudOrgList" class="advanced-list"><small>Cargando organizaciones…</small></div>
+            <form id="cloudSiteForm" class="advanced-form">
+              <label for="cloudSiteOrg">Organization ID</label><input id="cloudSiteOrg" maxlength="20" placeholder="org_…" required>
+              <label for="cloudSiteName">Nombre del sitio</label><input id="cloudSiteName" maxlength="100" placeholder="Planta Norte" required>
+              <label for="cloudSiteRegion">Región</label><input id="cloudSiteRegion" maxlength="80" placeholder="Córdoba, AR">
+              <button class="button button-secondary" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg> Crear sitio</button>
+            </form>
+            <div id="cloudSiteList" class="advanced-list"><small>Cargando sitios…</small></div>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-network"></use></svg></span><b>Enrolamiento de nodos</b></div>
+            <small>Las invitaciones son de un solo uso, expiran y se almacenan como hash. El nodo conserva su clave privada localmente.</small>
+            <form id="cloudInviteForm" class="advanced-form">
+              <label for="cloudInviteOrg">Organization ID</label><input id="cloudInviteOrg" maxlength="20" placeholder="org_…" required>
+              <label for="cloudInviteSite">Site ID</label><input id="cloudInviteSite" maxlength="21" placeholder="site_…" required>
+              <label for="cloudInviteTtl">TTL (segundos)</label><input id="cloudInviteTtl" type="number" min="300" max="86400" value="900" required>
+              <button class="button button-secondary" type="submit">Generar invitación</button>
+            </form>
+            <pre id="cloudInviteResult" class="advanced-result">La invitación se mostrará una sola vez después de generarla.</pre>
+            <div class="advanced-footnote">En el nodo remoto, generá una identidad Ed25519, usá el token de invitación una única vez en `/api/cloud/enroll` y enviá señales de vida firmadas. Nunca copies la clave privada al servidor central.</div>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span><svg class="ui-icon"><use href="/static/icons.svg#icon-sliders"></use></svg></span><b>Configuración declarativa</b></div>
+            <small>Snapshots versionados y con hash. La asignación solo registra el objetivo esperado; no envía comandos ni aplica cambios.</small>
+            <form id="cloudConfigForm" class="advanced-form">
+              <label for="cloudConfigOrg">Organization ID</label><input id="cloudConfigOrg" maxlength="20" placeholder="org_…" required>
+              <label for="cloudConfigJson">Configuración JSON permitida</label><textarea id="cloudConfigJson" rows="5" spellcheck="false">{"telemetry_interval_seconds":30,"enabled_capabilities":["telemetry.read"],"labels":{"environment":"production"}}</textarea>
+              <button class="button button-secondary" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg> Crear versión</button>
+            </form>
+            <div id="cloudConfigList" class="advanced-list"><small>Seleccioná una organización para listar sus versiones.</small></div>
+            <form id="cloudAssignForm" class="advanced-form">
+              <label for="cloudAssignConfig">Config ID</label><input id="cloudAssignConfig" maxlength="20" placeholder="cfg_…" required>
+              <label for="cloudAssignNodes">Node IDs (coma separados)</label><input id="cloudAssignNodes" maxlength="3000" placeholder="node_…, node_…" required>
+              <button class="button button-secondary" type="submit">Asignar versión</button>
+            </form>
+          </article>
+        </div>
+        <div class="workflow-list-heading"><b>Nodos enrolados</b><span class="count-tag" id="cloudNodeCount">0 nodos</span></div>
+        <div id="cloudNodeList" class="workflow-list"><div class="empty-state">Todavía no hay nodos enrolados.</div></div>
+        <div class="fleet-intelligence-grid">
+          <article class="advanced-card fleet-intelligence-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-gauge"></use></svg></span><b>NODO Fleet Intelligence</b><span class="count-tag">Reglas explicadas</span></div>
+            <div class="cloud-summary fleet-summary">
+              <div><small>SALUDABLES</small><b id="fleetHealthy">—</b></div>
+              <div><small>ATENCIÓN</small><b id="fleetAttention">—</b></div>
+              <div><small>CRÍTICOS</small><b id="fleetCritical">—</b></div>
+              <div><small>RIESGO PROMEDIO</small><b id="fleetRiskAverage">—</b></div>
+            </div>
+            <div id="fleetFindings" class="advanced-list"><small>Esperando diagnóstico de flota…</small></div>
+            <div class="advanced-footnote">El puntaje se calcula mediante reglas deterministas a partir de señales de vida firmadas, checks y drift declarativo. No es una predicción de fallos ni una certificación de seguridad.</div>
+          </article>
+          <article class="advanced-card fleet-sync-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-refresh"></use></svg></span><b>NODO Cloud Sync</b><span class="count-tag" id="cloudSyncCursorLabel">Posición —</span></div>
+            <p class="panel-description">Feed incremental de cambios del panel de equipos administrados. Los eventos no contienen tokens, claves privadas ni comandos y el consumidor debe tomar un snapshot si el cursor expiró.</p>
+            <div class="workflow-actions"><button class="button button-secondary" type="button" id="cloudSyncRefresh">Consultar cambios nuevos</button><button class="button button-secondary" type="button" id="cloudSyncReset">Reiniciar vista</button></div>
+            <div id="cloudSyncEvents" class="advanced-list"><small>Sin cambios consultados.</small></div>
+            <div class="advanced-footnote" id="cloudSyncMeta">Sincronización incremental de solo lectura. No hay ejecución ni aplicación remota de configuraciones.</div>
+          </article>
+        </div>
+        <div class="advanced-footnote">Las señales de vida verifican una firma Ed25519, timestamp de cinco minutos y secuencia estrictamente creciente. NODO muestra presencia online hasta 120 segundos; luego el nodo pasa a stale. Las claves privadas nunca se almacenan aquí. Para exponer el panel de equipos administrados fuera de localhost, usá HTTPS con certificado válido y limitación de tasa en un proxy confiable.</div>
+      </section>
+
+      <section class="panel knowledge-evaluation-panel" id="knowledgeEvaluationPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Conocimiento y evaluación</p><h3>Conocimiento conectado y evaluación de agentes</h3></div><span class="count-tag">Mapa y mediciones</span></div>
+        <p class="panel-description">El grafo organiza relaciones con visibilidad por principal. La evaluación de agentes ofrece modo declarado y modo observado: este último ejecuta únicamente herramientas locales de solo lectura, pero no invoca ni certifica el modelo.</p>
+        <div class="advanced-grid">
+          <article class="advanced-card knowledge-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-network"></use></svg></span><b>Grafo de conocimiento</b></div>
+            <div class="knowledge-metrics"><span><b id="kgNodeCount">—</b><small>nodos visibles (máx. muestra 100)</small></span><span><b id="kgEdgeCount">—</b><small>relaciones visibles</small></span></div>
+            <form id="knowledgeSearchForm" class="advanced-form">
+              <label for="knowledgeSearch">Buscar nodos</label><input id="knowledgeSearch" maxlength="120" placeholder="Compresores, sensores, conectores…">
+              <button class="button button-secondary" type="submit">Buscar conocimiento</button>
+            </form>
+            <div id="knowledgeNodeList" class="advanced-list"><small>Cargando grafo…</small></div>
+            <pre id="knowledgeNeighborhood" class="advanced-result">Seleccioná “Explorar” en un nodo para ver sus relaciones.</pre>
+            <div class="advanced-footnote">Los nodos privados solo son visibles para su dueño, administradores y destinatarios nombrados. Las relaciones no conceden permisos sobre los nodos.</div>
+          </article>
+          <article class="advanced-card evaluation-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-target"></use></svg></span><b>Evaluación de agentes</b></div>
+            <div id="evaluationSuiteInfo" class="advanced-result">Cargando suite de evaluación…</div>
+            <div id="evaluationTaskList" class="advanced-list"><small>Cargando tareas…</small></div>
+            <div id="evaluationResult" class="advanced-result">Todavía no hay un resultado nuevo.</div>
+            <div class="workflow-list-heading"><b>Historial de evaluaciones</b><button id="compareEvaluationsBtn" class="button button-secondary" type="button" disabled>Comparar dos últimas</button></div>
+            <div id="evaluationRunList" class="advanced-list"><small>Sin evaluaciones registradas.</small></div>
+            <div class="advanced-footnote">Las entregas declaradas son autoinformadas. La evaluación observada ejecuta únicamente herramientas locales de una allow-list de solo lectura; no invoca el modelo, no permite herramientas físicas ni de escritura y descarta las salidas después de calcular su hash. Ninguna modalidad certifica por sí sola un modelo.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel advanced-panel" id="trustSystems">
+        <div class="panel-heading"><div><p class="eyebrow">Confianza y repetición</p><h3>Inteligencia verificable del nodo</h3></div><span class="count-tag">Solo lectura</span></div>
+        <div class="advanced-grid">
+          <article class="advanced-card trust-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-shield"></use></svg></span><b>El registro de confianza</b></div>
+            <strong id="trustStatus">VERIFICANDO</strong>
+            <small id="trustDetails">Cadena de procedencia hash-linked.</small>
+            <button id="verifyTrustBtn" class="button button-secondary" type="button">Verificar integridad</button>
+          </article>
+          <article class="advanced-card twin-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-network"></use></svg></span><b>El gemelo digital</b></div>
+            <strong id="twinCount">—</strong>
+            <small>Sombras digitales de solo lectura, con frescura y fuente declarada.</small>
+            <div id="twinList" class="advanced-list"><small>Cargando sombras…</small></div>
+          </article>
+          <article class="advanced-card replay-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-refresh"></use></svg></span><b>Repetición de historiales</b></div>
+            <small>Análisis reproducible de historial MQTT; no reproduce comandos.</small>
+            <form id="replayForm" class="advanced-form">
+              <label for="replayDevice">Dispositivo MQTT</label><select id="replayDevice" required><option value="">Sin dispositivos MQTT</option></select>
+              <label for="replayMetric">Métrica</label><input id="replayMetric" value="temperature_c" maxlength="48" required>
+              <label for="replaySamples">Muestras</label><input id="replaySamples" type="number" min="3" max="500" value="100" required>
+              <button class="button button-secondary" type="submit">Analizar historial</button>
+            </form>
+            <div id="replayResult" class="advanced-result">Sin análisis reciente.</div>
+          </article>
+          <article class="advanced-card rules-card">
+            <div class="advanced-title"><span><svg class="ui-icon"><use href="/static/icons.svg#icon-check"></use></svg></span><b>NODO Rules</b></div>
+            <small>Reglas deterministas que generan alertas locales, nunca acciones físicas.</small>
+            <form id="ruleForm" class="advanced-form rule-form">
+              <label for="ruleName">Nombre</label><input id="ruleName" maxlength="100" placeholder="Temperatura elevada" required>
+              <label for="ruleMetric">Métrica</label><input id="ruleMetric" maxlength="48" value="temperature_c" required>
+              <label for="ruleOperator">Condición</label><select id="ruleOperator"><option value="gt">Mayor que</option><option value="gte">Mayor o igual</option><option value="lt">Menor que</option><option value="lte">Menor o igual</option><option value="eq">Igual a</option></select>
+              <label for="ruleThreshold">Umbral numérico</label><input id="ruleThreshold" type="number" step="any" value="80" required>
+              <label for="ruleCooldown">Cooldown (segundos)</label><input id="ruleCooldown" type="number" min="10" max="86400" value="300" required>
+              <button class="button button-secondary" type="submit">Crear regla local</button>
+            </form>
+            <div id="ruleList" class="advanced-list"><small>Cargando reglas…</small></div>
+          </article>
+        </div>
+        <div class="advanced-footnote">El registro de confianza es evidencia hash-linked local: detecta cambios en la cadena retenida, pero no equivale a firma digital ni a prueba independiente. El gemelo digital no tiene estado deseado ni actuadores. Replay es estadística descriptiva, no diagnóstico ni predicción.</div>
+      </section>
+
+      <section class="panel credentials-panel" id="agentAccess">
+        <div class="panel-heading"><div><p class="eyebrow">Permisos</p><h3>Credenciales para agentes</h3></div><span class="count-tag">Accesos con límites</span></div>
+        <p class="panel-description">Crea tokens independientes con permisos mínimos. El token completo se muestra una sola vez y en la base de datos solo se guarda su hash.</p>
+        <form id="credentialForm" class="credential-form">
+          <label for="credentialLabel">Nombre del agente</label><input id="credentialLabel" maxlength="80" placeholder="Ej. Agente de telemetría" required>
+          <label for="credentialScopes">Permisos habilitados</label>
+          <select id="credentialScopes" multiple size="5" aria-describedby="scopeHint">
+            <option value="devices:read" selected>devices:read — Leer dispositivos</option>
+            <option value="telemetry:read" selected>telemetry:read — Leer telemetría</option>
+            <option value="connectors:read">connectors:read — Leer conectores</option>
+            <option value="events:read">events:read — Leer auditoría</option>
+            <option value="alerts:create">alerts:create — Crear alertas locales</option>
+            <option value="alerts:read">alerts:read — Leer alertas</option>
+            <option value="tools:discover">tools:discover — Descubrir herramientas</option>
+            <option value="simulation:read">simulation:read — Consultar escenarios</option>
+            <option value="simulation:write">simulation:write — Ejecutar simulaciones</option>
+            <option value="system:read">system:read — Diagnóstico</option>
+            <option value="observability:read">observability:read — Métricas agregadas</option>
+            <option value="changeguard:read">changeguard:read — Consultar baselines y drift</option>
+            <option value="approval:request">approval:request — Solicitar revisión humana</option>
+            <option value="trust:read">trust:read — Verificar procedencia</option>
+            <option value="twin:read">twin:read — Consultar sombras digitales</option>
+            <option value="replay:run">replay:run — Analizar historiales MQTT</option>
+            <option value="modbus:read">modbus:read — Leer puntos Modbus permitidos</option>
+            <option value="rules:read">rules:read — Consultar reglas</option>
+            <option value="context:read">context:read — Leer contexto compartido</option>
+            <option value="context:share">context:share — Compartir contexto con destinatarios explícitos</option>
+            <option value="knowledge:read">knowledge:read — Consultar grafo autorizado</option>
+            <option value="dev:read">dev:read — Consultar espacio de trabajo, pedidos y entornos</option>
+            <option value="dev:write">dev:write — Crear proyectos y escribir archivos locales</option>
+            <option value="dev:preview">dev:preview — Iniciar y capturar previews del navegador</option>
+            <option value="swarm:read">swarm:read — Consultar equipos, agentes y tableros</option>
+            <option value="swarm:work">swarm:work — Reclamar tareas y entregar resultados</option>
+            <option value="knowledge:share">knowledge:share — Compartir nodos propios con destinatarios</option>
+            <option value="studio:read">studio:read — Leer escenas y escanear proyectos</option>
+            <option value="studio:write">studio:write — Crear y editar escenas/variantes</option>
+            <option value="evaluation:read">evaluation:read — Consultar suites y resultados propios</option>
+            <option value="evaluation:execute">evaluation:execute — Ejecutar evaluaciones observadas con herramientas locales de solo lectura</option>
+          </select>
+          <small id="scopeHint">Usá solo los permisos necesarios. No es posible delegar administración de credenciales.</small>
+          <button class="button button-primary" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-plus"></use></svg> Crear token limitado</button>
+        </form>
+        <div id="newCredential" class="new-credential hidden" role="status"></div>
+        <div class="credential-list-wrap"><b>Tokens registrados</b><div id="credentialList" class="credential-list"><small>Solo visible para el administrador local.</small></div></div>
+      </section>
+
+
+
+
+
+      <section class="panel approval-panel" id="approvalQueue">
+        <div class="panel-heading"><div><p class="eyebrow">Aprobaciones</p><h3>Cola de aprobaciones</h3></div><span class="count-tag">No se ejecuta solo</span></div>
+        <p class="panel-description">Los agentes pueden pedir que una persona revise una intención. Aprobar o rechazar solo registra una decisión: no ejecuta operaciones, comandos ni acciones físicas.</p>
+        <div id="approvalList" class="approval-list"><div class="empty-state">Cargando solicitudes…</div></div>
+        <div class="flow-run-heading"><b>Aprobaciones de automatizaciones</b><button id="flowApprovalRefreshBtn" class="button button-secondary" type="button">Actualizar</button></div>
+      </section>
+
+      <section class="panel diagnostics-panel" id="diagnostics">
+        <div class="panel-heading"><div><p class="eyebrow">Autodiagnóstico</p><h3>Diagnóstico del nodo</h3></div><span class="status-pill" id="diagnosticStatus"><i></i> VERIFICANDO</span></div>
+        <div id="diagnosticChecks" class="diagnostic-checks"><div class="empty-state">Consultando almacenamiento y conectores…</div></div>
+        <div class="tool-reliability-block" id="toolReliabilityBlock">
+          <div class="workflow-list-heading"><b>Confiabilidad inteligente de herramientas</b><span class="count-tag" id="toolReliabilityStatus">Esperando datos</span></div>
+          <section class="tool-contract-quality" aria-labelledby="toolContractQualityTitle">
+            <div class="workflow-list-heading"><b id="toolContractQualityTitle">Calidad de contratos del catálogo</b><span class="count-tag" id="toolContractQualityStatus">Sin revisar</span></div>
+            <div class="assurance-overview tool-reliability-metrics">
+              <div class="assurance-stat"><small>Contratos completos</small><b id="toolContractComplete">—</b></div>
+              <div class="assurance-stat"><small>Esquemas válidos</small><b id="toolContractSchemas">—</b></div>
+              <div class="assurance-stat"><small>Políticas asignadas</small><b id="toolContractPolicies">—</b></div>
+              <div class="assurance-stat"><small>Parámetros documentados</small><b id="toolContractParameters">—</b></div>
+            </div>
+            <div id="toolContractIssues" class="assurance-findings"><div class="empty-state">La auditoría estática se ejecuta al consultar el diagnóstico.</div></div>
+            <p class="plugin-footnote">La revisión comprueba documentación, JSON Schema y correspondencia con políticas. No certifica que el handler funcione ni que el resultado de una herramienta sea correcto.</p>
+          </section>
+          <div class="assurance-overview tool-reliability-metrics">
+            <div class="assurance-stat"><small>Herramientas observadas</small><b id="toolReliabilityCoverage">—</b></div>
+            <div class="assurance-stat"><small>Llamadas de referencia</small><b id="toolReliabilitySamples">—</b></div>
+            <div class="assurance-stat"><small>Alertas activas</small><b id="toolReliabilityAlerts">—</b></div>
+            <div class="assurance-stat"><small>Subsistemas observados</small><b id="toolReliabilitySubsystems">—</b></div>
+          </div>
+          <div class="assurance-columns tool-reliability-columns">
+            <div><div class="workflow-list-heading"><b>Herramientas que requieren atención</b></div><div id="toolReliabilityFindings" class="assurance-findings"><div class="empty-state">Todavía no hay suficientes llamadas observadas.</div></div></div>
+            <div><div class="workflow-list-heading"><b>Estado por subsistema</b></div><div id="toolReliabilitySubsystemList" class="assurance-check-list"><div class="empty-state">Sin datos por ahora.</div></div></div>
+          </div>
+          <div class="tool-quality-loop" id="toolQualityLoop">
+            <div class="workflow-list-heading"><b>Inteligencia de calidad de resultados</b><span class="count-tag" id="toolQualityStatus">Sin evaluaciones</span></div>
+            <div class="assurance-overview tool-quality-metrics">
+              <div class="assurance-stat"><small>Herramientas evaluadas</small><b id="toolQualityRatedTools">0</b></div>
+              <div class="assurance-stat"><small>Evaluaciones recibidas</small><b id="toolQualityFeedbackCount">0</b></div>
+              <div class="assurance-stat"><small>Promedio de calidad</small><b id="toolQualityAverage">—</b></div>
+              <div class="assurance-stat"><small>Necesitan mejoras</small><b id="toolQualityNeedsWork">0</b></div>
+            </div>
+            <div class="tool-quality-layout">
+              <form id="toolQualityFeedbackForm" class="tool-quality-form">
+                <label for="toolQualityTool">Herramienta evaluada</label>
+                <select id="toolQualityTool" name="tool_name" required><option value="">Seleccioná una herramienta…</option></select>
+                <label for="toolQualityScore">¿Qué tan bueno fue el resultado?</label>
+                <select id="toolQualityScore" name="score" required>
+                  <option value="1">1 · Muy malo</option>
+                  <option value="2">2 · Malo</option>
+                  <option value="3" selected>3 · Aceptable</option>
+                  <option value="4">4 · Bueno</option>
+                  <option value="5">5 · Excelente</option>
+                </select>
+                <label for="toolQualityIssues">¿Qué salió mal? (opcional)</label>
+                <select id="toolQualityIssues" name="issue_codes" multiple size="9" aria-describedby="toolQualityPrivacy">
+                  <option value="incorrect">Resultado incorrecto</option>
+                  <option value="incomplete">Resultado incompleto</option>
+                  <option value="unusable">No se pudo usar</option>
+                  <option value="unexpected_format">Formato inesperado</option>
+                  <option value="too_slow">Demasiado lento</option>
+                  <option value="environment_gap">Faltó una dependencia o capacidad del entorno</option>
+                  <option value="missing_evidence">Faltó evidencia o verificación</option>
+                  <option value="runtime_mismatch">No funcionó en el entorno o dispositivo objetivo</option>
+                  <option value="provider_failure">Falló el proveedor o modelo conectado</option>
+                  <option value="permission_blocked">Permisos insuficientes o política bloqueó la tarea</option>
+                  <option value="perceptual_quality">Calidad visual/sonora insuficiente</option>
+                  <option value="integration_error">Error de integración o conector</option>
+                  <option value="resource_limit">Límite de memoria, tiempo o tamaño</option>
+                  <option value="other">Otro problema</option>
+                </select>
+                <button class="button button-secondary" id="toolQualitySubmitBtn" type="submit">Enviar evaluación</button>
+                <small id="toolQualityPrivacy">Se guardan solo la herramienta, la puntuación y categorías cerradas. Nunca se guardan pedidos, archivos, argumentos ni resultados.</small>
+              </form>
+              <div><div class="workflow-list-heading"><b>Herramientas a mejorar primero</b></div><div id="toolQualityFindings" class="assurance-findings"><div class="empty-state">Todavía no hay evaluaciones.</div></div></div>
+            </div>
+            <p class="plugin-footnote">Las evaluaciones ayudan a priorizar mejoras y se muestran solo para herramientas a las que tenés acceso. No se consideran una prueba automática de exactitud y nunca modifican código o permisos por sí solas.</p>
+          </div>
+          <section class="capability-benchmark-panel task-readiness-panel" aria-labelledby="taskReadinessTitle">
+            <div class="workflow-list-heading"><b id="taskReadinessTitle">Preparación real del entorno</b><span class="count-tag">Control previo</span></div>
+            <p class="plugin-footnote">Antes de iniciar, NODO comprueba qué entornos y herramientas tiene el host, qué herramientas son visibles para tu credencial y qué validaciones faltan. No ejecuta tu proyecto, no lee secretos ni prueba servicios externos.</p>
+            <div class="task-readiness-controls">
+              <label for="taskReadinessType">Tipo de tarea</label>
+              <select id="taskReadinessType">
+                <option value="general">Tarea general</option><option value="software">Programación</option><option value="web_app">Web / aplicación</option>
+                <option value="image">Imagen</option><option value="audio">Audio</option><option value="video">Video</option><option value="3d">3D</option>
+                <option value="android">Android</option><option value="data">Datos</option><option value="documents">Documentos</option>
+                <option value="cybersecurity">Ciberseguridad defensiva</option><option value="browser_e2e">Pruebas E2E de navegador</option>
+              </select>
+              <label for="taskReadinessObjective">Objetivo concreto</label>
+              <input id="taskReadinessObjective" type="text" maxlength="500" placeholder="Ej.: Compilar y probar la app en Android" value="Auditar y validar el proyecto">
+              <button class="button button-secondary" id="taskReadinessRunBtn" type="button">Comprobar preparación</button>
+            </div>
+            <div id="taskReadinessOutput" class="assurance-findings" aria-live="polite"><div class="empty-state">Todavía no se ejecutó el preflight. Elegí una tarea para detectar dependencias y límites antes de empezar.</div></div>
+          </section>
+          <section class="capability-benchmark-panel" aria-labelledby="capabilityBenchmarkTitle">
+            <div class="workflow-list-heading">
+              <b id="capabilityBenchmarkTitle">Pruebas reproducibles por especialidad</b>
+              <button class="button button-secondary" id="toolCapabilityBenchmarkRunBtn" type="button">Ejecutar pruebas</button>
+            </div>
+            <p class="plugin-footnote">Ejecuta trece packs locales para imagen, web, programación, videojuegos, 2D, 3D, ciberseguridad defensiva, educación, trabajo profesional, automatización, garantía de resultados, reparación y preflight de entorno. Usa un espacio temporal, no ejecuta código generado, no consulta Internet ni utiliza proveedores de IA. Requiere el permiso <code>evaluation:execute</code>.</p>
+            <div id="toolCapabilityBenchmarkSummary" class="assurance-overview" aria-live="polite">
+              <div class="assurance-stat"><small>Estado</small><b id="toolCapabilityBenchmarkStatus">SIN EJECUTAR</b></div>
+              <div class="assurance-stat"><small>Checks aprobados</small><b id="toolCapabilityBenchmarkPassed">—</b></div>
+              <div class="assurance-stat"><small>Checks fallidos</small><b id="toolCapabilityBenchmarkFailed">—</b></div>
+              <div class="assurance-stat"><small>Puntuación</small><b id="toolCapabilityBenchmarkScore">—</b></div>
+            </div>
+            <div id="toolCapabilityBenchmarkResults" class="assurance-check-list"><div class="empty-state">Ejecutá las pruebas para conocer el estado real de cada familia de herramientas.</div></div>
+          </section>
+          <section class="capability-benchmark-panel tool-evolution-panel" aria-labelledby="toolEvolutionTitle">
+            <div class="workflow-list-heading"><b id="toolEvolutionTitle">Laboratorio de herramientas · evolución individual</b><span class="count-tag">Catálogo visible</span></div>
+            <p class="plugin-footnote">Evalúa cada contrato JSON Schema por separado, genera fixtures positivos/negativos, detecta restricciones débiles y combina señales agregadas de calidad. No llama a las herramientas, no ejecuta código ni modifica producción. Requiere <code>evaluation:execute</code>.</p>
+            <div class="assurance-heading-actions tool-evolution-actions">
+              <button class="button button-secondary" id="toolEvolutionAssessBtn" type="button">Analizar catálogo</button>
+              <button class="button button-primary" id="toolEvolutionBenchmarkBtn" type="button">Ejecutar canaries de todas las herramientas</button>
+              <button class="button button-secondary" id="toolEvolutionCompareBtn" type="button">Comparar las dos últimas ejecuciones</button>
+            </div>
+            <div class="assurance-overview" id="toolEvolutionSummary" aria-live="polite">
+              <div class="assurance-stat"><small>Herramientas analizadas</small><b id="toolEvolutionTools">—</b></div>
+              <div class="assurance-stat"><small id="toolEvolutionPassedLabel">Checks aprobados</small><b id="toolEvolutionPassed">—</b></div>
+              <div class="assurance-stat"><small id="toolEvolutionFailedLabel">Checks fallidos</small><b id="toolEvolutionFailed">—</b></div>
+              <div class="assurance-stat"><small id="toolEvolutionScoreLabel">Tasa de canaries</small><b id="toolEvolutionScore">—</b></div>
+            </div>
+            <div id="toolEvolutionResults" class="assurance-check-list"><div class="empty-state">Todavía no se analizó el catálogo individualmente.</div></div>
+            <p class="plugin-footnote">Los canaries prueban contratos y permisos declarados; no demuestran que una herramienta produzca resultados correctos en todos los entornos. Las propuestas necesitan pruebas funcionales específicas y revisión antes de cambiar código o permisos.</p>
+          </section>
+          <div class="plugin-footnote">La medición persiste entre reinicios y guarda solo metadatos operativos, nunca argumentos, pedidos, resultados, identidades ni secretos. Detecta señales; no modifica código, permisos ni rutas automáticamente.</div>
+        </div>
+      </section>
+
+
+
+      <section class="panel assurance-panel" id="selfAuditPanel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Autorrevisión</p><h3>Auditoría local de la instalación</h3></div>
+          <div class="assurance-heading-actions"><span class="status-pill" id="selfAuditStatus"><i></i> SIN AUDITAR</span><button id="selfAuditRefreshBtn" class="button button-secondary" type="button">Auditar instalación</button></div>
+        </div>
+        <p class="panel-description">Inspecciona versiones de dependencias, permisos del árbol de datos y comprobaciones SQLite en modo de solo lectura. No corrige archivos, no recopila secretos, no accede a la red y no reemplaza una auditoría externa.</p>
+        <div class="assurance-overview">
+          <div class="assurance-stat"><small>Índice determinista</small><b id="selfAuditScore">—</b></div>
+          <div class="assurance-stat"><small>Checks</small><b id="selfAuditChecks">—</b></div>
+          <div class="assurance-stat"><small>Hallazgos críticos</small><b id="selfAuditCritical">—</b></div>
+          <div class="assurance-stat"><small>Advertencias</small><b id="selfAuditWarnings">—</b></div>
+          <div class="assurance-stat"><small>Bases SQLite</small><b id="selfAuditDatabases">—</b></div>
+        </div>
+        <div class="assurance-columns">
+          <div><div class="workflow-list-heading"><b>Hallazgos</b><span class="count-tag" id="selfAuditFindingCount">0 hallazgos</span></div><div id="selfAuditFindings" class="assurance-findings"><div class="empty-state">No hay auditoría cargada.</div></div></div>
+          <div><div class="workflow-list-heading"><b>Comprobaciones</b></div><div id="selfAuditChecksList" class="assurance-check-list"><div class="empty-state">Sin comprobaciones disponibles.</div></div></div>
+        </div>
+        <div class="plugin-footnote">Las ACL de Windows requieren ejecución en Windows real. Los permisos Unix se inspeccionan, pero nunca se modifican automáticamente.</div>
+      </section>
+
+
+
+
+
+      <section class="panel assurance-panel" id="assurancePanel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Estado de seguridad</p><h3>Centro de confianza y resiliencia</h3></div>
+          <div class="assurance-heading-actions"><span class="status-pill" id="assuranceStatus"><i></i> SIN EVALUAR</span><button id="assuranceRefreshBtn" class="button button-secondary" type="button">Volver a evaluar</button></div>
+        </div>
+        <p class="panel-description">Correlaciona evidencia de integridad, permisos, entorno aislado OCI, agentes, catálogo, Mesh, flota, flujos y observabilidad. No ejecuta comandos, no modifica configuraciones y no corrige automáticamente.</p>
+        <div class="assurance-overview">
+          <div class="assurance-score-card"><small>ÍNDICE OPERATIVO</small><strong id="assuranceScore">—</strong><span id="assuranceBand">Sin informe</span></div>
+          <div class="assurance-stat"><small>Checks</small><b id="assuranceChecks">—</b></div>
+          <div class="assurance-stat"><small>Advertencias</small><b id="assuranceWarnings">—</b></div>
+          <div class="assurance-stat"><small>Errores</small><b id="assuranceErrors">—</b></div>
+          <div class="assurance-stat"><small>Fuentes no disponibles</small><b id="assuranceSources">—</b></div>
+        </div>
+        <div class="assurance-integrity" id="assuranceIntegrity">Cadena de informes: pendiente de verificación.</div>
+        <div class="assurance-columns">
+          <div><div class="workflow-list-heading"><b>Hallazgos priorizados</b><span class="count-tag" id="assuranceFindingCount">0 hallazgos</span></div><div id="assuranceFindings" class="assurance-findings"><div class="empty-state">Ejecutá una evaluación para ver hallazgos.</div></div></div>
+          <div><div class="workflow-list-heading"><b>Verificaciones realizadas</b><span class="count-tag" id="assuranceCheckCount">0 controles</span></div><div id="assuranceCheckList" class="assurance-check-list" tabindex="0" role="region" aria-label="Verificaciones realizadas"><div class="empty-state">Todavía no hay checks.</div></div></div>
+        </div>
+        <div class="assurance-proof"><span>Informe SHA-256</span><code id="assuranceHash">—</code><span>Última evaluación: <b id="assuranceGeneratedAt">—</b></span></div>
+        <div class="plugin-footnote">El índice es una puntuación heurística determinista basada únicamente en evidencia disponible; no es una probabilidad de incidente ni una certificación. La cadena SHA-256 es detectable ante alteraciones ordinarias, pero no reemplaza una firma externa ni constituye prueba criptográfica contra quien controla la base local.</div>
+      </section>
+
+      <section class="panel simulation-panel">
+        <div class="simulation-copy"><p class="eyebrow">Laboratorio seguro</p><h3>Probá el entorno</h3><p>Generá una anomalía de temperatura ficticia para observar cómo una IA puede detectarla y crear una alerta. No se controla hardware real.</p></div>
+        <div class="simulation-actions"><button id="anomalyBtn" class="button button-warning" type="button"><svg class="ui-icon"><use href="/static/icons.svg#icon-activity"></use></svg> Simular anomalía</button><button id="normalBtn" class="button button-secondary" type="button">Restaurar normalidad</button></div>
+      </section>
+
+      <section class="panel chat-bridge-panel" id="chatBridgePanel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">IA con tu revisión</p><h3>Puente de chat</h3></div>
+          <span class="count-tag" id="chatBridgeStatus">Comprobando</span>
+        </div>
+        <p class="panel-description">Conectá NODO con ChatGPT Web gratis mediante un paquete JSON saneado, o usá la API opcional desde el servidor. Las propuestas se importan como borradores y siempre requieren revisión humana.</p>
+        <div class="chat-bridge-grid">
+          <div class="chat-bridge-card">
+            <div class="advanced-title"><span>01</span><b>Exportar contexto a ChatGPT Web</b><span class="count-tag">Sin API</span></div>
+            <p>Seleccioná qué informes compartir. NODO elimina campos sensibles conocidos, limita el tamaño y calcula SHA-256 del contexto exportado.</p>
+            <div class="chat-bridge-sections">
+              <label><input type="checkbox" class="chat-bridge-section" value="system" checked> Estado y contadores</label>
+              <label><input type="checkbox" class="chat-bridge-section" value="diagnostics" checked> Diagnostics</label>
+              <label><input type="checkbox" class="chat-bridge-section" value="assurance" checked> Assurance</label>
+              <label><input type="checkbox" class="chat-bridge-section" value="self_audit"> Self-Audit</label>
+            </div>
+            <button id="chatBridgeExportBtn" class="button button-primary" type="button">Generar paquete JSON</button>
+            <div class="chat-bridge-actions">
+              <button id="chatBridgeDownloadBtn" class="button button-secondary" type="button" disabled>Descargar contexto</button>
+              <button id="chatBridgeCopyPromptBtn" class="button button-secondary" type="button" disabled>Copiar instrucciones</button>
+              <a class="button button-secondary chat-bridge-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT</a>
+            </div>
+            <textarea id="chatBridgePrompt" aria-label="Instrucciones de análisis generadas" rows="5" readonly placeholder="Generá un paquete para preparar las instrucciones de análisis…"></textarea>
+            <small id="chatBridgeExportMeta" class="chat-bridge-meta">Todavía no hay exportaciones en esta sesión.</small>
+          </div>
+          <div class="chat-bridge-card">
+            <div class="advanced-title"><span>02</span><b>Importar recomendaciones</b><span class="count-tag">Validación estricta</span></div>
+            <p>Adjuntá el JSON que te devuelva ChatGPT. Solo se aceptan propuestas relacionadas con una exportación creada por este NODO y cuyo hash coincida.</p>
+            <label for="chatBridgeImportFile">Archivo de recomendaciones JSON</label>
+            <input id="chatBridgeImportFile" type="file" accept=".json,application/json">
+            <button id="chatBridgeImportBtn" class="button button-secondary" type="button">Validar e importar borradores</button>
+            <div id="chatBridgeImportResult" class="chat-bridge-result">Sin importaciones recientes.</div>
+          </div>
+          <div class="chat-bridge-card chat-bridge-api-card">
+            <div class="advanced-title"><span>03</span><b>OpenAI API opcional</b><span class="count-tag" id="chatBridgeApiState">Sin configurar</span></div>
+            <p>Alternativa directa desde el backend. Requiere configurar <code>OPENAI_API_KEY</code> en el entorno del servidor; la clave no se envía al navegador ni se guarda en la base local.</p>
+            <div class="chat-bridge-api-meta"><span>Modelo</span><b id="chatBridgeApiModel">—</b></div>
+            <button id="chatBridgeApiDraftBtn" class="button button-primary" type="button" disabled>Generar borradores con API</button>
+            <small>Solo envía el último paquete exportado al presionar el botón. El uso de API puede generar cargos separados de ChatGPT.</small>
+          </div>
+        </div>
+        <div class="chat-bridge-review">
+          <div class="panel-heading"><div><p class="eyebrow">Pendientes de revisión</p><h4>Propuestas importadas</h4></div><button id="chatBridgeRefreshBtn" class="button button-secondary" type="button">Actualizar</button></div>
+          <div id="chatBridgeProposalList" class="chat-bridge-proposals"><div class="empty-state">Todavía no hay propuestas.</div></div>
+          <div class="chat-bridge-integrity" id="chatBridgeIntegrity">Cadena de auditoría: pendiente de verificación.</div>
+        </div>
+
+        <div class="chat-bridge-review" id="chatGptFreeRelay">
+          <div class="panel-heading"><div><p class="eyebrow">Ejecución manual</p><h4>Herramientas desde ChatGPT</h4></div><span class="count-tag">Sin API paga</span></div>
+          <p class="panel-description">Usá ChatGPT gratuito, Claude, Gemini u otra IA sin API paga. NODO prepara un catálogo y la IA propone llamadas en JSON. NODO valida cada llamada y vos decidís si ejecutarla. No automatiza el navegador ni simula una conexión nativa.</p>
+          <div class="relay-quickstart" id="webFreeRelayProgress" aria-label="Progreso de la conexión">
+            <div class="relay-step" data-relay-step="1"><b>1</b><span><strong>Preparar</strong><small>Catálogo listo en NODO.</small></span></div>
+            <div class="relay-step" data-relay-step="2"><b>2</b><span><strong>Conectar</strong><small>Copiá y abrí tu IA.</small></span></div>
+            <div class="relay-step" data-relay-step="3"><b>3</b><span><strong>Importar</strong><small>Traé las propuestas de la IA.</small></span></div>
+            <div class="relay-step" data-relay-step="4"><b>4</b><span><strong>Aprobar</strong><small>Revisá y ejecutá en NODO.</small></span></div>
+            <div class="relay-step" data-relay-step="5"><b>5</b><span><strong>Continuar</strong><small>Devolvé los resultados a la IA.</small></span></div>
+          </div>
+          <div class="relay-demo-banner">
+            <div><strong>Probá NODO en un minuto</strong><small>Prepara un diagnóstico de solo lectura y te muestra cómo funciona la aprobación. No ejecuta nada automáticamente.</small></div>
+            <button id="webFreeRelayDemoBtn" class="button button-primary" type="button">Iniciar demostración guiada</button>
+          </div>
+          <div class="chat-bridge-grid">
+            <div class="chat-bridge-card relay-setup-card">
+              <div class="advanced-title"><span>01</span><b>Preparar conexión con tu IA</b><span class="count-tag">Sin API paga</span></div>
+              <label for="webFreeRelayPlatform">¿Qué IA vas a utilizar?</label>
+              <select id="webFreeRelayPlatform">
+                <option value="chatgpt_free">ChatGPT Web gratuito</option>
+                <option value="claude_web">Claude Web</option>
+                <option value="gemini_web">Gemini Web</option>
+                <option value="generic">Otra IA con salida JSON</option>
+              </select>
+              <label for="webFreeRelayTaskHint">¿Qué querés hacer con la IA?</label>
+              <textarea id="webFreeRelayTaskHint" rows="3" maxlength="1000" placeholder="Ej. Revisar el estado de NODO, encontrar errores o analizar consumo."></textarea>
+              <div class="relay-task-presets" aria-label="Tareas sugeridas">
+                <button type="button" data-relay-task="Diagnosticar la salud de NODO, runtime, almacenamiento y registro de herramientas">Diagnosticar NODO</button>
+                <button type="button" data-relay-task="Revisar conectores e integraciones disponibles y su estado">Revisar conectores</button>
+                <button type="button" data-relay-task="Auditar herramientas, permisos y contratos de NODO">Auditar herramientas</button>
+                <button type="button" data-relay-task="Explorar proyectos y archivos locales disponibles en NODO">Explorar proyectos</button>
+              </div>
+              <small>Elegí una sugerencia o describí la tarea con tus palabras. NODO reduce el catálogo a herramientas relevantes; si no encuentra coincidencias, conserva todas las disponibles.</small>
+              <div class="relay-plan-builder">
+                <div class="relay-plan-builder-heading"><div><b>Planificador visual de tareas</b><small>Antes de conectar tu IA, revisá cómo se divide la tarea, qué etapas dependen de otras, qué herramientas propone y dónde pedirá aprobación.</small></div><span class="count-tag">Vista previa</span></div>
+                <label for="webFreeRelayCatalogBudget">Presupuesto del catálogo (tokens estimados)</label>
+                <select id="webFreeRelayCatalogBudget">
+                  <option value="2500">Compacto · 2.500 tokens</option>
+                  <option value="5000">Equilibrado · 5.000 tokens</option>
+                  <option value="8000" selected>Amplio · 8.000 tokens</option>
+                  <option value="12000">Máxima cobertura · 12.000 tokens</option>
+                </select>
+                <small>Limita las definiciones de herramientas que se adjuntan a tu IA. La estimación usa caracteres/4, no es el tokenizer oficial ni garantiza el costo final. El mismo límite se aplica al preparar la conexión.</small>
+                <button id="webFreeRelayPlanBtn" class="button button-secondary" type="button">Diseñar mi plan de trabajo</button>
+                <div id="webFreeRelayPlanResult" class="relay-plan-result" aria-live="polite"><div class="empty-state">Describí una tarea y tocá “Diseñar mi plan de trabajo”. No se enviará nada a una IA ni se ejecutarán herramientas.</div></div>
+                <button id="webFreeRelayPlanPrepareBtn" class="button button-primary" type="button" disabled>Usar este plan y preparar conexión</button>
+              </div>
+              <label for="webFreeRelayAccess">Nivel de acceso inicial</label>
+              <select id="webFreeRelayAccess">
+                <option value="starter">Inicial · solo lectura (recomendado)</option>
+                <option value="full">Avanzado · todas las herramientas permitidas</option>
+              </select>
+              <small>El modo inicial filtra herramientas según sus permisos de solo lectura. El avanzado puede incluir operaciones de escritura, pero todas requieren aprobación local en NODO.</small>
+              <button id="webFreeRelayCreateBtn" class="button button-primary" type="button">Preparar mi conexión</button>
+              <div class="chat-bridge-actions">
+                <button id="webFreeRelayDownloadCatalogBtn" class="button button-secondary" type="button" disabled>Descargar catálogo</button>
+                <button id="webFreeRelayCopyCatalogBtn" class="button button-secondary" type="button" disabled>Copiar catálogo</button>
+                <button id="webFreeRelayCopyPromptBtn" class="button button-secondary" type="button" disabled>Copiar instrucciones</button>
+                <button id="webFreeRelayCopyPackageBtn" class="button button-primary" type="button" disabled>Copiar paquete completo</button>
+                <button id="webFreeRelayCopyOpenBtn" class="button button-primary" type="button" disabled>Copiar y abrir mi IA</button>
+                <a id="webFreeRelayOpenTarget" class="button button-secondary chat-bridge-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir ChatGPT</a>
+              </div>
+              <textarea id="webFreeRelayPrompt" aria-label="Instrucciones para la IA elegida" rows="6" readonly placeholder="Elegí tu IA y prepará la conexión…"></textarea>
+              <textarea id="webFreeRelayCopyFallback" class="relay-copy-fallback" rows="8" readonly hidden aria-label="Paquete de conexión para copiar manualmente"></textarea>
+              <small id="webFreeRelayMeta" class="chat-bridge-meta">Todavía no hay conexión. Las sesiones duran 2 horas.</small>
+              <div class="relay-history-row">
+                <label for="webFreeRelayHistory">Retomar una sesión anterior</label>
+                <div><select id="webFreeRelayHistory"><option value="">No hay sesiones cargadas</option></select><button id="webFreeRelayHistoryLoadBtn" class="button button-secondary" type="button" disabled>Retomar</button></div>
+              </div>
+            </div>
+            <div class="chat-bridge-card relay-import-card">
+              <div class="advanced-title"><span>02</span><b>Devolver llamadas de la IA a NODO</b><span class="count-tag">Validación estricta</span></div>
+              <p>Después de pegar el paquete completo en tu IA, copiá el bloque JSON que proponga. Podés pegarlo directamente acá desde el teléfono o subir un archivo.</p>
+              <label for="webFreeRelayPasteJson">Pegar JSON de llamadas (más fácil en celular)</label>
+              <textarea id="webFreeRelayPasteJson" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"schema":"nodo.chatgpt-free.tool-requests.v1", ...}'></textarea>
+              <button id="webFreeRelayPasteImportBtn" class="button button-primary" type="button" disabled>Validar JSON pegado</button>
+              <div class="relay-or-divider"><span>O seleccionar un archivo</span></div>
+              <label for="webFreeRelayImportFile">Archivo JSON de llamadas</label>
+              <input id="webFreeRelayImportFile" type="file" accept=".json,application/json">
+              <button id="webFreeRelayImportBtn" class="button button-secondary" type="button" disabled>Validar archivo e importar</button>
+              <div id="webFreeRelayImportResult" class="chat-bridge-result">Primero prepará tu conexión.</div>
+              <button id="webFreeRelayCopyRepairBtn" class="button button-secondary" type="button" disabled>Copiar indicaciones para corregir</button>
+              <textarea id="webFreeRelayRepairPrompt" rows="4" readonly hidden aria-label="Indicaciones para corregir llamadas rechazadas"></textarea>
+            </div>
+            <div class="chat-bridge-card relay-assist-card">
+              <div class="advanced-title"><span>03</span><b>Automatización directa con un modelo</b><span class="count-tag">Opcional</span></div>
+              <p>Podés hacer que un modelo conectado a NODO prepare llamadas sin copiar el catálogo a otra web. Ollama local no requiere API paga. Los proveedores externos pueden cobrar por uso.</p>
+              <label for="webFreeRelayAssistProvider">Proveedor</label>
+              <select id="webFreeRelayAssistProvider">
+                <option value="ollama">Ollama local · sin API paga</option>
+                <option value="openai-compatible">OpenAI compatible · revisar costo de la dirección</option>
+                <option value="openai">OpenAI API · puede generar cargos</option>
+                <option value="anthropic">Anthropic API · puede generar cargos</option>
+              </select>
+              <label for="webFreeRelayAssistModel">Modelo</label>
+              <input id="webFreeRelayAssistModel" type="text" maxlength="128" value="qwen2.5:7b" placeholder="Ej. qwen2.5:7b">
+              <label for="webFreeRelayAssistTask">¿Qué querés que haga?</label>
+              <textarea id="webFreeRelayAssistTask" rows="4" maxlength="4000" placeholder="Ej. Revisá el estado de NODO y detectá alertas importantes."></textarea>
+              <button id="webFreeRelayAssistBtn" class="button button-primary" type="button" disabled>Generar llamadas con el modelo</button>
+              <div id="webFreeRelayAssistResult" class="chat-bridge-result">Necesitás una sesión activa y el proveedor configurado en NODO.</div>
+              <small>El modelo solo propone llamadas. NODO valida los argumentos y las deja pendientes de tu aprobación; nunca ejecuta automáticamente. El texto del pedido y la respuesta no se guardan en el historial del relay.</small>
+            </div>
+          </div>
+          <div class="chat-bridge-review">
+            <div class="panel-heading"><div><p class="eyebrow">Aprobación de herramientas</p><h4>Llamadas y resultados</h4></div><div class="chat-bridge-actions"><button id="webFreeRelayRefreshBtn" class="button button-secondary" type="button" disabled>Actualizar</button><button id="webFreeRelayDownloadResultsBtn" class="button button-secondary" type="button" disabled>Descargar resultados</button><button id="webFreeRelayCopyResultsBtn" class="button button-secondary" type="button" disabled>Copiar resultados</button></div></div>
+            <div id="webFreeRelayExecutionBoard" class="relay-execution-board" aria-live="polite"><div class="relay-execution-empty"><b>Monitor de llamadas</b><small>Cuando importes propuestas, vas a ver acá cuántas esperan aprobación, están ejecutándose, terminaron o fallaron.</small></div></div>
+            <div id="webFreeRelayCalls" class="chat-bridge-proposals"><div class="empty-state">Todavía no hay llamadas importadas.</div></div>
+            <div class="chat-bridge-integrity" id="webFreeRelaySafety">Todas las llamadas requieren aprobación local. Las herramientas vuelven a verificar permisos NODO al ejecutarse.</div>
+          </div>
+          <div class="plugin-footnote">Importar no ejecuta nada. Cada llamada se ejecuta como administrador local solo después de confirmar en NODO. El modelo recibe únicamente los resultados que decidas copiar o descargar. No se incluye el token de NODO en ningún JSON.</div>
+        </div>
+
+        <div class="chat-bridge-review" id="remoteMcpConnector">
+          <div class="panel-heading"><div><p class="eyebrow">Servidores MCP</p><h4>Conector MCP remoto · Claude Free y clientes compatibles</h4></div><span class="count-tag">Conexión HTTP</span></div>
+          <p class="panel-description">Publica solo la dirección MCP mediante un túnel HTTPS. Claude Free admite un conector personalizado remoto; otros clientes compatibles con MCP Streamable HTTP también pueden usarlo. El servidor local del panel y la API administrativa no se exponen a través del gateway.</p>
+          <div class="chat-bridge-grid">
+            <div class="chat-bridge-card">
+              <div class="advanced-title"><span>01</span><b>Crear credencial delegada</b><span class="count-tag">Permisos mínimos</span></div>
+              <p>Genera un token independiente con los permisos necesarios para descubrir e invocar las herramientas MCP actuales. No incluye credenciales de administrador ni permisos para gestionar usuarios, políticas o claves.</p>
+              <label for="remoteMcpLabel">Nombre de la conexión</label>
+              <input id="remoteMcpLabel" maxlength="80" value="NODO Claude Free MCP">
+              <button id="remoteMcpCreateBtn" class="button button-primary" type="button">Crear credencial MCP</button>
+              <textarea id="remoteMcpToken" aria-label="Token MCP generado" rows="3" readonly hidden placeholder="El token se mostrará una sola vez…"></textarea>
+              <div class="chat-bridge-actions"><button id="remoteMcpCopyTokenBtn" class="button button-secondary" type="button" disabled>Copiar token</button><span id="remoteMcpCredentialMeta" class="chat-bridge-meta">Todavía no se creó una credencial.</span></div>
+            </div>
+            <div class="chat-bridge-card">
+              <div class="advanced-title"><span>02</span><b>Publicar gateway aislado</b><span class="count-tag">Solo por MCP</span></div>
+              <p>Iniciá NODO normalmente. Para conservar el mismo conector de Claude, configurá primero un túnel nombrado una sola vez. Requiere una cuenta Cloudflare y un dominio/zona administrado por Cloudflare.</p>
+              <code class="remote-mcp-command">setup_claude_mcp_stable_tunnel.bat</code>
+              <p>El asistente abre Cloudflare Login, crea el túnel nombrado y guarda un hostname fijo. Después ejecutá:</p>
+              <code class="remote-mcp-command">run_claude_mcp_gateway.bat</code>
+              <p>El launcher detecta el túnel estable y reutiliza la misma URL en cada inicio. Solo tenés que actualizar una vez el conector si venías usando una URL Quick Tunnel temporal. Sin dominio, el modo Quick Tunnel sigue disponible pero cambia la URL al reiniciar.</p>
+              <div class="chat-bridge-actions">
+                <a class="button button-secondary chat-bridge-link" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Abrir Claude</a>
+                <a class="button button-secondary chat-bridge-link" href="https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/" target="_blank" rel="noopener noreferrer">Guía del túnel</a>
+              </div>
+              <small>URL para Claude: <code>https://TU-HOST.trycloudflare.com/mcp</code></small>
+            </div>
+          </div>
+          <div class="chat-bridge-card">
+            <div class="advanced-title"><span>03</span><b>Agregar conector en Claude Free</b><span class="count-tag">1 conector propio</span></div>
+            <ol class="remote-mcp-steps">
+              <li>Configurá el túnel estable con <code>setup_claude_mcp_stable_tunnel.bat</code> (una sola vez). Si migrás desde Quick Tunnel, cambiá la URL del conector una sola vez; luego no la vuelvas a modificar.</li>
+              <li>En Claude: <b>Customize → Connectors → Add → Custom → Web</b>.</li>
+              <li>Nombre: <b>NODO Edge</b>. URL: el hostname estable HTTPS terminado en <code>/mcp</code>.</li>
+              <li>En autenticación elegí <b>No sign in</b> y añadí el header <code>Authorization</code> con valor <code>Bearer TU_TOKEN_NODO</code>.</li>
+              <li>Guardá el conector y habilitalo en una conversación. Pedile a Claude que consulte, analice o utilice las herramientas disponibles de NODO.</li>
+            </ol>
+            <div class="plugin-footnote">Importante: las llamadas MCP se ejecutan directamente bajo los permisos del token delegado; no hay confirmación manual por cada llamada. Revocá el token desde Credenciales para agentes cuando termines. Un túnel nombrado conserva el hostname; Quick Tunnels son temporales. No expongas el panel administrativo.</div>
+          </div>
+        </div>
+        <div class="plugin-footnote">Aprobar una propuesta del puente de chat solo la marca como <code>approved_manual_only</code>. El modo Web de ChatGPT no automatiza ni accede a tu sesión. El conector remoto MCP está pensado para clientes que aceptan conectores personalizados, como Claude Free.</div>
+      </section>
+
+
+      <section class="panel advanced-panel" id="qaSandboxPanel">
+        <div class="panel-heading"><div><p class="eyebrow">Pruebas aisladas</p><h3>Pruebas reales aisladas</h3></div><span class="status-pill" id="qaSandboxStatusPill"><i></i> SIN VERIFICAR</span></div>
+        <p class="panel-description">Ejecuta únicamente pytest dentro de una imagen OCI construida y atestada. El proyecto se copia a un snapshot de solo lectura; el contenedor no tiene red, secretos del host ni acceso de escritura al proyecto. No acepta comandos arbitrarios ni ejecuta pruebas en el proceso principal.</p>
+        <div class="advanced-grid">
+          <article class="advanced-card">
+            <div class="advanced-title"><span><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-shield"></use></svg></span><b>Ejecutar suite del proyecto</b><span class="count-tag">Aislado y sin red</span></div>
+            <form id="qaSandboxRunForm" class="advanced-form">
+              <label for="qaSandboxProjectId">ID del proyecto</label><input id="qaSandboxProjectId" type="text" maxlength="48" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,47}" placeholder="mi-proyecto" required>
+              <label for="qaSandboxTarget">Carpeta de tests permitida</label><select id="qaSandboxTarget"><option value="tests">tests/</option><option value="qa/tests">qa/tests/</option></select>
+              <button class="button button-primary" id="qaSandboxRunBtn" type="submit" disabled>Ejecutar pruebas aisladas</button>
+              <button class="button button-secondary" id="qaSandboxRefreshBtn" type="button">Actualizar estado</button>
+            </form>
+            <small class="advanced-footnote">La imagen requiere Docker o Podman y una construcción explícita con NODO_QA_SANDBOX_BASE_IMAGE fijada por digest SHA-256. La ejecución puede tardar hasta 180 segundos y correr código del proyecto, siempre dentro del contenedor aislado.</small>
+          </article>
+          <article class="advanced-card">
+            <div class="advanced-title"><span class="advanced-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-chart"></use></svg></span><b>Estado y evidencias</b><span class="count-tag">Última ejecución</span></div>
+            <div id="qaSandboxStatus" class="advanced-result">Comprobando disponibilidad de Docker/Podman…</div>
+            <pre id="qaSandboxResult" class="advanced-result" aria-live="polite">Todavía no se ejecutaron pruebas.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel safety-panel" id="safety">
+        <div class="safety-icon"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-shield"></use></svg></div><div class="safety-text"><b>Modo seguro · Sin control físico</b><p>NODO no incluye actuadores físicos. Las simulaciones son sintéticas; MQTT solo recibe telemetría. Los backups integrales cifrados se gestionan mediante `nodo-edge continuity`. La inspección de plugins no ejecuta código de terceros. No conectes esta versión a procesos industriales críticos.</p></div><a href="/docs" target="_blank" rel="noreferrer">Ver API ↗</a>
+      </section>
+      <footer class="footer"><span>© NODO EDGE v1.0.0 · INFRAESTRUCTURA ABIERTA</span><span>Construido para conectar agentes con capacidades.</span></footer>
+    </main>
+  </div>
+
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+  <dialog class="ui-preferences-dialog" id="uiPreferencesDialog" aria-labelledby="uiPreferencesTitle">
+    <form method="dialog" class="ui-preferences-shell" id="uiPreferencesForm">
+      <header class="ui-preferences-header">
+        <div><p class="eyebrow">Experiencia</p><h2 id="uiPreferencesTitle">Comodidad de la interfaz</h2><p>Personalizá el tamaño, el espacio y el movimiento. Estos cambios se guardan solo en este navegador.</p></div>
+        <button class="icon-button" type="submit" value="close" aria-label="Cerrar preferencias">×</button>
+      </header>
+      <div class="ui-preferences-grid">
+        <label class="ui-preference-field" for="uiDensity"><span><b>Densidad visual</b><small>Elegí cuánto espacio querés entre controles y paneles.</small></span><select id="uiDensity" name="density"><option value="comfortable">Cómoda</option><option value="spacious">Amplia</option><option value="compact">Compacta</option></select></label>
+        <label class="ui-preference-field" for="uiTextSize"><span><b>Tamaño del texto</b><small>La opción grande facilita la lectura.</small></span><select id="uiTextSize" name="textSize"><option value="normal">Normal</option><option value="large">Grande</option></select></label>
+        <label class="ui-preference-toggle" for="uiReduceMotion"><input id="uiReduceMotion" name="reduceMotion" type="checkbox"><span><b>Reducir animaciones</b><small>Desactiva movimientos decorativos y transiciones intensas.</small></span></label>
+      </div>
+      <footer class="ui-preferences-footer"><button id="uiPreferencesReset" class="button button-secondary" type="button">Restablecer</button><button class="button button-primary" type="submit" value="close">Guardar y cerrar</button></footer>
+    </form>
+  </dialog>
+  <dialog class="command-palette" id="commandPalette" aria-labelledby="commandPaletteTitle">
+    <div class="command-palette-shell">
+      <div class="command-palette-search"><svg class="ui-icon" aria-hidden="true"><use href="/static/icons.svg#icon-search"></use></svg><label class="sr-only" id="commandPaletteTitle" for="commandPaletteInput">Buscar módulos y acciones</label><input id="commandPaletteInput" type="search" placeholder="Buscar módulos, espacios y herramientas…" autocomplete="off"><kbd>ESC</kbd></div>
+      <div class="command-palette-label">NAVEGACIÓN</div>
+      <div id="commandPaletteResults" class="command-palette-results" role="listbox" aria-label="Resultados de navegación"></div>
+      <div class="command-palette-footer"><span>ENTRAR PARA ABRIR</span><span><kbd>↑</kbd><kbd>↓</kbd> PARA MOVERSE</span><span><kbd>ESC</kbd> PARA CERRAR</span></div>
+    </div>
+  </dialog>
+  <div id="loginOverlay" class="login-overlay hidden">
+    <form id="loginForm" class="login-card">
+      <div class="brand login-brand"><span class="brand-mark"><img src="/static/nodo-mark.svg?v=1.0.0" alt="" width="32" height="32"></span><span><strong>NODO</strong> <small>EDGE</small><span class="sr-only">, inicio</span></span></div>
+      <p class="eyebrow">Acceso de administración</p><h2>Conectate a tu nodo</h2><p>Ingresá el token local de administrador. Se guarda solo durante esta sesión del navegador.</p>
+      <label for="tokenInput">Token de acceso</label><input id="tokenInput" type="password" autocomplete="current-password" placeholder="Token de administrador" required>
+      <div id="loginError" class="login-error" role="alert"></div><button class="button button-primary full-width" type="submit">Conectar con NODO <span>→</span></button>
+      <small class="login-hint">El token local se guarda solo en esta sesión. Lo encontrás en el archivo <code>data/admin.token</code> o en la consola donde iniciaste NODO.</small>
+    </form>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="nodi-helper" id="nodiHelper" aria-live="polite">
+    <button class="nodi-launcher" id="nodiLauncher" type="button" aria-expanded="false" aria-controls="nodiGuidePanel">
+      <span class="nodi-launcher-mascot nodi-mascot-stage"><img class="nodi-plush-image" src="/static/nodi-plush-3d.webp?v=1.0.0" alt=""><svg class="nodi-eyes-overlay" viewBox="0 0 1213 1296" aria-hidden="true"><g class="nodi-eye-blink" transform="translate(492 493)"><ellipse rx="55" ry="62" fill="#07162a"/><ellipse rx="35" ry="45" fill="#67efff"/><ellipse cy="13" rx="17" ry="28" fill="#05213b"/><ellipse cx="-12" cy="-17" rx="9" ry="12" fill="#fff"/></g><g class="nodi-eye-blink nodi-eye-blink-right" transform="translate(786 459)"><ellipse rx="55" ry="62" fill="#07162a"/><ellipse rx="35" ry="45" fill="#67efff"/><ellipse cy="13" rx="17" ry="28" fill="#05213b"/><ellipse cx="-12" cy="-17" rx="9" ry="12" fill="#fff"/></g></svg></span>
+      <span class="nodi-launcher-copy"><b>Nodi</b> <small>Tu guía de NODO</small></span>
+      <span class="nodi-launcher-help" aria-hidden="true"><svg class="ui-icon"><use href="/static/icons.svg#icon-message"></use></svg></span>
+    </button>
+    <section class="nodi-guide-panel" id="nodiGuidePanel" role="dialog" aria-modal="false" aria-labelledby="nodiGuideTitle" hidden>
+      <header class="nodi-guide-header">
+        <div class="nodi-guide-identity"><span class="nodi-guide-avatar nodi-mascot-stage"><img class="nodi-plush-image" src="/static/nodi-plush-3d.webp?v=1.0.0" alt=""><svg class="nodi-eyes-overlay" viewBox="0 0 1213 1296" aria-hidden="true"><g class="nodi-eye-blink" transform="translate(492 493)"><ellipse rx="55" ry="62" fill="#07162a"/><ellipse rx="35" ry="45" fill="#67efff"/><ellipse cy="13" rx="17" ry="28" fill="#05213b"/><ellipse cx="-12" cy="-17" rx="9" ry="12" fill="#fff"/></g><g class="nodi-eye-blink nodi-eye-blink-right" transform="translate(786 459)"><ellipse rx="55" ry="62" fill="#07162a"/><ellipse rx="35" ry="45" fill="#67efff"/><ellipse cy="13" rx="17" ry="28" fill="#05213b"/><ellipse cx="-12" cy="-17" rx="9" ry="12" fill="#fff"/></g></svg></span><span><b id="nodiGuideTitle">Hola, soy Nodi</b><small>Te acompaño paso a paso</small></span></div>
+        <button class="nodi-close" id="nodiClose" type="button" aria-label="Cerrar la guía"><svg class="ui-icon"><use href="/static/icons.svg#icon-close"></use></svg></button>
+      </header>
+      <div class="nodi-guide-progress"><div class="nodi-progress-copy"><span id="nodiStepCount">Bienvenida</span><span>GUÍA RÁPIDA</span></div><div class="nodi-progress-track" id="nodiProgressTrack" aria-hidden="true"></div></div>
+      <div class="nodi-guide-body" aria-live="polite">
+        <p class="nodi-step-eyebrow" id="nodiStepEyebrow">UN RECORRIDO SENCILLO</p>
+        <h3 id="nodiStepHeading">¡Qué bueno tenerte acá!</h3>
+        <p id="nodiStepText">Te voy a mostrar cómo usar NODO con palabras simples. No necesitás saber programación para empezar.</p>
+        <div class="nodi-step-tip" id="nodiStepTip">Podés cerrar esta guía cuando quieras y volver a abrirla desde el botón de Nodi.</div>
+        <div class="nodi-context-card" id="nodiContextCard"><b>Una ayuda para este lugar</b><span>Cuando abras Nodi, te voy a mostrar consejos relacionados con la pantalla que estás usando.</span><button id="nodiContextOpen" type="button" hidden>Mostrar esta parte</button></div>
+      </div>
+      <form class="nodi-quick-question" id="nodiQuickQuestionForm">
+        <label class="sr-only" for="nodiQuickQuestion">Preguntale a Nodi qué podés hacer</label>
+        <input id="nodiQuickQuestion" type="text" maxlength="1800" placeholder="¿Qué querés hacer en NODO?" autocomplete="off">
+        <button class="button button-primary" id="nodiAskButton" type="submit">Consultar</button>
+      </form>
+      <div class="nodi-connected-mode">
+        <label class="nodi-ai-switch" for="nodiUseConnectedAi"><input id="nodiUseConnectedAi" type="checkbox"><span><b>Usar una IA conectada</b><small>Para respuestas más completas. Puede consumir créditos.</small></span></label>
+        <div class="nodi-ai-config" id="nodiAiConfig" hidden>
+          <label for="nodiAiProvider">Proveedor<select id="nodiAiProvider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="gemini">Google Gemini</option><option value="deepseek">DeepSeek</option><option value="ollama">Ollama local</option><option value="openai-compatible">OpenAI-compatible</option></select></label>
+          <label for="nodiAiModel">Modelo<input id="nodiAiModel" type="text" maxlength="128" placeholder="ID exacto del modelo"></label>
+          <small>La pregunta se enviará al proveedor elegido mediante el motor seguro de NODO. Las claves permanecen en el servidor; NODO no guarda el texto de la pregunta ni la respuesta.</small>
+        </div>
+      </div>
+      <p class="nodi-local-help-note" id="nodiHelpModeNote">Modo guía local: uso la ayuda incluida y los datos visibles de tu espacio. Tu pregunta no sale de NODO.</p>
+      <div class="nodi-guide-target-row"><button id="nodiShowTarget" class="nodi-show-target" type="button" hidden><svg class="ui-icon"><use href="/static/icons.svg#icon-arrow-up-right"></use></svg><span>Mostrarme esta parte</span></button><span id="nodiStepNote">También podés recorrerla a tu ritmo.</span></div>
+      <footer class="nodi-guide-footer">
+        <button class="nodi-text-action" id="nodiSkip" type="button">Ahora no</button>
+        <div class="nodi-nav-actions"><button class="button button-secondary" id="nodiPrevious" type="button" disabled>Volver</button><button class="button button-primary" id="nodiNext" type="button">Empezar</button></div>
+      </footer>
+      <button class="nodi-restart" id="nodiRestart" type="button">Volver al principio de la guía</button>
+    </section>
+  </div>
+  <script src="/static/security-rendering.js?v=1.0.0"></script>
+  <script src="/static/modules/visuals.js?v=1.0.0"></script>
+  <script src="/static/modules/monitor.js?v=1.0.0"></script>
+  <script src="/static/modules/integrations.js?v=1.0.0"></script>
+  <script src="/static/modules/relay.js?v=1.0.0"></script>
+  <script src="/static/modules/studio.js?v=1.0.0"></script>
+  <script src="/static/modules/assistant.js?v=1.0.0"></script>
+  <script src="/static/modules/superate.js?v=1.0.0"></script>
+  <script src="/static/modules/devices.js?v=1.0.0"></script>
+  <script src="/static/app.js?v=1.0.0"></script>
+  <script src="/static/experience.js?v=1.0.0"></script>
+  <script src="/static/office-viewcode.js?v=1.0.0"></script>
+  <script src="/static/nodi-guide.js?v=1.0.0"></script>
+</body>
+</html>

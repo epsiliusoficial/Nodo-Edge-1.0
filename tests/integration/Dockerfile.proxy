@@ -1,0 +1,4 @@
+ARG PYTHON_BASE_IMAGE=docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM ${PYTHON_BASE_IMAGE}
+COPY tests/integration/tls_proxy.py /opt/nodo/tls_proxy.py
+CMD ["python", "/opt/nodo/tls_proxy.py"]

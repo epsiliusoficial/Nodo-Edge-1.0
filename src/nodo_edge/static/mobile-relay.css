@@ -1,0 +1,170 @@
+/* NODO Edge v1.17.0 — guided AI relay and comfortable phone controls. */
+.relay-quickstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.relay-quickstart>div{display:flex;align-items:center;gap:9px;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:rgba(128,157,190,.04)}
+.relay-quickstart>div>b{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border:1px solid rgba(104,194,219,.32);border-radius:8px;color:var(--cyan);font:700 12px 'DM Mono',monospace}
+.relay-quickstart span{display:grid;gap:3px;min-width:0}
+.relay-quickstart strong{font-size:12px;color:var(--text)}
+.relay-quickstart small{font-size:12px;color:var(--muted);line-height:1.4}
+.relay-setup-card>label,.relay-import-card>label{display:block;margin:11px 0 5px;color:#a8bdd0;font-size:12px;font-weight:650}
+.relay-setup-card>select,.relay-import-card>textarea{width:100%;min-width:0;border:1px solid #2a4055;border-radius:8px;background:#0c111d;color:#d7e8f5;padding:10px 11px;font:12px/1.45 inherit}
+.relay-setup-card>select{min-height:44px}
+.relay-setup-card>small{display:block;margin:8px 0 12px;color:#8698c1;font-size:12px;line-height:1.55}
+.relay-import-card>textarea{min-height:150px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.relay-import-card>input[type=file]{width:100%;min-height:44px;padding:8px;border:1px dashed rgba(151,177,206,.24);border-radius:8px;background:rgba(128,157,190,.035)}
+.relay-or-divider{display:flex;align-items:center;gap:8px;margin:13px 0 4px;color:#657cb0;font-size:12px}
+.relay-or-divider:before,.relay-or-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+#chatGptFreeRelay .relay-setup-card .button-primary,#chatGptFreeRelay .relay-import-card .button-primary{width:100%;margin-top:8px}
+#chatGptFreeRelay .chat-bridge-actions .button{min-height:42px;flex:1 1 140px;font-size:12px}
+#chatGptFreeRelay .chat-bridge-card textarea{font-size:12px;min-height:110px;overflow-wrap:anywhere}
+#webFreeRelayPrompt{min-height:160px}
+#webFreeRelayPasteJson{min-height:150px}
+#webFreeRelayCalls pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#chatGptFreeRelay .chat-bridge-proposal{min-width:0;overflow:hidden}
+#chatGptFreeRelay .chat-bridge-review-actions .button{min-height:44px}
+@media(max-width:760px){
+  .relay-quickstart{grid-template-columns:1fr;gap:7px}
+  .relay-quickstart>div{padding:9px 11px}
+  .relay-quickstart>div>b{flex-basis:28px;width:28px;height:28px}
+  #chatGptFreeRelay{scroll-margin-top:72px}
+  #chatGptFreeRelay .panel-heading{align-items:flex-start;flex-direction:column}
+  #chatGptFreeRelay .chat-bridge-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  #chatGptFreeRelay .chat-bridge-card{padding:13px}
+  #chatGptFreeRelay .chat-bridge-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #chatGptFreeRelay .chat-bridge-actions .button{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+  #chatGptFreeRelay .chat-bridge-actions .chat-bridge-link{grid-column:1/-1}
+  #chatGptFreeRelay .relay-import-card .button{width:100%;min-height:46px}
+  #chatGptFreeRelay .chat-bridge-proposal-head{align-items:flex-start}
+  #chatGptFreeRelay .chat-bridge-proposal-head .plugin-status{white-space:normal}
+  #chatGptFreeRelay .chat-bridge-review .chat-bridge-actions{width:100%;grid-template-columns:1fr}
+  #chatGptFreeRelay .chat-bridge-review .chat-bridge-actions .button{width:100%}
+  #chatGptFreeRelay .chat-bridge-card p{font-size:12px;line-height:1.6}
+  #chatGptFreeRelay .chat-bridge-card>small{font-size:12px}
+  #webFreeRelaySafety{font-size:12px;line-height:1.5}
+}
+@media(max-width:420px){
+  #chatGptFreeRelay .chat-bridge-actions{grid-template-columns:1fr}
+  #chatGptFreeRelay .chat-bridge-actions .chat-bridge-link{grid-column:auto}
+  #chatGptFreeRelay .advanced-title .count-tag{margin-left:0}
+}
+
+.relay-copy-fallback{display:block;width:100%;min-height:190px;margin-top:10px;border:1px solid #4b6c85;border-radius:8px;background:#0b0f18;color:#e6f3ff;padding:10px;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.relay-copy-fallback[hidden]{display:none}
+
+/* v1.17.0 — repair loop and optional local-model automation */
+.relay-assist-card>label{display:block;margin:11px 0 5px;color:#a8bdd0;font-size:12px;font-weight:650}
+.relay-assist-card>select,.relay-assist-card>input,.relay-assist-card>textarea{display:block;width:100%;min-width:0;min-height:42px;padding:10px 11px;border:1px solid #2a4055;border-radius:8px;background:#0c111d;color:#d7e8f5;font:12px/1.45 inherit}
+.relay-assist-card>textarea{min-height:105px;resize:vertical}
+.relay-assist-card>small{display:block;margin-top:9px;color:#8698c1;font-size:12px;line-height:1.55}
+#chatGptFreeRelay .relay-assist-card .button-primary{width:100%;margin-top:10px;min-height:44px}
+#webFreeRelayRepairPrompt{width:100%;min-height:95px;margin-top:10px;padding:10px;border:1px solid #424e6b;border-radius:8px;background:#0b0f18;color:#cde0f1;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+#webFreeRelayRepairPrompt[hidden]{display:none}
+@media(max-width:760px){.relay-assist-card>select,.relay-assist-card>input,.relay-assist-card>textarea{font-size:16px;min-height:46px}.relay-assist-card>textarea{min-height:120px}#chatGptFreeRelay .relay-assist-card .button{min-height:48px;font-size:13px}}
+
+/* v1.17.0 — quick demo, visible progress and one-tap handoff. */
+#chatGptFreeRelay .relay-quickstart{grid-template-columns:repeat(5,minmax(0,1fr))}
+#chatGptFreeRelay .relay-step{position:relative;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+#chatGptFreeRelay .relay-step.is-active{border-color:rgba(104,194,219,.58);background:rgba(104,194,219,.08);transform:translateY(-1px)}
+#chatGptFreeRelay .relay-step.is-done> b{background:rgba(104,194,219,.16);border-color:rgba(104,194,219,.7);color:#8ef4e9}
+#chatGptFreeRelay .relay-step.is-done> b:after{content:'✓';font:700 12px sans-serif}
+#chatGptFreeRelay .relay-step.is-done> b{font-size:0}
+.relay-demo-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;padding:15px 16px;border:1px solid rgba(104,194,219,.26);border-radius:12px;background:linear-gradient(115deg,rgba(48,125,143,.15),rgba(128,157,190,.045))}
+.relay-demo-banner>div{display:grid;gap:4px;min-width:0}
+.relay-demo-banner strong{font-size:12px;color:var(--text)}
+.relay-demo-banner small{font-size:12px;line-height:1.5;color:var(--muted)}
+.relay-demo-banner .button{flex:0 0 auto;min-height:42px}
+.relay-task-presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.relay-task-presets button{border:1px solid rgba(128,157,190,.25);border-radius:999px;background:rgba(128,157,190,.07);color:#b8cadb;padding:7px 10px;font:600 12px/1.2 inherit;cursor:pointer;min-height:32px}
+.relay-task-presets button:hover,.relay-task-presets button.is-selected{border-color:rgba(104,194,219,.58);background:rgba(104,194,219,.12);color:#d8ffff}
+.relay-history-row{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.relay-history-row>label{display:block;margin:0 0 6px;color:#a8bdd0;font-size:12px;font-weight:650}
+.relay-history-row>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.relay-history-row select{width:100%;min-width:0;min-height:42px;border:1px solid #2a4055;border-radius:8px;background:#0c111d;color:#d7e8f5;padding:8px 10px;font:12px/1.4 inherit}
+.relay-history-row .button{min-height:42px}
+@media(max-width:1000px){#chatGptFreeRelay .relay-quickstart{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  #chatGptFreeRelay .relay-quickstart{grid-template-columns:1fr;gap:7px}
+  .relay-demo-banner{align-items:stretch;flex-direction:column;gap:10px;padding:13px}
+  .relay-demo-banner .button{width:100%;min-height:48px}
+  .relay-task-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .relay-task-presets button{min-height:42px;white-space:normal;line-height:1.35}
+  .relay-history-row>div{grid-template-columns:minmax(0,1fr)}
+  .relay-history-row .button{width:100%;min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){#chatGptFreeRelay .relay-step{transition:none}}
+
+/* v1.17.0 — visible task plan before starting an AI relay. */
+.relay-plan-builder{display:grid;gap:9px;margin:14px 0;padding:13px;border:1px solid rgba(104,194,219,.22);border-radius:11px;background:linear-gradient(145deg,rgba(39,100,118,.10),rgba(128,157,190,.035))}
+.relay-plan-builder-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.relay-plan-builder-heading>div{display:grid;gap:4px;min-width:0}
+.relay-plan-builder-heading b{font-size:12px;color:var(--text)}
+.relay-plan-builder-heading small{font-size:12px;line-height:1.55;color:var(--muted)}
+.relay-plan-builder>#webFreeRelayPlanBtn,.relay-plan-builder>#webFreeRelayPlanPrepareBtn{width:100%;min-height:44px}
+.relay-plan-result{min-width:0}
+.relay-plan-overview{display:grid;gap:12px;padding:13px;border:1px solid rgba(128,157,190,.23);border-radius:9px;background:rgba(5,14,24,.58)}
+.relay-plan-overview-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.relay-plan-overview-title>div{display:grid;gap:4px;min-width:0}
+.relay-plan-overview-title .eyebrow{font-size:12px;letter-spacing:.12em;color:var(--cyan)}
+.relay-plan-overview-title h5{margin:0;color:var(--text);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.relay-plan-status{flex:0 0 auto;border:1px solid rgba(104,194,219,.34);border-radius:999px;padding:5px 8px;color:#a6f0e8;font-size:12px;font-weight:750;letter-spacing:.05em}
+.relay-plan-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.relay-plan-metrics>div{display:grid;align-content:start;gap:4px;min-width:0;padding:9px;border:1px solid rgba(128,157,190,.16);border-radius:7px;background:rgba(128,157,190,.045)}
+.relay-plan-metrics small,.relay-plan-metrics span{font-size:12px;line-height:1.4;color:var(--muted)}
+.relay-plan-metrics b{font-size:15px;color:var(--text);overflow-wrap:anywhere}
+.relay-plan-note{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.relay-plan-section{display:grid;gap:7px}
+.relay-plan-section h6{margin:0;color:var(--text);font-size:12px;font-weight:750;letter-spacing:.04em}
+.relay-plan-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.relay-plan-tool{display:grid;gap:5px;min-width:0;padding:9px;border:1px solid rgba(128,157,190,.18);border-radius:7px;background:rgba(128,157,190,.035)}
+.relay-plan-tool>div{display:flex;justify-content:space-between;align-items:flex-start;gap:7px}
+.relay-plan-tool>div>b{font:650 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#cfe6f5;overflow-wrap:anywhere}
+.relay-plan-risk{flex:0 0 auto;padding:3px 5px;border-radius:4px;font-size:12px;font-weight:800;letter-spacing:.03em}
+.relay-plan-risk.is-read{background:rgba(79,190,145,.13);color:#88e1bd}
+.relay-plan-risk.is-privileged{background:rgba(224,166,82,.13);color:#ffd08c}
+.relay-plan-tool p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.relay-plan-tool>small{color:#899ac2;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.relay-plan-steps{display:grid;gap:6px}
+.relay-plan-step{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding:8px;border:1px solid rgba(128,157,190,.16);border-radius:7px}
+.relay-plan-step>span{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;border:1px solid rgba(104,194,219,.35);color:var(--cyan);font-size:12px;font-weight:800}
+.relay-plan-step>div{display:grid;gap:3px;min-width:0}
+.relay-plan-step b{font-size:12px;color:var(--text)}
+.relay-plan-step small{font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.relay-plan-scope-list{margin:0;padding:8px;border-radius:6px;background:rgba(128,157,190,.05);font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b8cde0;overflow-wrap:anywhere}
+.relay-plan-section ul,.relay-plan-warnings ul{margin:0;padding-left:17px;color:var(--muted);font-size:12px;line-height:1.55}
+.relay-plan-warnings{display:grid;gap:5px;padding:9px;border:1px solid rgba(224,166,82,.23);border-radius:7px;background:rgba(224,166,82,.05)}
+.relay-plan-warnings>b{font-size:12px;color:#ffd08c}
+.relay-plan-approval{margin:0;padding-top:9px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:#a4c0d2}
+@media(max-width:760px){.relay-plan-builder{padding:11px}.relay-plan-overview{padding:10px}.relay-plan-overview-title{flex-direction:column}.relay-plan-metrics{grid-template-columns:1fr}.relay-plan-metrics>div{grid-template-columns:minmax(0,1fr) auto;align-items:center}.relay-plan-metrics b{grid-row:2}.relay-plan-metrics span{grid-column:2;grid-row:2;text-align:right}.relay-plan-tools{grid-template-columns:minmax(0,1fr)}.relay-plan-tool>div{align-items:flex-start}.relay-plan-builder-heading{flex-direction:column}.relay-plan-status{white-space:normal}}
+
+/* v1.18.0 — dependency-aware plan and explicit per-call approval points. */
+.relay-plan-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.relay-plan-stage{display:grid;gap:5px;min-width:0;padding:10px;border:1px solid rgba(104,194,219,.2);border-radius:8px;background:rgba(27,38,63,.18)}
+.relay-plan-stage-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.relay-plan-stage-head>span:first-child{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--cyan)}
+.relay-plan-stage-state{font-size:12px;font-weight:800;letter-spacing:.04em}
+.relay-plan-stage-state.is-matched{color:#88e1bd}
+.relay-plan-stage-state.is-unmatched{color:#ffd08c}
+.relay-plan-stage>b{font-size:12px;line-height:1.4;color:var(--text);overflow-wrap:anywhere}
+.relay-plan-stage>small{font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.relay-plan-approvals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.relay-plan-approval-point{display:grid;gap:4px;padding:9px;border:1px solid rgba(224,166,82,.22);border-radius:7px;background:rgba(224,166,82,.045)}
+.relay-plan-approval-point>b{font-size:12px;color:var(--text)}
+.relay-plan-approval-point>small{font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.relay-plan-approval-point>.is-privileged{color:#ffd08c}
+@media(max-width:760px){.relay-plan-stages,.relay-plan-approvals{grid-template-columns:minmax(0,1fr)}}
+
+/* v1.18.0 — visible per-call relay execution monitor (manual approval workflow). */
+.relay-execution-board{display:grid;gap:9px;margin:10px 0;padding:11px;border:1px solid rgba(104,194,219,.2);border-radius:9px;background:rgba(7,18,30,.5)}
+.relay-execution-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.relay-execution-head>div{display:grid;gap:3px}
+.relay-execution-head b,.relay-execution-empty b{font-size:12px;color:var(--text)}
+.relay-execution-head small,.relay-execution-empty small,.relay-execution-note{font-size:12px;line-height:1.45;color:var(--muted)}
+.relay-execution-head>span{font-size:12px;font-weight:800;color:var(--cyan);white-space:nowrap}
+.relay-execution-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.relay-execution-metrics>div{display:grid;gap:3px;padding:7px;border:1px solid rgba(128,157,190,.16);border-radius:6px;background:rgba(128,157,190,.04)}
+.relay-execution-metrics b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.relay-execution-metrics small{font-size:12px;color:var(--muted);letter-spacing:.05em}
+.relay-execution-track{height:6px;overflow:hidden;border-radius:999px;background:rgba(128,157,190,.16)}
+.relay-execution-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#48b8c6,#69dfba);transition:width .2s ease}
+.relay-execution-note{margin:0}
+.relay-execution-empty{display:grid;gap:4px}
+@media(max-width:760px){.relay-execution-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.relay-execution-head{flex-direction:column}}

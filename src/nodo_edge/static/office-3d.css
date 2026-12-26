@@ -1,0 +1,24 @@
+/* NODO Office: real-time WebGL environment. No external runtime or CDN dependency. */
+.office-room-world{height:510px;min-height:390px;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse at 50% 38%,rgba(47,91,145,.16),transparent 68%),#0a1322;touch-action:pan-y}
+.office-webgl-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;cursor:grab;outline:none;touch-action:none}
+.office-webgl-canvas:active{cursor:grabbing}
+.office-room-world.has-webgl-scene .office-room-orbit,.office-room-world.has-webgl-scene .office-room-floor,.office-room-world.has-webgl-scene .office-agents-layer{display:none!important}
+.office-render-mode{position:absolute;z-index:4;right:12px;bottom:10px;padding:6px 9px;border:1px solid rgba(132,190,226,.19);border-radius:999px;background:rgba(7,15,27,.78);color:#9fc6df;font-size:9px;letter-spacing:.04em;backdrop-filter:blur(12px);pointer-events:none}
+.office-room-world.has-webgl-scene .office-render-mode{border-color:rgba(91,214,174,.25);color:#9ce8c8}
+.office-toolbar>label:not(.office-autonomy){min-width:125px}
+.office-toolbar select{min-width:0;width:100%}
+#officeCameraReset{min-height:39px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#officeCameraReset .ui-icon{width:14px;height:14px}
+.office-room[data-theme="horizon"] .office-room-world{box-shadow:inset 0 0 90px rgba(35,137,210,.08)}
+.office-room[data-theme="loft"] .office-room-world{box-shadow:inset 0 0 90px rgba(200,135,75,.10)}
+.office-room[data-theme="orbital"] .office-room-world{box-shadow:inset 0 0 90px rgba(125,104,238,.12)}
+.office-room[data-theme="garden"] .office-room-world{box-shadow:inset 0 0 90px rgba(64,181,119,.10)}
+.nodi-launcher-mascot,.nodi-guide-avatar{isolation:isolate}
+.nodi-guide-panel{border-color:rgba(92,185,232,.28);box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 38px rgba(48,145,215,.08),inset 0 1px rgba(255,255,255,.055)}
+.nodi-guide-header{background:linear-gradient(110deg,rgba(49,135,200,.15),rgba(123,105,210,.08) 58%,transparent)}
+.nodi-guide-body h3{letter-spacing:-.035em}
+.nodi-step-tip{border-color:rgba(81,185,214,.22);background:linear-gradient(120deg,rgba(56,171,157,.09),rgba(66,123,187,.06));color:#abddeb}
+.nodi-plush-image{will-change:transform}
+@media(max-width:1100px){.office-room-world{height:470px}}
+@media(max-width:700px){.office-room-world{height:390px;min-height:340px}.office-toolbar>label:not(.office-autonomy){flex:1 1 135px}.office-toolbar #officeCameraReset{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.nodi-plush-image{animation:none!important}.office-webgl-canvas{cursor:default}}

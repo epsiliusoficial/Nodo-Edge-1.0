@@ -1,0 +1,13 @@
+{
+  "snapshot_id": "snapshot-lab-0001",
+  "device_id": "sensor-lab-01",
+  "observed_at": "2026-11-21T12:00:00Z",
+  "metrics": {
+    "temperature_c": 21.7,
+    "humidity_pct": 44.2
+  },
+  "units": {
+    "temperature_c": "Cel",
+    "humidity_pct": "%"
+  }
+}

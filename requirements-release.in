@@ -1,0 +1,9 @@
+# Exact direct inputs for standalone Windows/Linux release builds.
+# CI resolves the complete transitive graph with SHA-256 hashes before install.
+-r requirements.in
+-r requirements-build.in
+Pillow==13.0.0
+pyautogui==0.9.54
+psutil==7.2.0
+pywinauto==0.6.9; sys_platform == "win32"
+PyInstaller==6.22.3

@@ -1,0 +1,313 @@
+/* NODO Edge v2.14.0 — responsive layout consolidation and evidence-first tool catalogue */
+:root {
+  --n210-panel: #111829;
+  --n210-panel-raised: #172035;
+  --n210-border: rgba(143, 171, 220, .17);
+  --n210-border-strong: rgba(101, 190, 229, .34);
+  --n210-text: #edf3fc;
+  --n210-muted: #9caec8;
+  --n210-accent: #7ddcf1;
+  --n210-radius: 17px;
+}
+
+/* Prevent children from forcing their grid or flex parents wider than the viewport. */
+html, body, .app-shell, .main-content, .main-content > *, .dashboard-stage,
+.main-content :is(.panel,.advanced-card,.tool-item,.portal-admin-card,.portal-user-card),
+.main-content :is(.content-grid,.lower-grid,.ecosystem-grid,.advanced-grid,.metric-grid,
+.tool-group-grid,.assurance-columns,.tool-quality-layout,.portal-admin-grid,.portal-admin-ticket-layout) {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.main-content { overflow-x: clip; }
+.main-content :is(img,canvas,video,iframe) { max-width: 100%; }
+.main-content :is(input,select,textarea) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.main-content :is(pre,code,.tool-item-more-content) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.main-content :is(.panel-heading,.workflow-list-heading,.advanced-title,.tool-item-head,
+.app-catalog-result-head,.office-side-head,.viewcode-event-head) {
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: 8px;
+}
+.main-content :is(.panel-heading > div,.workflow-list-heading > b,.advanced-title > div,
+.tool-item-head > div,.viewcode-event-head > div) { min-width: 0; overflow-wrap: anywhere; }
+.main-content :is(.count-tag,.status-pill,.tool-access-mark) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex: 0 1 auto;
+  text-align: center;
+  line-height: 1.35;
+}
+.main-content :is(.panel-description,.plugin-footnote,.tool-item p) { overflow-wrap: anywhere; }
+.main-content :is(.tool-item-actions,.office-toolbar,.office-room-management,.portal-admin-admin-actions,
+.viewcode-actions,.viewcode-toolbar,.topbar-right,.task-readiness-controls) {
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.main-content :is(.tool-item-actions,.office-toolbar,.office-room-management) > * { min-width: 0; }
+.main-content :is(.button,.tool-save-button,.tool-copy-button,.tool-rate-button) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.main-content :is(table,.table-wrap,.data-table-wrap) { display: block; max-width: 100%; overflow-x: auto; }
+
+/* The old two-column dashboard caused the office toolbar and Viewcode heading to collide. */
+.dashboard-stage {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 17px !important;
+  align-items: stretch !important;
+}
+.dashboard-stage > :is(.office-panel,.viewcode-panel) {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0 !important;
+  border-radius: var(--n210-radius) !important;
+  overflow: visible !important;
+}
+.dashboard-stage > .viewcode-panel {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  max-height: none !important;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-stage .panel-heading { align-items: flex-start !important; gap: 10px 14px !important; }
+.dashboard-stage .panel-heading > div { flex: 1 1 260px; min-width: 0; }
+.dashboard-stage .panel-heading h3 { line-height: 1.24 !important; overflow-wrap: anywhere; }
+.dashboard-stage .panel-heading .count-tag { flex: 0 1 auto; }
+.dashboard-stage .panel-description { max-width: 92ch; font-size: 12px !important; line-height: 1.65 !important; }
+.dashboard-stage .office-panel,
+.dashboard-stage .viewcode-panel { container-type: inline-size; }
+.dashboard-stage .office-toolbar {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
+  align-items: end;
+  gap: 11px !important;
+}
+.dashboard-stage .office-toolbar > label { min-width: 0; width: 100%; gap: 6px; }
+.dashboard-stage .office-toolbar > .office-autonomy { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px; border: 1px solid rgba(139,165,211,.14); border-radius: 10px; background: rgba(5,13,25,.24); }
+.dashboard-stage .office-autonomy > input[type="checkbox"],
+.dashboard-stage .office-share-room-toggle > input[type="checkbox"] { width: 18px !important; min-width: 18px !important; height: 18px !important; min-height: 18px !important; flex: 0 0 18px; margin: 3px 0 0; accent-color: #79d8ed; }
+.dashboard-stage .office-autonomy > span,
+.dashboard-stage .office-share-room-toggle > span { display: grid; gap: 3px; min-width: 0; }
+.dashboard-stage .office-autonomy b,
+.dashboard-stage .office-share-room-toggle b { font-size: 12px; line-height: 1.4; }
+.dashboard-stage .office-autonomy small,
+.dashboard-stage .office-share-room-toggle small { font-size: 12px; line-height: 1.5; color: var(--n210-muted); overflow-wrap: anywhere; }
+.dashboard-stage .office-toolbar label,
+.dashboard-stage .office-room-management label { font-size: 12px !important; line-height: 1.4; }
+.dashboard-stage .office-toolbar input,
+.dashboard-stage .office-toolbar select,
+.dashboard-stage .office-room-management input,
+.dashboard-stage .office-room-management select,
+.dashboard-stage .office-editor input,
+.dashboard-stage .office-editor select {
+  min-height: 42px !important;
+  width: 100%;
+  padding: 9px 11px !important;
+  font-size: 12px !important;
+}
+.dashboard-stage .office-toolbar .button { min-height: 40px; }
+.dashboard-stage .office-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 285px) !important;
+  gap: 13px !important;
+  align-items: start;
+}
+.dashboard-stage .office-room { min-width: 0; }
+.dashboard-stage .office-room-world { min-height: 330px; height: clamp(330px, 35vw, 470px); }
+.dashboard-stage .office-side { min-width: 0; }
+.dashboard-stage .office-worker-copy b { font-size: 12px !important; }
+.dashboard-stage .office-worker-copy small,
+.dashboard-stage .office-worker-copy em { font-size: 10px !important; }
+.dashboard-stage .office-editor,
+.dashboard-stage .office-editor label { font-size: 11px !important; }
+.dashboard-stage .office-room-legend { flex-wrap: wrap; font-size: 10px !important; gap: 8px 14px !important; }
+.dashboard-stage .office-room-management {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: 10px;
+}
+.dashboard-stage .office-room-management > .office-share-room-toggle { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 11px; padding: 10px 12px; border: 1px solid rgba(139,165,211,.14); border-radius: 10px; background: rgba(5,13,25,.24); }
+.dashboard-stage .office-collab-feed-heading { flex-wrap: wrap; gap: 6px 10px; }
+.dashboard-stage .office-layout-editor-head { flex-wrap: wrap; align-items: flex-start; }
+.dashboard-stage .office-layout-editor-head > span { white-space: normal; }
+.dashboard-stage .viewcode-toolbar { flex-wrap: wrap; gap: 10px !important; }
+.dashboard-stage .viewcode-toolbar > * { min-width: 0; }
+.dashboard-stage .viewcode-toolbar > div:last-child {
+  width: auto;
+  flex: 1 1 250px;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dashboard-stage .viewcode-toolbar .button { min-height: 38px; padding: 9px 12px !important; font-size: 12px !important; }
+.dashboard-stage .viewcode-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); gap: 10px; width: 100%; }
+.dashboard-stage .viewcode-stats small { font-size: 12px !important; line-height: 1.35; }
+.dashboard-stage .viewcode-feed { max-height: 470px; min-height: 170px; flex: initial; overflow: auto; overscroll-behavior: contain; }
+.dashboard-stage .viewcode-event-head { flex-wrap: wrap; }
+.dashboard-stage .viewcode-event p { font-size: 12px !important; line-height: 1.55 !important; }
+
+/* Adaptive office inner layout: switch before controls become cramped. */
+@container (max-width: 940px) {
+  .office-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .office-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+  .office-room-world { height: 370px !important; }
+}
+@container (max-width: 620px) {
+  .office-side { grid-template-columns: minmax(0, 1fr); }
+  .office-room-world { height: 290px !important; min-height: 260px !important; }
+}
+
+/* Tool cards: readable descriptions and the new observed-evidence line. */
+.main-content .tool-group-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)) !important;
+  align-items: stretch;
+  gap: 12px !important;
+}
+.main-content .tool-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px !important;
+  border-radius: 14px !important;
+  overflow: visible !important;
+  background: linear-gradient(150deg, rgba(23,33,55,.82), rgba(15,21,35,.92)) !important;
+}
+.main-content .tool-item-head { display: flex; align-items: center; flex-wrap: nowrap; gap: 9px; }
+.main-content .tool-item-head > div { flex: 1 1 auto; min-width: 0; }
+.main-content .tool-item-head b { overflow-wrap: anywhere; line-height: 1.35; }
+.main-content .tool-item p { margin: 0; line-height: 1.55 !important; font-size: 12px !important; }
+.tool-evidence {
+  display: grid;
+  gap: 5px;
+  padding: 9px 10px;
+  min-width: 0;
+  border: 1px solid rgba(139,165,211,.12);
+  border-radius: 10px;
+  background: rgba(5,13,25,.38);
+}
+.tool-evidence span { min-width: 0; color: var(--n210-muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.tool-evidence .has-observations { color: #9bd7e7; }
+.tool-evidence .has-rating { color: #d8c8ff; }
+.main-content .tool-item-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.main-content .tool-rate-button {
+  border: 1px solid rgba(114,178,226,.22);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: #b9d9f0;
+  background: rgba(75,137,196,.08);
+  font-size: 12px;
+  cursor: pointer;
+}
+.main-content .tool-rate-button:hover { border-color: var(--n210-border-strong); background: rgba(75,137,196,.16); }
+.main-content .tool-item-more { min-width: 0; }
+.main-content .tool-item-more-content { display: grid; gap: 8px; }
+.main-content .tool-item-more-content code { overflow-wrap: anywhere; }
+
+/* Tool-health and other high-density information panels. */
+.main-content :is(.assurance-overview,.tool-reliability-metrics,.tool-quality-metrics) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)) !important;
+  gap: 10px !important;
+}
+.main-content :is(.assurance-stat,.assurance-finding,.assurance-check-row) { min-width: 0; }
+.main-content :is(.assurance-columns,.tool-quality-layout,.tool-reliability-columns) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important;
+  align-items: start;
+  gap: 14px !important;
+}
+.main-content .tool-quality-form { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px; align-content: start; }
+.main-content .tool-quality-form > label { margin-top: 5px; }
+.main-content .tool-quality-form select[multiple] { min-height: 180px; }
+.main-content :is(.portal-admin-grid,.portal-admin-ticket-layout) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)) !important;
+}
+.main-content .portal-admin-queue-meta { flex-wrap: wrap; gap: 6px 12px; }
+
+/* General content sections: use intrinsic sizing rather than forced two-column grids. */
+.main-content :is(.content-grid,.lower-grid,.ecosystem-grid,.advanced-grid,
+.device-agent-permissions,.device-agent-installed-apps,.device-agent-app-grid) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
+  align-items: stretch;
+}
+.main-content .metric-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)) !important; }
+.main-content :is(.advanced-form,.form-grid,.settings-grid,.connection-grid,.portal-form-grid) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)) !important;
+  align-items: end;
+}
+.main-content :is(.portal-section-head,.community-section-head) { min-width: 0; flex-wrap: wrap; gap: 8px 12px; }
+.main-content :is(.portal-card,.portal-admin-card,.portal-news-card,.portal-ticket-card) { min-width: 0; overflow-wrap: anywhere; }
+
+/* Tablet and narrow windows. */
+@media (max-width: 1040px) {
+  .dashboard-stage { grid-template-columns: minmax(0,1fr) !important; }
+  .dashboard-stage .office-layout { grid-template-columns: minmax(0,1fr) !important; }
+  .dashboard-stage .office-side { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; }
+  .dashboard-stage .office-room-world { height: 360px; }
+  .main-content { padding-inline: clamp(14px, 3vw, 26px) !important; }
+}
+@media (max-width: 760px) {
+  .main-content { margin-left: 0 !important; width: 100% !important; padding: 14px 13px 52px !important; }
+  .main-content > * { max-width: none !important; }
+  .topbar { align-items: flex-start !important; flex-wrap: wrap !important; gap: 9px !important; padding: 8px 0 12px !important; }
+  .topbar-heading { flex: 1 1 100%; min-width: 0; }
+  .topbar-right { width: 100%; justify-content: flex-start; gap: 7px !important; }
+  .workspace-switcher { max-width: 100%; flex: 1 1 100%; overflow-x: auto; }
+  .main-content .hero-banner { padding: 17px !important; }
+  .main-content .hero-copy h2 { font-size: clamp(24px, 6vw, 34px) !important; line-height: 1.15 !important; }
+  .main-content .hero-live-metrics { grid-template-columns: repeat(auto-fit,minmax(145px,1fr)) !important; }
+  .dashboard-stage .office-panel,
+  .dashboard-stage .viewcode-panel { padding: 14px !important; }
+  .dashboard-stage .office-room-world { height: 310px; min-height: 270px; }
+  .dashboard-stage .office-toolbar { grid-template-columns: minmax(0,1fr) !important; }
+  .dashboard-stage .office-room-management { grid-template-columns: minmax(0,1fr) !important; }
+  .dashboard-stage .viewcode-toolbar > div:last-child { flex: 1 1 100%; }
+  .main-content :is(.panel-heading,.workflow-list-heading) { gap: 8px; }
+  .main-content :is(.button,.tool-save-button,.tool-rate-button) { min-height: 40px; }
+}
+@media (max-width: 520px) {
+  .main-content { padding-inline: 10px !important; }
+  .main-content .panel { padding: 13px !important; border-radius: 14px !important; }
+  .main-content :is(.content-grid,.lower-grid,.ecosystem-grid,.advanced-grid,.metric-grid,
+  .tool-group-grid,.assurance-overview,.assurance-columns,.tool-quality-layout) {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+  .main-content .hero-live-metrics { grid-template-columns: minmax(0,1fr) !important; }
+  .main-content .hero-metric { min-width: 0; }
+  .dashboard-stage .office-room-world { height: 270px; min-height: 250px; }
+  .dashboard-stage .viewcode-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .main-content :is(.count-tag,.status-pill) { max-width: 100%; }
+}
+
+/* Accessible focus, motion and anchor positioning. */
+.main-content :is(button,a,input,select,textarea,summary):focus-visible {
+  outline: 2px solid rgba(125,220,241,.92) !important;
+  outline-offset: 2px !important;
+}
+.main-content [id] { scroll-margin-top: 92px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* Evidence-first catalogue controls stay usable even when the search field is narrow. */
+.main-content .tool-catalog-toolbar { min-width: 0; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.main-content .tool-catalog-search { flex: 1 1 280px; min-width: min(100%, 240px); }
+.main-content .tool-catalog-filters { min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.main-content .tool-catalog-filters .tool-filter { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.main-content .tool-catalog-sort-label { display: flex; align-items: center; gap: 8px; flex: 0 1 230px; min-width: min(100%, 190px); color: var(--n210-muted); font-size: 12px; }
+.main-content .tool-catalog-sort-label select { flex: 1 1 auto; min-width: 0; min-height: 39px; }
+@media (max-width: 520px) {
+  .main-content .tool-catalog-search,
+  .main-content .tool-catalog-sort-label { flex-basis: 100%; width: 100%; }
+  .main-content .tool-catalog-filters { width: 100%; }
+}

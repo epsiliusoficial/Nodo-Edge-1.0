@@ -1,0 +1,10 @@
+{
+  "id": "nodo-mqtt-readonly",
+  "name": "NODO MQTT Read-only",
+  "version": "0.5.0",
+  "description": "Conector de telemetría MQTT NODO 1.0 con suscripción restringida y sin publicación.",
+  "protocol": "mqtt",
+  "entrypoint": "nodo_edge.connectors.mqtt:MQTTConnector",
+  "capabilities": ["telemetry.read", "events.subscribe"],
+  "permissions": ["telemetry:read", "events:read"]
+}

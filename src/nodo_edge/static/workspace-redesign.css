@@ -1,0 +1,499 @@
+/* NODO Edge v1.43.0 — calm, single-workspace navigation and accessible controls. */
+:root{
+  --bg:#090d16;
+  --panel:#111827;
+  --panel2:#161f33;
+  --line:rgba(196,210,228,.13);
+  --text:#edf2f7;
+  --muted:#97a6c9;
+  --dim:#697eb1;
+  --cyan:#63c1db;
+  --blue:#8ab4f8;
+  --nodo-sidebar-width:270px;
+  --nodo-radius:16px;
+  --nodo-content-width:1440px;
+}
+:where([hidden]){display:none!important}
+html{scroll-padding-top:86px}
+body{font-size:15px;line-height:1.6;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit}
+.app-shell{min-height:100vh}
+
+/* Desktop navigation: a quiet tool rail, not a wall of module links. */
+.sidebar{
+  width:var(--nodo-sidebar-width)!important;position:fixed!important;inset:0 auto 0 0!important;
+  height:100dvh;overflow:hidden;background:#10151c;border-right:1px solid var(--line);
+  padding:22px 14px 16px!important;display:flex!important;flex-direction:column;gap:12px;z-index:90;
+  box-shadow:8px 0 32px rgba(0,0,0,.12)
+}
+.brand{padding:4px 9px 12px;gap:13px}
+.brand-mark{width:38px;height:38px;border-radius:12px;transform:none;background:linear-gradient(145deg,rgba(99,193,219,.16),rgba(138,180,248,.12));border-color:rgba(99,193,219,.35)}
+.brand-mark .brand-svg{width:22px;height:22px}
+.brand strong{font-size:18px;letter-spacing:.15em}
+.brand small{font-size:12px;letter-spacing:.12em}
+.environment{margin:0 5px!important;padding:8px 10px;border-radius:9px;font:12px/1.3 system-ui,sans-serif;letter-spacing:.02em;white-space:normal;background:rgba(120,139,185,.06)}
+.nav-search{min-height:44px;margin:0 2px 2px!important;padding:0 11px!important;display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;background:#131a2b;color:var(--muted)}
+.nav-search .ui-icon{width:17px;height:17px;flex:0 0 auto}
+.nav-search input{min-width:0;width:100%;min-height:42px;border:0!important;padding:8px 0!important;background:transparent!important;color:var(--text);font-size:13px!important;outline:none}
+.nav-search kbd{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:2px 5px;color:var(--dim);white-space:nowrap}
+.sidebar-new-chat{min-height:46px;margin:0 2px 5px;padding:0 13px;display:flex;align-items:center;gap:10px;border:1px solid rgba(99,193,219,.28);border-radius:11px;background:rgba(99,193,219,.09);color:#dff8f5;text-decoration:none;font-size:14px;font-weight:650;transition:background .16s,border-color .16s}
+.sidebar-new-chat:hover{background:rgba(99,193,219,.15);border-color:rgba(99,193,219,.5)}
+.sidebar-new-chat .ui-icon{width:18px;height:18px}
+.sidebar-new-chat kbd{margin-left:auto;color:#8294be;font-size:12px}
+.main-nav{min-height:0;flex:1;display:flex!important;flex-direction:column;gap:5px;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 12px;scrollbar-width:thin;scrollbar-color:#323c52 transparent}
+.nav-group{border-bottom:1px solid rgba(196,210,228,.07);padding:1px 0 5px}
+.nav-group[hidden]{display:none!important}
+.nav-group-title{min-height:42px;padding:0 10px;display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;color:#90a0c6;font-size:12px;font-weight:750;letter-spacing:.045em;border-radius:9px;user-select:none}
+.nav-group-title::-webkit-details-marker{display:none}
+.nav-group-title::after{content:"";width:7px;height:7px;margin-left:auto;border-right:1.7px solid #5971aa;border-bottom:1.7px solid #5971aa;transform:rotate(45deg) translateY(-2px);transition:transform .18s}
+.nav-group[open]>.nav-group-title::after{transform:rotate(225deg) translate(-1px,-1px)}
+.nav-group-title:hover{background:rgba(160,181,204,.06);color:#e6edf5}
+.nav-group-items{display:grid;gap:3px;padding:2px 0 7px}
+.nav-item{min-height:44px;padding:9px 11px!important;display:flex;align-items:center;gap:11px;border-radius:10px;color:#a1afcf;font-size:13px;font-weight:560;line-height:1.35;transition:background .15s,color .15s}
+.nav-item .nav-icon{width:20px;height:20px;display:grid;place-items:center;flex:0 0 20px;color:#899ac2}
+.nav-item .ui-icon{width:18px;height:18px}
+.nav-item:hover{background:rgba(170,190,210,.075);color:#f3f7fb}
+.nav-item.active{background:rgba(99,193,219,.13)!important;color:#e7fbf9!important;box-shadow:inset 3px 0 var(--cyan)!important}
+.nav-item.active .nav-icon{color:var(--cyan)}
+.sidebar-bottom{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.connection-card{padding:12px;border-radius:11px;background:rgba(120,139,185,.07)}
+.connection-card b{font-size:12px}
+.connection-card small{font-size:12px}
+.logout-btn{min-height:42px;padding:10px 11px;font-size:13px}
+.version{padding:12px 9px 0;font-size:12px;letter-spacing:.03em}
+.sidebar-backdrop{display:none}
+.mobile-nav-toggle{display:none!important}
+
+/* Main area: one selected module at a time, centered and readable. */
+.main-content{margin-left:var(--nodo-sidebar-width)!important;width:calc(100% - var(--nodo-sidebar-width));max-width:none;padding:22px clamp(22px,3.2vw,52px) 52px!important}
+.main-content>*{max-width:var(--nodo-content-width);margin-left:auto;margin-right:auto}
+.main-content>header,.main-content>.api-degraded-banner,.main-content>footer{max-width:var(--nodo-content-width)}
+.main-content>[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:30;min-height:66px;margin:0 auto 26px!important;padding:8px 0 16px;display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,var(--bg) 82%,rgba(9,13,22,0));border-bottom:1px solid rgba(196,210,228,.07)}
+.topbar .eyebrow{margin:0 0 3px;font-size:12px;letter-spacing:.09em;color:#788bb9}
+.topbar h1{margin:0;color:#f0f4f8;font-size:23px;font-weight:680;letter-spacing:-.035em}
+.topbar-right{gap:9px!important}
+.live-label{font-size:12px;letter-spacing:.04em;color:#9aa9cb}
+.command-trigger{min-height:42px;padding:0 12px;border-radius:10px;background:#131b2d;border:1px solid var(--line);color:#bcc8e5;font-size:13px}
+.command-trigger kbd{font-size:12px}
+.notification-shortcut{min-height:42px;padding:0 11px;border-radius:10px;border:1px solid var(--line);color:#b9c6e4;font-size:12px}
+.icon-button{width:42px;height:42px;min-width:42px;border-radius:10px;background:#131b2d;font-size:18px}
+.avatar{width:38px;height:38px;font-size:15px}
+
+/* Cards and controls: consistent scale and less visual noise. */
+.main-content :is(.panel,.advanced-card,.workspace-info-card,.metric-card){border-radius:var(--nodo-radius);padding:22px;background:linear-gradient(145deg,#12192a,#101624);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.main-content :is(.panel-heading h3,.simulation-copy h3){font-size:21px;line-height:1.3;letter-spacing:-.025em}
+.main-content .panel-heading{margin-bottom:18px;gap:16px}
+.main-content .panel-description{margin:0 0 18px;font-size:14px;line-height:1.7;color:#9fadce;max-width:100ch}
+.main-content .eyebrow{font-size:12px;letter-spacing:.09em;line-height:1.45}
+.main-content :is(label,legend){font-size:13px;line-height:1.5;color:#bcc8e5}
+.main-content :is(p,.empty-state,.field-help,.form-hint,.muted){font-size:14px;line-height:1.65}
+.main-content :is(small,.help-text,.plugin-footnote){font-size:12px;line-height:1.55}
+.main-content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){min-height:46px;padding:10px 13px;border-radius:10px;border:1px solid rgba(190,207,225,.18);background:#0d121e;color:#edf3f8;font-size:14px;line-height:1.45}
+.main-content textarea{min-height:130px}
+.main-content :is(input,select,textarea):focus{border-color:rgba(99,193,219,.65)}
+.main-content .button,.main-content button.button,.main-content .hero-actions .button{min-height:44px;padding:10px 16px;border-radius:10px;font-size:13px;line-height:1.3;font-weight:650}
+.main-content .button .ui-icon{width:16px;height:16px;margin-right:6px}
+.main-content .button-primary{background:#69c3dc;border-color:#69c3dc;color:#0e1422}
+.main-content .button-primary:hover{background:#8ad0e3;border-color:#8ad0e3}
+.main-content .button-secondary{background:#1a253d;border-color:#37425b;color:#e0e8ef}
+.main-content .button-secondary:hover{background:#212e4d;border-color:#4e5c7e}
+.main-content .text-button{font-size:13px;min-height:40px;padding:8px 10px}
+.main-content .status-pill,.main-content .count-tag{padding:7px 10px;border-radius:8px;font-size:12px;letter-spacing:.035em}
+.main-content .plugin-footnote{margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(150,170,195,.05);color:#8f9fc5}
+.main-content .advanced-title b,.main-content .advanced-title strong{font-size:15px}
+.main-content .advanced-form{gap:16px}
+.main-content :is(.advanced-card,.workspace-info-card){min-width:0}
+.main-content :is(table,.table-wrap){max-width:100%;overflow:auto}
+
+/* Chat workspace: spacious conversation, familiar input bar, secondary settings tucked away. */
+#assistantWorkspace.ai-workspace{margin:0 auto;padding:8px 0 24px;border:0;border-radius:0;background:transparent;box-shadow:none;max-width:1100px}
+#assistantWorkspace .workspace-head{max-width:900px;margin:0 auto 12px;padding:4px 0 16px;align-items:center;border-bottom:1px solid rgba(196,210,228,.08)}
+#assistantWorkspace .workspace-head .eyebrow{display:none}
+#assistantWorkspace .workspace-head h2{font-size:22px;font-weight:650;letter-spacing:-.035em;margin:0 0 5px}
+#assistantWorkspace .workspace-head p:not(.eyebrow){font-size:13px;line-height:1.55;color:#8698c1;margin:0;max-width:760px}
+#assistantWorkspace .workspace-availability{padding:8px 11px;border-radius:10px;background:rgba(99,193,219,.07);border-color:rgba(99,193,219,.18)}
+#assistantWorkspace .workspace-availability b{font-size:12px}
+#assistantWorkspace .workspace-availability small{font-size:12px}
+#assistantWorkspace .workspace-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:940px;margin:0 auto}
+#assistantWorkspace .workspace-main{min-width:0;width:100%}
+#assistantWorkspace .workspace-aside{display:none!important}
+#assistantWorkspace .conversation-toolbar{min-height:48px;padding:0 2px 12px;border-bottom:1px solid rgba(196,210,228,.08)}
+#assistantWorkspace .toolbar-title{font-size:14px;color:#dce5ed}
+#assistantWorkspace .toolbar-subtitle{font-size:12px;color:#6e83b4}
+#assistantWorkspace .assistant-thread{min-height:clamp(420px,56vh,720px);max-height:none;overflow-y:auto;padding:24px 6px 20px;gap:22px;scrollbar-width:thin;scrollbar-color:#3e4964 transparent}
+#assistantWorkspace .workspace-welcome{max-width:720px;padding:42px 16px 35px}
+#assistantWorkspace .welcome-mark{width:58px;height:58px;border-radius:18px;margin-bottom:18px;background:linear-gradient(145deg,rgba(99,193,219,.13),rgba(138,180,248,.11));border-color:rgba(99,193,219,.25)}
+#assistantWorkspace .welcome-mark .ui-icon{width:28px;height:28px}
+#assistantWorkspace .workspace-welcome h3{font-size:27px;line-height:1.2;letter-spacing:-.04em;margin-bottom:10px}
+#assistantWorkspace .workspace-welcome p{font-size:15px;line-height:1.6;color:#8fa0c6;margin-bottom:25px}
+#assistantWorkspace .suggestion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#assistantWorkspace .suggestion-chip{min-height:82px;padding:15px 16px;gap:12px;border-radius:14px;background:#121a2b;border-color:rgba(196,210,228,.12);color:#d8e1ea}
+#assistantWorkspace .suggestion-chip>.ui-icon{width:21px;height:21px;flex:0 0 21px;color:#7bcae0}
+#assistantWorkspace .suggestion-chip b{font-size:14px;line-height:1.35;color:#e9eff5}
+#assistantWorkspace .suggestion-chip small{font-size:12px;line-height:1.45;color:#8d9dc4;margin-top:4px}
+#assistantWorkspace .suggestion-chip:hover{transform:translateY(-1px);background:#172035;border-color:rgba(99,193,219,.35)}
+#assistantWorkspace .assistant-message{max-width:min(900px,98%);gap:13px}
+#assistantWorkspace .assistant-message.user{max-width:min(800px,96%)}
+#assistantWorkspace .message-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:linear-gradient(145deg,#1e4a52,#243b54);color:#bff6ef;border-color:rgba(105,213,207,.25);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+#assistantWorkspace .assistant-message.user .message-avatar{background:#293644;color:#dce8f4;border-color:rgba(196,210,228,.15)}
+#assistantWorkspace .message-avatar .ui-icon{width:20px;height:20px}
+#assistantWorkspace .message-content{padding:14px 17px;border-radius:4px 15px 15px 15px;background:#131a2c;border-color:rgba(196,210,228,.12);color:#e1e8ef;font-size:15px;line-height:1.75;white-space:pre-wrap}
+#assistantWorkspace .assistant-message.user .message-content{background:#1e2a46;border-color:rgba(156,185,212,.18);border-radius:15px 4px 15px 15px}
+#assistantWorkspace .message-meta{font-size:12px;line-height:1.5;color:#8294bf;margin-top:9px}
+#assistantWorkspace .assistant-composer{position:sticky;bottom:12px;z-index:5;padding:12px 14px;border:1px solid rgba(196,210,228,.18);border-radius:19px;background:rgba(20,28,46,.97);box-shadow:0 18px 50px rgba(0,0,0,.32);backdrop-filter:blur(16px)}
+#assistantWorkspace .assistant-composer:focus-within{border-color:rgba(99,193,219,.48);box-shadow:0 0 0 3px rgba(99,193,219,.08),0 18px 50px rgba(0,0,0,.3)}
+#assistantWorkspace .assistant-composer textarea{min-height:70px;max-height:260px;padding:7px 5px 13px;font-size:16px;line-height:1.6;color:#f1f5f9}
+#assistantWorkspace .assistant-composer textarea::placeholder{color:#778bb9}
+#assistantWorkspace .composer-footer{align-items:center;gap:14px;padding-top:11px;border-top:1px solid rgba(196,210,228,.09)}
+#assistantWorkspace .composer-config{align-items:center;gap:10px}
+#assistantWorkspace .composer-config label{gap:4px}
+#assistantWorkspace .composer-config label>span{font-size:12px;letter-spacing:.04em;color:#8a9bc2;text-transform:none}
+#assistantWorkspace .composer-config select,#assistantWorkspace .composer-config input{min-height:40px;max-width:185px;min-width:130px;padding:8px 10px;border-radius:9px;background:#101624;border-color:rgba(196,210,228,.16);color:#dbe5ee;font-size:12px}
+#assistantWorkspace .composer-config .model-field input{min-width:190px}
+#assistantWorkspace .composer-actions{gap:8px}
+#assistantWorkspace .composer-actions .button{min-height:44px;padding:10px 16px;font-size:13px}
+#assistantWorkspace .composer-actions .button-primary{min-width:112px}
+#assistantWorkspace .composer-note{gap:10px;padding:9px 3px 0;color:#6e83b4;font-size:12px;line-height:1.45}
+#assistantWorkspace .adaptive-routing-note{font-size:12px;line-height:1.5;color:#8294bf;margin:7px 3px 0}
+#assistantWorkspace .assistant-more-options{position:relative;align-self:center;min-width:160px}
+#assistantWorkspace .assistant-more-options>summary{min-height:40px;display:flex;align-items:center;cursor:pointer;list-style:none;padding:8px 11px;border:1px solid rgba(196,210,228,.14);border-radius:9px;color:#b0bcd7;background:#111828;font-size:12px;white-space:nowrap}
+#assistantWorkspace .assistant-more-options>summary::-webkit-details-marker{display:none}
+#assistantWorkspace .assistant-more-options>summary::after{content:"⌄";margin-left:9px;color:#8092bd}
+#assistantWorkspace .assistant-more-options[open]>summary{border-color:rgba(99,193,219,.35)}
+#assistantWorkspace .assistant-more-options-fields{position:absolute;left:0;bottom:calc(100% + 9px);z-index:8;min-width:260px;padding:13px;display:grid;gap:12px;border:1px solid var(--line);border-radius:13px;background:#141c2f;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+#assistantWorkspace .assistant-more-options-fields>label{display:grid;gap:5px}
+#assistantWorkspace .assistant-more-options-fields>label>span{font-size:12px;color:#a0aece}
+#assistantWorkspace .assistant-more-options-fields :is(select,input){width:100%;max-width:none;min-width:0}
+#assistantWorkspace .workflow-review{margin-top:18px;padding:22px;border-radius:16px;background:#121a2b}
+#assistantWorkspace .workflow-review-head h3{font-size:19px}
+#assistantWorkspace .workflow-review-head p:not(.eyebrow),#assistantWorkspace .workflow-review-actions small{font-size:13px;line-height:1.6}
+#assistantWorkspace .workflow-review>label{font-size:13px}
+#assistantWorkspace .workflow-review textarea{font-size:13px;line-height:1.65}
+
+/* Nodi and specialist agents: identifiable, polished and easier to scan. */
+.nodi-launcher{min-height:64px;padding:7px 14px 7px 8px;border-radius:20px;background:rgba(19,27,45,.96);border:1px solid rgba(99,193,219,.23);box-shadow:0 12px 36px rgba(0,0,0,.35);backdrop-filter:blur(14px)}
+.nodi-launcher-mascot{width:48px;height:48px}
+.nodi-launcher-copy b{font-size:13px}
+.nodi-launcher-copy small{font-size:12px}
+.nodi-guide-panel{width:min(410px,calc(100vw - 30px));border-radius:20px;background:#131a2c}
+.nodi-guide-header{padding:14px 16px}
+.nodi-guide-body{padding:17px;font-size:14px;line-height:1.65}
+.nodi-guide-body h3{font-size:19px}
+.nodi-guide-body p,.nodi-guide-body li{font-size:13px;line-height:1.65}
+.office-worker-list{gap:9px;max-height:390px}
+.office-worker-row{min-height:62px;padding:11px 12px;border:1px solid rgba(196,210,228,.1);border-radius:13px;background:rgba(160,180,205,.055)}
+.office-worker-row:hover,.office-worker-row.is-selected{background:rgba(105,213,207,.09);border-color:rgba(105,213,207,.3)}
+.office-worker-avatar{width:42px;height:42px;border-radius:14px;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 2px rgba(255,255,255,.32),inset 0 -5px 9px rgba(0,0,0,.2),0 5px 14px rgba(0,0,0,.2)}
+.office-worker-avatar:before{left:9px;top:12px;width:5px;height:7px;border-radius:5px;background:#f6fbff;box-shadow:15px 0 0 #f6fbff}
+.office-worker-avatar:after{left:14px;top:23px;width:11px;height:5px;border-bottom:2px solid rgba(255,255,255,.95);border-radius:0 0 9px 9px}
+.office-worker-copy b{font-size:14px;color:#e8eef4}
+.office-worker-copy small{font-size:12px;color:#a2b0bd}
+.office-worker-copy em{font-size:12px;color:#9aa9b7}
+.office-status{width:9px;height:9px;border:2px solid rgba(8,15,22,.6)}
+
+/* Responsive layout and a proper slide-in navigation drawer. */
+@media(max-width:1120px){
+  :root{--nodo-sidebar-width:248px}
+  .main-content{padding-left:28px!important;padding-right:28px!important}
+  #assistantWorkspace .workspace-head,#assistantWorkspace .workspace-grid{max-width:900px}
+}
+@media(max-width:760px){
+  .sidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(330px,88vw)!important;height:100dvh!important;max-height:100dvh;transform:translateX(-105%);transition:transform .22s ease;z-index:120!important;padding:17px 13px 14px!important;border-right:1px solid rgba(196,210,228,.2);box-shadow:20px 0 60px rgba(0,0,0,.42)}
+  .sidebar.is-open{transform:translateX(0)}
+  .environment{display:block!important}
+  .main-nav{display:flex!important;flex:1;max-height:none;overflow:auto;flex-direction:column}
+  .nav-group-title{min-height:42px}
+  .nav-group-items{display:grid}
+  .nav-item{flex:0 0 auto;min-height:44px;padding:9px 11px!important;font-size:13px}
+  .sidebar-bottom{display:block!important}
+  .sidebar-backdrop{display:block!important;position:fixed;inset:0;z-index:110;border:0;background:rgba(4,6,10,.62);opacity:0;pointer-events:none;transition:opacity .2s}
+  .sidebar-backdrop.is-visible{opacity:1;pointer-events:auto}
+  body.nav-drawer-open{overflow:hidden}
+  .main-content{width:100%;margin:0!important;padding:14px 16px 36px!important}
+  .topbar{min-height:58px;margin-bottom:17px!important;padding-bottom:12px;gap:9px}
+  .topbar>div:first-child{min-width:0}
+  .topbar .eyebrow{font-size:12px}
+  .topbar h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mobile-nav-toggle{display:inline-flex!important;flex:0 0 42px}
+  .topbar-right{gap:6px!important}
+  .live-label,.notification-shortcut span{display:none}
+  .notification-shortcut{width:42px;min-width:42px;justify-content:center;padding:0}
+  .command-trigger{width:42px;min-width:42px;padding:0;justify-content:center}
+  .command-trigger span,.command-trigger kbd{display:none}
+  .avatar{display:none}
+  #assistantWorkspace .workspace-head{padding-bottom:13px;align-items:flex-start}
+  #assistantWorkspace .workspace-head h2{font-size:20px}
+  #assistantWorkspace .workspace-availability{display:none}
+  #assistantWorkspace .assistant-thread{min-height:clamp(340px,48vh,620px);padding:17px 0;gap:17px}
+  #assistantWorkspace .workspace-welcome{padding:26px 5px 22px}
+  #assistantWorkspace .workspace-welcome h3{font-size:23px}
+  #assistantWorkspace .workspace-welcome p{font-size:14px}
+  #assistantWorkspace .suggestion-grid{grid-template-columns:1fr;gap:8px}
+  #assistantWorkspace .suggestion-chip{min-height:68px;padding:12px 13px}
+  #assistantWorkspace .assistant-message{max-width:100%;gap:9px}
+  #assistantWorkspace .message-avatar{width:34px;height:34px;flex-basis:34px;border-radius:11px}
+  #assistantWorkspace .message-content{padding:12px 13px;font-size:14px}
+  #assistantWorkspace .assistant-composer{position:sticky;bottom:7px;padding:9px 10px;border-radius:16px}
+  #assistantWorkspace .assistant-composer textarea{min-height:62px;font-size:16px}
+  #assistantWorkspace .composer-footer{align-items:stretch;flex-direction:column;gap:9px}
+  #assistantWorkspace .composer-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #assistantWorkspace .composer-config label{min-width:0}
+  #assistantWorkspace .composer-config select,#assistantWorkspace .composer-config input{width:100%;min-width:0;max-width:none}
+  #assistantWorkspace .composer-config .model-field input{min-width:0}
+  #assistantWorkspace .assistant-more-options{grid-column:1/-1}
+  #assistantWorkspace .assistant-more-options>summary{justify-content:center}
+  #assistantWorkspace .assistant-more-options-fields{position:static;min-width:0;margin-top:8px}
+  #assistantWorkspace .composer-actions{width:100%}
+  #assistantWorkspace .composer-actions .button{flex:1}
+  #assistantWorkspace .composer-note{font-size:12px;flex-direction:column;gap:3px}
+  .main-content :is(.panel,.advanced-card,.workspace-info-card,.metric-card){padding:17px;border-radius:14px}
+  .main-content .panel-description{font-size:13px}
+  .main-content .button,.main-content button.button{min-height:44px}
+  .nodi-launcher{min-height:58px;padding:5px}
+  .nodi-launcher-mascot{width:48px;height:48px}
+}
+@media(max-width:420px){
+  .main-content{padding-left:12px!important;padding-right:12px!important}
+  #assistantWorkspace .composer-config{grid-template-columns:1fr}
+  #assistantWorkspace .assistant-more-options{grid-column:auto}
+  .topbar h1{font-size:18px}
+  .topbar .eyebrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,.sidebar-backdrop{transition:none!important}}
+
+
+/* Final readability pass: reserve small type for metadata only. */
+body{font-size:16px;line-height:1.65}
+.environment{font-size:12px}
+.nav-search input{font-size:14px!important}
+.nav-item{min-height:46px;font-size:14px}
+.nav-group-title{font-size:13px}
+.main-content :is(label,legend){font-size:14px}
+.main-content :is(p,.empty-state,.field-help,.form-hint,.muted){font-size:15px;line-height:1.7}
+.main-content :is(small,.help-text,.plugin-footnote){font-size:13px;line-height:1.6}
+.main-content .button,.main-content button.button,.main-content .hero-actions .button{min-height:46px;padding:11px 18px;font-size:14px}
+.main-content .text-button{min-height:42px;font-size:14px}
+#assistantWorkspace .workspace-head h2{font-size:25px}
+#assistantWorkspace .workspace-head p:not(.eyebrow){font-size:14px}
+#assistantWorkspace .workspace-welcome h3{font-size:29px}
+#assistantWorkspace .workspace-welcome p{font-size:16px}
+#assistantWorkspace .suggestion-chip{min-height:88px}
+#assistantWorkspace .suggestion-chip b{font-size:15px}
+#assistantWorkspace .suggestion-chip small{font-size:13px}
+#assistantWorkspace .composer-config label>span{font-size:12px;color:#a5b2d1}
+#assistantWorkspace .composer-config select,#assistantWorkspace .composer-config input{font-size:13px;min-height:44px}
+#assistantWorkspace .assistant-more-options>summary{font-size:13px;min-height:44px}
+#assistantWorkspace .composer-note{font-size:12px}
+#assistantWorkspace .adaptive-routing-note{font-size:12px}
+#assistantWorkspace .message-content{font-size:15.5px}
+.nodi-guide-body{font-size:15px;line-height:1.7}
+.nodi-guide-body p,.nodi-guide-body li{font-size:14px;line-height:1.7}
+.nodi-guide-body h3{font-size:21px}
+.office-room-top>span{font-size:12px;letter-spacing:.06em}
+.office-room-top small,.office-room-legend{font-size:12px}
+.office-worker-row{min-height:68px;padding:12px 13px}
+.office-worker-avatar{width:46px;height:46px;font-size:14px}
+.office-worker-copy b{font-size:15px}
+.office-worker-copy small,.office-worker-copy em{font-size:13px;line-height:1.45}
+.office-status{width:10px;height:10px}
+.office-toolbar>label:not(.office-autonomy),.office-editor label{font-size:13px}
+.office-toolbar select,.office-editor input,.office-editor select{min-height:44px;font-size:14px}
+.office-footnote,.viewcode-coverage{font-size:13px;line-height:1.65}
+.viewcode-event-head b{font-size:14px}
+.viewcode-event p{font-size:13px;line-height:1.65}
+.viewcode-stats small{font-size:12px}
+.agent-nameplate{font-size:12px;padding:5px 9px}
+@media(max-width:760px){
+  .nav-item{min-height:48px;font-size:14px}
+  .main-content :is(label,legend){font-size:14px}
+  #assistantWorkspace .workspace-welcome h3{font-size:25px}
+  #assistantWorkspace .workspace-welcome p{font-size:15px}
+  #assistantWorkspace .composer-note{font-size:12px}
+  .office-worker-row{min-height:64px}
+  .office-worker-copy b{font-size:14px}
+  .office-worker-copy small,.office-worker-copy em{font-size:12px}
+}
+
+/* Mobile-first chat ergonomics: keep the composer reachable like a native chat app. */
+@media(max-width:760px){
+  #assistantWorkspace{padding-bottom:calc(260px + env(safe-area-inset-bottom))!important}
+  #assistantWorkspace .workspace-head{margin-bottom:4px}
+  #assistantWorkspace .workspace-head h2{font-size:21px}
+  #assistantWorkspace .workspace-head p:not(.eyebrow){font-size:13px;line-height:1.5}
+  #assistantWorkspace .conversation-toolbar{margin-bottom:0}
+  #assistantWorkspace .assistant-thread{min-height:0;padding:10px 0 14px;gap:12px}
+  #assistantWorkspace .workspace-welcome{padding:15px 5px 12px}
+  #assistantWorkspace .workspace-welcome h3{font-size:23px;margin:9px 0 5px}
+  #assistantWorkspace .workspace-welcome p{font-size:14px;line-height:1.55}
+  #assistantWorkspace .suggestion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #assistantWorkspace .suggestion-chip{min-height:74px;padding:10px 11px;justify-content:center}
+  #assistantWorkspace .suggestion-chip b{font-size:13px;line-height:1.35}
+  #assistantWorkspace .suggestion-chip small{font-size:12px;line-height:1.35}
+  #assistantWorkspace .assistant-composer{
+    position:fixed!important;left:max(12px,calc((100vw - 700px)/2));right:auto;bottom:max(8px,env(safe-area-inset-bottom));
+    width:min(700px,calc(100vw - 24px));max-height:min(238px,34dvh);overflow-y:auto;overscroll-behavior:contain;
+    z-index:75;margin:0;padding:9px 10px;border-radius:16px;border:1px solid rgba(190,207,225,.22);
+    background:rgba(16,22,36,.985);box-shadow:0 12px 38px rgba(0,0,0,.48);backdrop-filter:blur(18px)
+  }
+  #assistantWorkspace .assistant-composer textarea{height:58px;min-height:52px;max-height:92px;padding:9px 11px;font-size:16px;line-height:1.4}
+  #assistantWorkspace .composer-footer{gap:8px}
+  #assistantWorkspace .composer-config{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #assistantWorkspace .composer-config label{gap:3px}
+  #assistantWorkspace .composer-config label>span{font-size:12px}
+  #assistantWorkspace .composer-config select,#assistantWorkspace .composer-config input{min-height:38px;padding:7px 9px;font-size:12px}
+  #assistantWorkspace .assistant-more-options{grid-column:1/-1}
+  #assistantWorkspace .assistant-more-options>summary{min-height:36px;font-size:12px;padding:6px 9px}
+  #assistantWorkspace .composer-actions{display:flex;gap:7px;width:100%}
+  #assistantWorkspace .composer-actions .button{min-height:40px;flex:1;padding:8px 10px;font-size:12px}
+  #assistantWorkspace .composer-note,#assistantWorkspace .adaptive-routing-note{display:none!important}
+  .nodi-helper{bottom:calc(252px + env(safe-area-inset-bottom))!important}
+  .nodi-launcher{min-height:48px}
+  .nodi-launcher-mascot{width:40px;height:40px}
+  .nodi-guide-panel{bottom:58px;max-height:calc(100dvh - 290px)}
+}
+@media(max-width:360px){
+  #assistantWorkspace .suggestion-grid{grid-template-columns:1fr}
+  #assistantWorkspace .suggestion-chip{min-height:64px}
+}
+
+/* Plain-language labels and compact mobile conversation header. */
+#assistantWorkspace .conversation-toolbar>div{display:flex;align-items:center;gap:12px;min-width:0}
+#assistantWorkspace .toolbar-title{font-size:14px;font-weight:680;color:#e4ebf2}
+#assistantWorkspace .toolbar-subtitle{font-size:12px;color:#8092bd}
+#assistantWorkspace #clearAssistantBtn{white-space:nowrap}
+@media(max-width:760px){
+  #assistantWorkspace .toolbar-subtitle{display:none}
+  #assistantWorkspace .conversation-toolbar{min-height:40px;padding-bottom:8px}
+  #assistantWorkspace #clearAssistantBtn{font-size:12px;min-height:36px;padding:6px 8px}
+  #assistantWorkspace .suggestion-chip b{font-size:14px}
+  #assistantWorkspace .suggestion-chip small{font-size:12px}
+}
+
+/* Exact duplicate-task reuse: an explicit, understandable optimization control. */
+.workflow-reuse-option{display:grid;gap:7px;margin:14px 0;padding:14px 16px;border:1px solid rgba(90,107,147,.24);border-radius:13px;background:rgba(29,41,68,.34)}
+.workflow-reuse-option>label{display:flex;align-items:flex-start;gap:11px;margin:0;cursor:pointer}
+.workflow-reuse-option input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:#315ceb}
+.workflow-reuse-option label span{display:grid;gap:3px}
+.workflow-reuse-option label b{color:#e9f0f7;font-size:14px;line-height:1.4}
+.workflow-reuse-option label small,.workflow-reuse-hint{color:#a3b1d0;font-size:13px;line-height:1.55}
+.workflow-reuse-hint{margin:0 0 0 30px}
+@media(max-width:760px){.workflow-reuse-option{padding:12px}.workflow-reuse-option label b{font-size:14px}.workflow-reuse-option label small,.workflow-reuse-hint{font-size:12px}}
+
+/* v1.43.0: Objective Autopilot recovery and marketplace suggestions. */
+.objective-recovery{margin:18px 0;padding:16px;border:1px solid var(--border-subtle,rgba(114,135,183,.22));border-radius:14px;background:var(--surface-muted,rgba(114,135,183,.045))}
+.objective-recovery>p{margin:9px 0;color:var(--text-secondary);line-height:1.65}
+.objective-recovery-choice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--text-secondary)}
+.objective-recovery-choice select{min-height:40px;min-width:210px;border:1px solid var(--border-subtle);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--text-primary)}
+.objective-recovery .workflow-actions{margin-top:14px}
+.objective-team-match{margin-top:10px}.objective-team-match details{margin-top:12px}.objective-team-match summary{cursor:pointer;color:var(--text-primary)}.objective-team-match ul{display:grid;gap:8px;padding-left:20px}.objective-team-match li small{display:block;color:var(--text-secondary)}
+.objective-team-match{margin-top:10px}.objective-team-match details{margin-top:12px}.objective-team-match summary{cursor:pointer;color:var(--text-primary)}.objective-team-match ul{display:grid;gap:8px;padding-left:20px}.objective-team-match li small{display:block;color:var(--text-secondary)}
+
+/* v1.43.0: Objective Autopilot calendar and signed-event automation controls. */
+.objective-automation-section{margin-top:20px;padding-top:17px;border-top:1px solid var(--border-subtle,rgba(114,135,183,.2))}
+.objective-automation-section .workflow-form{display:grid;gap:13px;margin-top:13px}
+.objective-automation-section .workflow-form-fields,.objective-automation-section .form-grid-2{min-width:0}
+.objective-automation-section input,.objective-automation-section select,.objective-automation-section textarea{width:100%;min-width:0}
+.objective-automation-section .check-row{display:flex;align-items:flex-start;gap:10px;color:var(--text-secondary);font-size:13px;line-height:1.5}
+.objective-automation-section .check-row input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:var(--accent,#6484f5)}
+.objective-automation-section .workflow-form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.objective-automation-section .workflow-form-foot small{max-width:620px;color:var(--text-secondary);line-height:1.55}
+.objective-automation-section .workflow-list-heading{margin-top:18px}
+.objective-automation-section #objectiveAutomationFires{margin-top:12px}
+@media(max-width:760px){.objective-automation-section{padding:13px}.objective-automation-section .workflow-form-foot{align-items:stretch;flex-direction:column}.objective-automation-section .workflow-form-foot .button{width:100%}.objective-automation-section .form-grid-2{grid-template-columns:1fr}}
+
+/* v1.37 governed multi-stage pipeline editor */
+.pipeline-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.pipeline-editor-heading>div{display:grid;gap:4px}
+.pipeline-editor-heading small,.pipeline-budget-settings>small{color:var(--text-muted,#637aaf);line-height:1.55}
+.pipeline-stage-editor{display:grid;gap:12px}
+.pipeline-stage-card{display:grid;gap:12px;padding:16px;border:1px solid var(--line,#dbe2ea);border-radius:16px;background:var(--surface-subtle,rgba(114,135,183,.045))}
+.pipeline-stage-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pipeline-stage-card-head b{font-size:14px;letter-spacing:.02em}
+.pipeline-stage-card .form-grid-2,.pipeline-stage-card .form-grid-3{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pipeline-stage-card .form-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pipeline-stage-card label,.pipeline-budget-settings label{min-width:0}
+.pipeline-stage-card input,.pipeline-stage-card select,.pipeline-stage-card textarea,.pipeline-budget-settings input{width:100%;min-width:0}
+.pipeline-budget-settings{display:grid;gap:12px;padding:16px;border:1px solid var(--line,#dbe2ea);border-radius:14px}
+.pipeline-budget-settings summary{cursor:pointer;font-weight:650}
+.pipeline-budget-settings .form-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pipeline-stage-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pipeline-stage-chip{display:inline-flex;max-width:100%;padding:5px 8px;border:1px solid var(--line,#dbe2ea);border-radius:999px;color:var(--text-muted,#596a92);font-size:12px;overflow-wrap:anywhere}
+#objectivePipelineAddStage:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.pipeline-stage-card .form-grid-2,.pipeline-stage-card .form-grid-3,.pipeline-budget-settings .form-grid-3{grid-template-columns:1fr}.pipeline-editor-heading{align-items:flex-start;flex-direction:column}.pipeline-editor-heading button{width:100%}}
+
+/* v1.43.0: pipeline ordering controls and governed connector recipes. */
+.pipeline-stage-card-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pipeline-stage-card-actions .button{min-height:34px;padding:6px 10px}
+.pipeline-stage-card-actions .button:disabled{opacity:.35;cursor:not-allowed}
+.integration-template-picker{margin:12px 0 16px;padding:14px;border:1px solid var(--line,#dbe2ea);border-radius:14px;background:var(--surface-subtle,rgba(114,135,183,.045))}
+.integration-template-picker label{display:grid;gap:7px;font-weight:600}
+.integration-template-picker select{width:100%;min-height:44px}
+.integration-template-picker .plugin-footnote{margin:8px 0 0}
+@media(max-width:560px){.pipeline-stage-card-actions{width:100%}.pipeline-stage-card-actions .button{flex:1}}
+
+
+/* Project knowledge graph explorer v1.52.0 */
+.project-graph-health{margin:12px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--panel2)}
+.project-graph-health[data-state="fresh"]{border-color:rgba(99,193,219,.45);color:var(--cyan)}
+.project-graph-health[data-state="stale"]{border-color:rgba(235,174,92,.55);color:#efbd77}
+.project-graph-explorer{margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.project-graph-explorer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.project-graph-svg-scroll{overflow:auto;max-width:100%;background:radial-gradient(circle at 50% 45%,rgba(99,193,219,.055),transparent 62%)}
+#projectGraphCanvas{display:block;width:100%;min-width:720px;height:auto;min-height:360px}
+.project-graph-edge{stroke:rgba(138,180,248,.42);stroke-width:1.6}
+.project-graph-node circle{fill:#212e4d;stroke:var(--cyan);stroke-width:2}
+.project-graph-node.type-project circle{fill:#1d2945;stroke:#63c1db;stroke-width:3}
+.project-graph-node.type-objective circle,.project-graph-node.type-task circle{stroke:#8ab4f8}
+.project-graph-node.type-external_record circle{stroke:#d4aa72}
+.project-graph-node text{fill:var(--text);font-size:12px;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.project-graph-node-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;max-height:180px;overflow:auto;padding:12px 16px;margin:0;list-style:none;border-top:1px solid var(--line)}
+.project-graph-node-list li{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:8px;background:var(--panel2);font-size:12px;min-width:0}
+.project-graph-node-list span{color:var(--muted);font-size:12px}
+
+/* v1.64.0 — restore document scrolling with the mouse and keyboard. */
+html{min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto!important;overscroll-behavior-y:auto;scroll-padding-top:86px}
+body{min-height:100%;height:auto;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto}
+.app-shell{min-height:100vh;height:auto;overflow:visible}
+.main-content{min-height:100vh;height:auto;overflow:visible;overscroll-behavior-y:auto}
+.main-nav{overscroll-behavior-y:auto}
+.main-content:focus{outline:none}
+
+/* Guided MCP / API / REST onboarding. */
+.connection-welcome{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:22px;background:rgba(3,8,14,.86);backdrop-filter:blur(14px);overflow-y:auto}
+.connection-welcome.hidden{display:none!important}
+.connection-welcome-card{width:min(940px,100%);max-height:min(92vh,900px);overflow-y:auto;padding:clamp(22px,4vw,42px);border:1px solid rgba(99,193,219,.22);border-radius:22px;background:linear-gradient(145deg,#161f33,#0e1422 76%);box-shadow:0 36px 120px rgba(0,0,0,.58)}
+.connection-welcome-card h2{margin:5px 0 10px;color:#f3f7fb;font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;line-height:1.15}
+.connection-welcome-card>p:not(.eyebrow){max-width:760px;color:#a2afcf;line-height:1.7}
+.connection-welcome-card>label{display:block;margin:22px 0 7px;color:#d2dce6;font-size:13px}
+.connection-welcome-card>input{width:100%;min-height:48px;padding:11px 13px;border:1px solid rgba(190,207,225,.2);border-radius:10px;background:#0c111d;color:#edf3f8}
+.connection-welcome-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.connection-method-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 14px}
+.connection-method-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:128px;padding:16px;text-align:left;border:1px solid rgba(190,207,225,.15);border-radius:13px;background:linear-gradient(145deg,#172035,#101726);color:#eaf1f7;cursor:pointer;transition:border-color .16s,background .16s,transform .16s}
+.connection-welcome-options .connection-method-card{min-height:136px}
+.connection-method-card:hover,.connection-method-card.is-selected{border-color:rgba(99,193,219,.58);background:linear-gradient(145deg,rgba(34,85,88,.35),#121929);transform:translateY(-1px)}
+.connection-method-card b{font-size:14px;font-weight:700}
+.connection-method-card small{color:#92a2c7;font-size:12px;line-height:1.5}
+.connection-method-mark{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:30px;padding:0 9px;border:1px solid rgba(99,193,219,.24);border-radius:8px;background:rgba(99,193,219,.09);color:#8ad0e4;font:750 12px/1 ui-monospace,monospace;letter-spacing:.06em}
+.connection-welcome-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:21px}
+.connection-welcome-safety{display:block;margin-top:15px;color:#7489b8;font-size:12px;line-height:1.55}
+.connection-recommendation{display:flex;flex-direction:column;gap:4px;margin:12px 0 18px;padding:14px 16px;border:1px solid rgba(99,193,219,.24);border-radius:11px;background:rgba(99,193,219,.06);color:#c6e8f2}
+.connection-recommendation span{color:#a2afcf;font-size:13px;line-height:1.55}
+.connection-workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 18px}
+.connection-workspace-card{min-width:0;scroll-margin-top:96px}
+#openApiWorkspace{scroll-margin-top:96px}
+.remote-mcp-server{padding:15px;margin:10px 0;border:1px solid rgba(190,207,225,.13);border-radius:12px;background:rgba(8,11,19,.3)}
+.integration-hub-item-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.integration-hub-item-heading b,.integration-hub-item-heading small{display:block}
+.integration-hub-item-heading small{margin-top:4px;color:#8fa0c6;font-size:12px;overflow-wrap:anywhere}
+.remote-mcp-tools{display:grid;gap:10px;margin-top:12px}
+.remote-mcp-tool{padding:12px;border:1px solid rgba(190,207,225,.1);border-radius:9px;background:rgba(120,139,185,.045)}
+.remote-mcp-tool>div b,.remote-mcp-tool>div small{display:block}
+.remote-mcp-tool>div small{margin:4px 0 8px;color:#92a2c7;font-size:12px}
+.remote-mcp-tool details{margin-top:8px}
+.remote-mcp-tool summary{cursor:pointer;color:#9fd8e8;font-size:12px}
+.remote-mcp-tool textarea{width:100%;min-height:76px;margin:8px 0}
+.connection-workspace-grid .advanced-card{padding:18px}
+
+@media(max-width:1100px){.connection-method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.connection-workspace-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.connection-welcome{padding:10px}.connection-welcome-card{max-height:95vh;padding:19px;border-radius:16px}.connection-welcome-options,.connection-method-grid{grid-template-columns:1fr}.connection-method-card{min-height:104px}.connection-welcome-actions{justify-content:stretch}.connection-welcome-actions .button{flex:1}.connection-workspace-grid{grid-template-columns:1fr}}

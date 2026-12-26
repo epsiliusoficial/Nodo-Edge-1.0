@@ -1,0 +1,2837 @@
+{
+ "load_test": {
+  "calls": 24,
+  "p95_ms": {
+   "cyber_authorized_lab_plan": 387.1,
+   "cyber_incident_triage": 249.7,
+   "cyber_lab_exercise": 225.5,
+   "cyber_lab_exercise_review": 111.0,
+   "cyber_security_headers_review": 166.5,
+   "cyber_threat_model": 125.8,
+   "detect_anomaly": 121.0,
+   "dev_android_environment": 696.7,
+   "dev_android_remote_status": 123.4,
+   "dev_device_agent_status": 138.3,
+   "dev_environment_probe": 1155.6,
+   "dev_project_list": 195.6,
+   "get_device_health": 107.0,
+   "get_device_twin": 116.2,
+   "get_history": 113.6,
+   "get_runtime_diagnostics": 109.9,
+   "list_connectors": 111.2,
+   "list_devices": 108.9,
+   "list_modbus_devices": 210.3,
+   "list_mqtt_devices": 152.2,
+   "list_simulation_scenarios": 127.2,
+   "nodo_apps_connector_search": 132.7,
+   "nodo_environment_capability_probe": 2164.2,
+   "nodo_integration_history": 225.6,
+   "nodo_integration_list": 133.5,
+   "nodo_metoll_audit_verify": 167.0,
+   "nodo_metoll_history": 207.2,
+   "nodo_skills_get": 113.9,
+   "nodo_skills_search": 292.4,
+   "nodo_skills_stats": 198.4,
+   "nodo_superate_audit_verify": 137.8,
+   "nodo_superate_capability_plan": 615.8,
+   "nodo_superate_evolution_plan": 501.7,
+   "nodo_superate_list": 131.8,
+   "nodo_task_readiness_assess": 1824.3,
+   "nodo_tool_describe": 138.2,
+   "nodo_tool_registry_health": 1195.9,
+   "nodo_tool_search": 173.7,
+   "pro_accounting_bank_statement_match": 827.0,
+   "pro_accounting_cash_flow_projection": 717.9,
+   "pro_accounting_cashbook_rollforward": 727.2,
+   "pro_accounting_duplicate_invoice_screen": 803.0,
+   "pro_accounting_export": 154.4,
+   "pro_accounting_invoice_line_validate": 827.2,
+   "pro_accounting_invoice_totals": 972.5,
+   "pro_accounting_ledger_reconcile": 830.9,
+   "pro_accounting_list": 160.5,
+   "pro_accounting_payables_aging": 707.0,
+   "pro_accounting_payment_allocation_plan": 646.4,
+   "pro_accounting_period_close_control_check": 804.5,
+   "pro_accounting_receivables_aging": 585.8,
+   "pro_accounting_report": 104.4,
+   "pro_accounting_tax_summary": 1021.5,
+   "pro_agriculture_export": 146.1,
+   "pro_agriculture_fertilizer_application_cost": 1014.1,
+   "pro_agriculture_field_area_rectangle": 1271.9,
+   "pro_agriculture_field_operation_capacity": 815.2,
+   "pro_agriculture_harvest_loss": 836.8,
+   "pro_agriculture_harvest_maturity_window": 713.6,
+   "pro_agriculture_irrigation_volume": 718.7,
+   "pro_agriculture_list": 97.6,
+   "pro_agriculture_nutrient_mass_balance": 788.3,
+   "pro_agriculture_plant_population": 827.5,
+   "pro_agriculture_rainwater_harvest_estimate": 1154.7,
+   "pro_agriculture_report": 175.8,
+   "pro_agriculture_seed_rate_estimate": 814.5,
+   "pro_agriculture_storage_capacity": 617.0,
+   "pro_agriculture_yield_estimate": 698.8,
+   "pro_architecture_area_schedule": 715.7,
+   "pro_architecture_drawing_scale_convert": 861.0,
+   "pro_architecture_energy_load_estimate": 1069.5,
+   "pro_architecture_export": 108.3,
+   "pro_architecture_fixture_schedule_reconcile": 707.8,
+   "pro_architecture_list": 140.0,
+   "pro_architecture_material_takeoff": 1469.1,
+   "pro_architecture_orientation_glazing_summary": 816.0,
+   "pro_architecture_project_fee_schedule": 781.2,
+   "pro_architecture_report": 111.7,
+   "pro_architecture_revision_compare": 591.2,
+   "pro_architecture_room_fit": 832.9,
+   "pro_architecture_room_occupancy_load": 809.7,
+   "pro_architecture_space_program_area_check": 1016.5,
+   "pro_architecture_window_wall_ratio": 1271.7,
+   "pro_construction_boq_estimate": 1011.2,
+   "pro_construction_change_order_valuation": 915.0,
+   "pro_construction_concrete_delivery_reconcile": 743.1,
+   "pro_construction_concrete_volume": 1038.9,
+   "pro_construction_equipment_fuel_cost": 599.3,
+   "pro_construction_equipment_utilization": 1334.9,
+   "pro_construction_export": 125.6,
+   "pro_construction_labor_productivity_rollup": 804.1,
+   "pro_construction_list": 126.2,
+   "pro_construction_progress_variance": 1015.0,
+   "pro_construction_report": 130.4,
+   "pro_construction_rfi_aging": 816.3,
+   "pro_construction_safety_checklist": 689.1,
+   "pro_construction_schedule_critical_path": 742.8,
+   "pro_construction_subcontractor_certificate_estimate": 736.8,
+   "pro_education_ops_attendance": 656.0,
+   "pro_education_ops_classroom_schedule_conflicts": 1023.6,
+   "pro_education_ops_course_completion_rate": 1020.2,
+   "pro_education_ops_credit_load_audit": 1042.2,
+   "pro_education_ops_exam_schedule_conflicts": 615.0,
+   "pro_education_ops_export": 144.1,
+   "pro_education_ops_gradebook": 832.2,
+   "pro_education_ops_graduation_audit": 824.6,
+   "pro_education_ops_list": 173.6,
+   "pro_education_ops_report": 232.1,
+   "pro_education_ops_room_capacity": 1089.8,
+   "pro_education_ops_scholarship_criteria_check": 782.0,
+   "pro_education_ops_student_teacher_ratio": 992.8,
+   "pro_education_ops_tuition_balance_rollup": 843.6,
+   "pro_education_ops_workload": 761.3,
+   "pro_engineering_asset_criticality": 858.8,
+   "pro_engineering_bearing_life_estimate": 658.4,
+   "pro_engineering_calibration_due": 1142.1,
+   "pro_engineering_export": 220.5,
+   "pro_engineering_list": 160.4,
+   "pro_engineering_maintenance_due": 857.5,
+   "pro_engineering_pipe_darcy_pressure_loss": 790.4,
+   "pro_engineering_pipe_reynolds_number": 1182.7,
+   "pro_engineering_power_energy_cost": 960.1,
+   "pro_engineering_pump_hydraulic_power": 842.6,
+   "pro_engineering_report": 105.3,
+   "pro_engineering_shaft_power_torque": 835.5,
+   "pro_engineering_spare_parts_reorder": 779.0,
+   "pro_engineering_thermal_expansion": 942.0,
+   "pro_engineering_tolerance_stackup": 1201.4,
+   "pro_healthcare_admin_appointment_conflicts": 967.9,
+   "pro_healthcare_admin_authorization_queue": 930.7,
+   "pro_healthcare_admin_bed_turnover_capacity": 1268.8,
+   "pro_healthcare_admin_capacity_plan": 915.8,
+   "pro_healthcare_admin_claim_duplicate_screen": 901.9,
+   "pro_healthcare_admin_claim_validate": 912.3,
+   "pro_healthcare_admin_export": 196.4,
+   "pro_healthcare_admin_list": 133.4,
+   "pro_healthcare_admin_no_show_metrics": 950.6,
+   "pro_healthcare_admin_provider_schedule_utilization": 521.5,
+   "pro_healthcare_admin_referral_queue_age": 1020.3,
+   "pro_healthcare_admin_report": 151.7,
+   "pro_healthcare_admin_room_turnover_capacity": 939.7,
+   "pro_healthcare_admin_staff_skill_mix_gap": 1288.3,
+   "pro_healthcare_admin_waitlist_fifo": 893.1,
+   "pro_hospitality_average_daily_rate": 807.1,
+   "pro_hospitality_booking_conflicts": 1180.5,
+   "pro_hospitality_cancellation_no_show_rate": 1142.5,
+   "pro_hospitality_export": 133.6,
+   "pro_hospitality_food_batch_scale": 1163.2,
+   "pro_hospitality_housekeeping_load": 836.8,
+   "pro_hospitality_housekeeping_turnaround": 846.3,
+   "pro_hospitality_labor_cost_ratio": 1067.1,
+   "pro_hospitality_list": 132.6,
+   "pro_hospitality_menu_food_cost": 1217.3,
+   "pro_hospitality_occupancy": 836.0,
+   "pro_hospitality_rate_parity_check": 912.4,
+   "pro_hospitality_report": 146.0,
+   "pro_hospitality_revpar": 833.5,
+   "pro_hospitality_staffing_demand": 840.1,
+   "pro_hr_absence_rate": 942.9,
+   "pro_hr_employee_turnover_rate": 834.5,
+   "pro_hr_export": 120.5,
+   "pro_hr_fte_requirement_estimate": 834.4,
+   "pro_hr_gross_pay_estimate": 843.1,
+   "pro_hr_headcount_cost_projection": 1618.3,
+   "pro_hr_leave_balance": 1204.5,
+   "pro_hr_list": 134.9,
+   "pro_hr_onboarding_gaps": 715.3,
+   "pro_hr_recruitment_funnel": 723.6,
+   "pro_hr_report": 110.6,
+   "pro_hr_shift_coverage": 743.0,
+   "pro_hr_shift_rest_gap_check": 851.5,
+   "pro_hr_timesheet_validate": 620.3,
+   "pro_hr_training_compliance": 962.8,
+   "pro_it_service_backup_retention_check": 973.3,
+   "pro_it_service_capacity_utilization": 1204.6,
+   "pro_it_service_change_risk": 620.3,
+   "pro_it_service_export": 128.1,
+   "pro_it_service_incident_duplicate_fingerprint": 807.7,
+   "pro_it_service_incident_priority": 851.1,
+   "pro_it_service_license_seat_audit": 637.8,
+   "pro_it_service_list": 130.2,
+   "pro_it_service_mttr_mtbf_metrics": 927.7,
+   "pro_it_service_patch_status_inventory": 722.6,
+   "pro_it_service_report": 138.1,
+   "pro_it_service_service_availability": 729.1,
+   "pro_it_service_sla_breach_report": 735.5,
+   "pro_it_service_sla_clock": 957.2,
+   "pro_it_service_storage_growth_projection": 847.4,
+   "pro_legal_checklist_validate": 520.8,
+   "pro_legal_conflict_check": 845.9,
+   "pro_legal_deadline_proximity_conflicts": 877.4,
+   "pro_legal_deadline_schedule": 868.2,
+   "pro_legal_document_retention_due": 726.8,
+   "pro_legal_evidence_manifest_integrity": 1048.0,
+   "pro_legal_export": 136.9,
+   "pro_legal_list": 134.1,
+   "pro_legal_matter_budget_variance": 1106.0,
+   "pro_legal_matter_deadline_matrix": 1181.5,
+   "pro_legal_obligation_due_register": 625.4,
+   "pro_legal_report": 191.6,
+   "pro_legal_retainer_balance_rollup": 733.1,
+   "pro_legal_time_billing_rollup": 1057.9,
+   "pro_logistics_cold_chain_excursions": 812.2,
+   "pro_logistics_delivery_exceptions": 727.4,
+   "pro_logistics_dock_schedule_conflicts": 641.2,
+   "pro_logistics_export": 114.2,
+   "pro_logistics_fleet_fuel_efficiency": 618.2,
+   "pro_logistics_inventory_reorder": 731.1,
+   "pro_logistics_list": 140.6,
+   "pro_logistics_load_utilization": 1338.9,
+   "pro_logistics_order_fill_rate": 1034.0,
+   "pro_logistics_pallet_cube_utilization": 717.0,
+   "pro_logistics_picking_productivity": 716.9,
+   "pro_logistics_report": 142.3,
+   "pro_logistics_route_leg_distance_rollup": 617.9,
+   "pro_logistics_shipment_eta": 1071.9,
+   "pro_logistics_shipment_manifest_reconcile": 945.0,
+   "pro_manufacturing_cycle_time_capacity": 763.8,
+   "pro_manufacturing_defect_pareto": 838.8,
+   "pro_manufacturing_downtime_analysis": 858.4,
+   "pro_manufacturing_export": 134.6,
+   "pro_manufacturing_first_pass_yield": 608.5,
+   "pro_manufacturing_line_balance_efficiency": 615.1,
+   "pro_manufacturing_list": 159.8,
+   "pro_manufacturing_material_requirement_plan": 884.8,
+   "pro_manufacturing_oee": 870.3,
+   "pro_manufacturing_process_capability_cp_cpk": 1292.5,
+   "pro_manufacturing_report": 135.9,
+   "pro_manufacturing_scrap_cost": 624.7,
+   "pro_manufacturing_takt_time_estimate": 753.4,
+   "pro_manufacturing_yield": 978.4,
+   "pro_professional_audit_trail": 188.1,
+   "pro_professional_audit_verify": 468.2,
+   "pro_real_estate_capitalization_rate": 941.9,
+   "pro_real_estate_cash_on_cash_return": 1015.0,
+   "pro_real_estate_export": 139.8,
+   "pro_real_estate_lease_escalation": 847.6,
+   "pro_real_estate_lease_expiry_schedule": 591.9,
+   "pro_real_estate_list": 107.1,
+   "pro_real_estate_maintenance_reserve": 1083.5,
+   "pro_real_estate_maintenance_response_sla": 934.4,
+   "pro_real_estate_mortgage_payment_estimate": 608.7,
+   "pro_real_estate_operating_expense_ratio": 821.0,
+   "pro_real_estate_rental_yield": 607.1,
+   "pro_real_estate_report": 150.9,
+   "pro_real_estate_tenant_ledger_reconcile": 1305.5,
+   "pro_real_estate_tenant_payment_balance": 729.0,
+   "pro_real_estate_vacancy_metrics": 840.3,
+   "pro_research_lab_calibration_drift_check": 717.7,
+   "pro_research_lab_dilution": 856.6,
+   "pro_research_lab_export": 157.8,
+   "pro_research_lab_instrument_availability": 844.3,
+   "pro_research_lab_inventory_expiry_fifo": 715.0,
+   "pro_research_lab_linear_calibration_fit": 1244.7,
+   "pro_research_lab_list": 135.1,
+   "pro_research_lab_molar_solution_mass": 850.7,
+   "pro_research_lab_qc_control_limits": 815.9,
+   "pro_research_lab_replicate_stats": 829.6,
+   "pro_research_lab_report": 151.4,
+   "pro_research_lab_sample_batch_capacity": 728.5,
+   "pro_research_lab_serial_dilution_series": 867.1,
+   "pro_research_lab_uncertainty_budget": 1053.4,
+   "pro_retail_abc_inventory_classification": 761.8,
+   "pro_retail_basket_metrics": 611.8,
+   "pro_retail_export": 130.2,
+   "pro_retail_gross_margin": 1176.4,
+   "pro_retail_inventory_shrinkage": 540.4,
+   "pro_retail_list": 128.8,
+   "pro_retail_price_floor_check": 1262.0,
+   "pro_retail_promotion_lift": 945.3,
+   "pro_retail_reorder_plan": 637.7,
+   "pro_retail_report": 175.1,
+   "pro_retail_return_rate": 896.2,
+   "pro_retail_sales_variance": 837.4,
+   "pro_retail_sell_through_rate": 749.5,
+   "pro_retail_stock_count_variance": 505.7,
+   "pro_retail_stock_cover_days": 758.1,
+   "pro_workflow_catalog_get": 130.2,
+   "pro_workflow_catalog_search": 173.7,
+   "pro_workflow_preview": 103.4,
+   "pro_workflow_recipe_build": 241.7,
+   "pro_workflow_recipe_get": 119.4,
+   "pro_workflow_recipe_search": 169.5,
+   "pro_workflow_run": 2296.4,
+   "read_device_status": 124.9,
+   "read_temperature": 126.4,
+   "study_assignment_rubric": 137.8,
+   "study_citation_format": 109.7,
+   "study_dataset_profile": 107.3,
+   "study_flashcards_generate": 580.3,
+   "study_grade_calculate": 156.4,
+   "study_math_calculate": 467.7,
+   "study_notes_summary": 127.8,
+   "study_plan_create": 134.3,
+   "study_quiz_generate": 126.6,
+   "study_research_outline": 102.1,
+   "study_spaced_review_schedule": 129.6,
+   "utility_text_analyze": 117.5,
+   "utility_unit_convert": 121.9,
+   "verify_trust_chain": 102.9
+  },
+  "threads": 8
+ },
+ "schema": "nodo.tool-maturity.v1",
+ "summary": {
+  "contract": 732,
+  "functional": 707,
+  "integrated": 0,
+  "isolated": 309,
+  "load": 309,
+  "tools": 732
+ },
+ "tools": {
+  "create_alert": [
+   "contract",
+   "functional"
+  ],
+  "cyber_authorized_lab_plan": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "cyber_configuration_audit": [
+   "contract",
+   "functional"
+  ],
+  "cyber_dependency_inventory": [
+   "contract",
+   "functional"
+  ],
+  "cyber_hash_project_file": [
+   "contract",
+   "functional"
+  ],
+  "cyber_incident_triage": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "cyber_lab_exercise": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "cyber_lab_exercise_review": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "cyber_patch_preview": [
+   "contract",
+   "functional"
+  ],
+  "cyber_project_risk_assessment": [
+   "contract",
+   "functional"
+  ],
+  "cyber_project_secret_scan": [
+   "contract",
+   "functional"
+  ],
+  "cyber_security_headers_review": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "cyber_static_code_audit": [
+   "contract",
+   "functional"
+  ],
+  "cyber_threat_model": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "cyber_verification_plan": [
+   "contract",
+   "functional"
+  ],
+  "detect_anomaly": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "dev_2d_animation_pipeline_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_atlas_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_atlas_layout_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_autotile_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_background_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_blob_autotile_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_level_layout_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_sprite_sheet_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_2d_tiled_map_package_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_lod_manifest_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_mesh_repair": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_production_blueprint_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_prop_forge_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_rig_blueprint_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_rig_pipeline_export": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_scene_blockout_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_uv_projection_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_3d_world_partition_plan": [
+   "contract",
+   "functional"
+  ],
+  "dev_android_auto_pipeline": [
+   "contract"
+  ],
+  "dev_android_build": [
+   "contract"
+  ],
+  "dev_android_capture": [
+   "contract"
+  ],
+  "dev_android_devices": [
+   "contract"
+  ],
+  "dev_android_emulator_start": [
+   "contract"
+  ],
+  "dev_android_emulator_stop": [
+   "contract"
+  ],
+  "dev_android_emulators": [
+   "contract"
+  ],
+  "dev_android_environment": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "dev_android_install": [
+   "contract"
+  ],
+  "dev_android_launch": [
+   "contract"
+  ],
+  "dev_android_logcat_errors": [
+   "contract"
+  ],
+  "dev_android_project_create": [
+   "contract",
+   "functional"
+  ],
+  "dev_android_remote_status": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "dev_android_smoke_test": [
+   "contract"
+  ],
+  "dev_android_ui_test": [
+   "contract"
+  ],
+  "dev_blender_asset_export": [
+   "contract"
+  ],
+  "dev_blender_asset_review": [
+   "contract",
+   "functional"
+  ],
+  "dev_blender_bridge_configure": [
+   "contract",
+   "functional"
+  ],
+  "dev_blender_bridge_status": [
+   "contract",
+   "functional"
+  ],
+  "dev_blender_scene_apply": [
+   "contract"
+  ],
+  "dev_cinematic_delivery_package_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_device_agent_action_status": [
+   "contract"
+  ],
+  "dev_device_agent_catalog": [
+   "contract"
+  ],
+  "dev_device_agent_configure": [
+   "contract"
+  ],
+  "dev_device_agent_execute": [
+   "contract"
+  ],
+  "dev_device_agent_register_app": [
+   "contract"
+  ],
+  "dev_device_agent_status": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "dev_environment_probe": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "dev_file_diff": [
+   "contract",
+   "functional"
+  ],
+  "dev_file_read": [
+   "contract",
+   "functional"
+  ],
+  "dev_file_validate": [
+   "contract",
+   "functional"
+  ],
+  "dev_file_write": [
+   "contract",
+   "functional"
+  ],
+  "dev_graphics_budget_plan": [
+   "contract",
+   "functional"
+  ],
+  "dev_graphics_pipeline_plan": [
+   "contract",
+   "functional"
+  ],
+  "dev_graphics_profile_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_graphics_prompt_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_graphics_style_bible_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_material_suite_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_material_texture_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_mod_asset_stage": [
+   "contract",
+   "functional"
+  ],
+  "dev_mod_bedrock_pack_build": [
+   "contract",
+   "functional"
+  ],
+  "dev_mod_package_build": [
+   "contract",
+   "functional"
+  ],
+  "dev_mod_release_manifest_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_mod_safe_install_stage": [
+   "contract",
+   "functional"
+  ],
+  "dev_mod_workspace_create": [
+   "contract",
+   "functional"
+  ],
+  "dev_model_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_model_lod_plan": [
+   "contract",
+   "functional"
+  ],
+  "dev_patch_apply": [
+   "contract",
+   "functional"
+  ],
+  "dev_patch_restore": [
+   "contract",
+   "functional"
+  ],
+  "dev_preview_capture": [
+   "contract",
+   "functional"
+  ],
+  "dev_preview_start": [
+   "contract",
+   "functional"
+  ],
+  "dev_preview_stop": [
+   "contract",
+   "functional"
+  ],
+  "dev_project_create": [
+   "contract",
+   "functional"
+  ],
+  "dev_project_files": [
+   "contract",
+   "functional"
+  ],
+  "dev_project_list": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "dev_project_qa_sandbox_run": [
+   "contract",
+   "functional"
+  ],
+  "dev_project_search": [
+   "contract",
+   "functional"
+  ],
+  "dev_prompt_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_runtime_probe_script": [
+   "contract",
+   "functional"
+  ],
+  "dev_scene_lighting_plan_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_shader_recipe_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_story_animation_plan": [
+   "contract",
+   "functional"
+  ],
+  "dev_story_dialogue_graph_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_story_package_export": [
+   "contract",
+   "functional"
+  ],
+  "dev_story_visual_prompt_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_storyboard_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_terrain_generate": [
+   "contract",
+   "functional"
+  ],
+  "dev_ui_e2e_suite_generate": [
+   "contract",
+   "functional"
+  ],
+  "get_device_health": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "get_device_twin": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "get_history": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "get_runtime_diagnostics": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "list_connectors": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "list_devices": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "list_modbus_devices": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "list_mqtt_devices": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "list_simulation_scenarios": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_agent_runtime_benchmark": [
+   "contract",
+   "functional"
+  ],
+  "nodo_agent_runtime_benchmark_compare": [
+   "contract",
+   "functional"
+  ],
+  "nodo_agent_runtime_benchmarks": [
+   "contract",
+   "functional"
+  ],
+  "nodo_agent_runtime_run": [
+   "contract",
+   "functional"
+  ],
+  "nodo_agent_runtime_runs": [
+   "contract",
+   "functional"
+  ],
+  "nodo_agent_runtime_status": [
+   "contract",
+   "functional"
+  ],
+  "nodo_ai_blind_eval_review_report": [
+   "contract",
+   "functional"
+  ],
+  "nodo_ai_claim_review_dispatch": [
+   "contract",
+   "functional"
+  ],
+  "nodo_ai_debate_execute": [
+   "contract",
+   "functional"
+  ],
+  "nodo_ai_response_council": [
+   "contract",
+   "functional"
+  ],
+  "nodo_ai_workflow_dispatch": [
+   "contract",
+   "functional"
+  ],
+  "nodo_apps_connector_search": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_capability_benchmark_run": [
+   "contract",
+   "functional"
+  ],
+  "nodo_environment_capability_probe": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_integration_approve": [
+   "contract",
+   "functional"
+  ],
+  "nodo_integration_changes_list": [
+   "contract",
+   "functional"
+  ],
+  "nodo_integration_compatibility_diff": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_integration_contract_test_plan": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_integration_describe": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_integration_execute": [
+   "contract",
+   "functional"
+  ],
+  "nodo_integration_history": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_integration_list": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_integration_prepare": [
+   "contract",
+   "functional"
+  ],
+  "nodo_integration_records_search": [
+   "contract",
+   "functional"
+  ],
+  "nodo_metoll_audit_verify": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_metoll_history": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "nodo_metoll_inspect": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_objective_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_objective_plan": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_context_federated_search": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_knowledge_graph_health": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_knowledge_graph_provenance": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_knowledge_graph_query": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_project_memory_share": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_memory_share_list": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_memory_unshare": [
+   "contract",
+   "functional"
+  ],
+  "nodo_project_relations_list": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_repair_candidate_generate": [
+   "contract",
+   "functional"
+  ],
+  "nodo_repair_cycle_apply": [
+   "contract",
+   "functional"
+  ],
+  "nodo_repair_cycle_prepare": [
+   "contract",
+   "functional"
+  ],
+  "nodo_repair_cycle_rollback": [
+   "contract",
+   "functional"
+  ],
+  "nodo_skills_get": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_skills_search": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_skills_stats": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_superate_audit_verify": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_superate_capability_plan": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_superate_evolution_benchmark_compare": [
+   "contract",
+   "functional"
+  ],
+  "nodo_superate_evolution_plan": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_superate_evolution_report": [
+   "contract",
+   "functional"
+  ],
+  "nodo_superate_extension_adversarial_history": [
+   "contract",
+   "functional"
+  ],
+  "nodo_superate_extension_audit_verify": [
+   "contract",
+   "functional"
+  ],
+  "nodo_superate_extension_compare_versions": [
+   "contract"
+  ],
+  "nodo_superate_extension_list": [
+   "contract",
+   "functional"
+  ],
+  "nodo_superate_extension_run": [
+   "contract"
+  ],
+  "nodo_superate_extension_test_history": [
+   "contract",
+   "functional"
+  ],
+  "nodo_superate_history": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_superate_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "nodo_superate_run": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "nodo_superate_version_diff": [
+   "contract",
+   "functional"
+  ],
+  "nodo_task_readiness_assess": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_tool_describe": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_tool_evolution_assess": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_evolution_benchmark_run": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_evolution_compare": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_evolution_history": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_intelligence_evaluate": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_intelligence_recommend": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_lab_plan": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_quality_feedback": [
+   "contract",
+   "functional"
+  ],
+  "nodo_tool_registry_health": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_tool_search": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "nodo_trust_agent": [
+   "contract",
+   "functional"
+  ],
+  "nodo_trust_agent_leaderboard": [
+   "contract",
+   "functional"
+  ],
+  "nodo_trust_resource": [
+   "contract",
+   "functional"
+  ],
+  "pro_accounting_bank_statement_match": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_cash_flow_projection": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_cashbook_rollforward": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_duplicate_invoice_screen": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_accounting_invoice_line_validate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_invoice_totals": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_ledger_reconcile": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_payables_aging": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_payment_allocation_plan": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_period_close_control_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_receivables_aging": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_accounting_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_accounting_tax_summary": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_fertilizer_application_cost": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_field_area_rectangle": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_field_operation_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_agriculture_harvest_loss": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_harvest_maturity_window": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_irrigation_volume": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_nutrient_mass_balance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_plant_population": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_rainwater_harvest_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_agriculture_seed_rate_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_storage_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_agriculture_yield_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_area_schedule": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_drawing_scale_convert": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_energy_load_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_fixture_schedule_reconcile": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_architecture_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_material_takeoff": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_orientation_glazing_summary": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_project_fee_schedule": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_architecture_revision_compare": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_room_fit": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_room_occupancy_load": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_space_program_area_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_architecture_window_wall_ratio": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_boq_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_change_order_valuation": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_concrete_delivery_reconcile": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_concrete_volume": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_equipment_fuel_cost": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_equipment_utilization": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_construction_labor_productivity_rollup": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_progress_variance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_construction_rfi_aging": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_safety_checklist": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_schedule_critical_path": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_construction_subcontractor_certificate_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_attendance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_classroom_schedule_conflicts": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_course_completion_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_credit_load_audit": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_exam_schedule_conflicts": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_education_ops_gradebook": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_graduation_audit": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_education_ops_room_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_scholarship_criteria_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_student_teacher_ratio": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_tuition_balance_rollup": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_education_ops_workload": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_asset_criticality": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_bearing_life_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_calibration_due": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_engineering_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_maintenance_due": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_pipe_darcy_pressure_loss": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_pipe_reynolds_number": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_power_energy_cost": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_pump_hydraulic_power": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_engineering_shaft_power_torque": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_spare_parts_reorder": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_thermal_expansion": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_engineering_tolerance_stackup": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_appointment_conflicts": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_authorization_queue": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_bed_turnover_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_capacity_plan": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_claim_duplicate_screen": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_claim_validate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_healthcare_admin_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_no_show_metrics": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_provider_schedule_utilization": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_referral_queue_age": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_healthcare_admin_room_turnover_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_staff_skill_mix_gap": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_healthcare_admin_waitlist_fifo": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_average_daily_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_booking_conflicts": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_cancellation_no_show_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_food_batch_scale": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_hospitality_housekeeping_load": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_housekeeping_turnaround": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_labor_cost_ratio": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_menu_food_cost": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_occupancy": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_rate_parity_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_hospitality_revpar": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hospitality_staffing_demand": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_absence_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_employee_turnover_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_fte_requirement_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_hr_gross_pay_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_headcount_cost_projection": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_leave_balance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_onboarding_gaps": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_recruitment_funnel": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_hr_shift_coverage": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_shift_rest_gap_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_timesheet_validate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_hr_training_compliance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_backup_retention_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_capacity_utilization": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_change_risk": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_it_service_incident_duplicate_fingerprint": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_incident_priority": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_license_seat_audit": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_mttr_mtbf_metrics": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_patch_status_inventory": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_it_service_service_availability": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_sla_breach_report": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_sla_clock": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_it_service_storage_growth_projection": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_checklist_validate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_conflict_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_deadline_proximity_conflicts": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_deadline_schedule": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_document_retention_due": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_evidence_manifest_integrity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_legal_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_matter_budget_variance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_matter_deadline_matrix": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_obligation_due_register": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_legal_retainer_balance_rollup": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_legal_time_billing_rollup": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_cold_chain_excursions": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_delivery_exceptions": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_dock_schedule_conflicts": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_fleet_fuel_efficiency": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_logistics_inventory_reorder": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_load_utilization": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_order_fill_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_pallet_cube_utilization": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_picking_productivity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_logistics_route_leg_distance_rollup": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_shipment_eta": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_logistics_shipment_manifest_reconcile": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_cycle_time_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_defect_pareto": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_downtime_analysis": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_first_pass_yield": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_manufacturing_line_balance_efficiency": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_material_requirement_plan": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_oee": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_process_capability_cp_cpk": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_manufacturing_scrap_cost": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_takt_time_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_manufacturing_yield": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_professional_audit_trail": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_professional_audit_verify": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_real_estate_capitalization_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_cash_on_cash_return": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_real_estate_lease_escalation": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_lease_expiry_schedule": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_maintenance_reserve": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_maintenance_response_sla": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_mortgage_payment_estimate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_operating_expense_ratio": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_rental_yield": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_real_estate_tenant_ledger_reconcile": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_tenant_payment_balance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_real_estate_vacancy_metrics": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_calibration_drift_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_dilution": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_research_lab_instrument_availability": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_inventory_expiry_fifo": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_linear_calibration_fit": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_molar_solution_mass": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_qc_control_limits": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_replicate_stats": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_research_lab_sample_batch_capacity": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_serial_dilution_series": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_research_lab_uncertainty_budget": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_abc_inventory_classification": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_basket_metrics": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_export": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_get": [
+   "contract",
+   "functional",
+   "isolated"
+  ],
+  "pro_retail_gross_margin": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_inventory_shrinkage": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_list": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_price_floor_check": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_promotion_lift": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_reorder_plan": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_report": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_retail_return_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_sales_variance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_sell_through_rate": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_stock_count_variance": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_retail_stock_cover_days": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "pro_workflow_catalog_get": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_workflow_catalog_search": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_workflow_preview": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_workflow_recipe_build": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_workflow_recipe_get": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_workflow_recipe_search": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "pro_workflow_run": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "read_device_status": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "read_modbus_device": [
+   "contract",
+   "functional"
+  ],
+  "read_mqtt_device": [
+   "contract",
+   "functional"
+  ],
+  "read_temperature": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "replay_mqtt_history": [
+   "contract",
+   "functional"
+  ],
+  "request_approval": [
+   "contract",
+   "functional"
+  ],
+  "run_simulation": [
+   "contract",
+   "functional"
+  ],
+  "search_knowledge_graph": [
+   "contract",
+   "functional"
+  ],
+  "sense_audio_edit": [
+   "contract",
+   "functional"
+  ],
+  "sense_audio_spectrogram": [
+   "contract",
+   "functional"
+  ],
+  "sense_checkpoint_compare": [
+   "contract",
+   "functional"
+  ],
+  "sense_checkpoint_create": [
+   "contract",
+   "functional"
+  ],
+  "sense_checkpoint_restore": [
+   "contract",
+   "functional"
+  ],
+  "sense_document_create": [
+   "contract",
+   "functional"
+  ],
+  "sense_document_read": [
+   "contract",
+   "functional"
+  ],
+  "sense_image_compare": [
+   "contract",
+   "functional"
+  ],
+  "sense_image_measure": [
+   "contract",
+   "functional"
+  ],
+  "sense_image_text_read": [
+   "contract",
+   "functional"
+  ],
+  "sense_music_generate": [
+   "contract",
+   "functional"
+  ],
+  "sense_random_draw": [
+   "contract",
+   "functional"
+  ],
+  "sense_seal_create": [
+   "contract",
+   "functional"
+  ],
+  "sense_seal_open": [
+   "contract",
+   "functional"
+  ],
+  "sense_timer_start": [
+   "contract",
+   "functional"
+  ],
+  "sense_timer_stop": [
+   "contract",
+   "functional"
+  ],
+  "sense_video_contact_sheet": [
+   "contract",
+   "functional"
+  ],
+  "sense_video_create": [
+   "contract",
+   "functional"
+  ],
+  "sense_voice_generate": [
+   "contract",
+   "functional"
+  ],
+  "sense_voice_transcribe": [
+   "contract",
+   "functional"
+  ],
+  "studio_asset_variant_generate": [
+   "contract",
+   "functional"
+  ],
+  "studio_engine_scan": [
+   "contract",
+   "functional"
+  ],
+  "studio_project_snapshot": [
+   "contract",
+   "functional"
+  ],
+  "studio_scene_create": [
+   "contract",
+   "functional"
+  ],
+  "studio_scene_edit": [
+   "contract",
+   "functional"
+  ],
+  "studio_scene_read": [
+   "contract",
+   "functional"
+  ],
+  "study_assignment_rubric": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_citation_format": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_dataset_profile": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_flashcards_generate": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_grade_calculate": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_math_calculate": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_notes_summary": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_plan_create": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_quiz_generate": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_research_outline": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "study_spaced_review_schedule": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "utility_text_analyze": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "utility_unit_convert": [
+   "contract",
+   "functional",
+   "isolated",
+   "load"
+  ],
+  "verify_connector_identity": [
+   "contract",
+   "functional"
+  ],
+  "verify_trust_chain": [
+   "contract",
+   "functional",
+   "load"
+  ],
+  "viewcode_change_propose": [
+   "contract",
+   "functional"
+  ]
+ },
+ "version": "1.0.0"
+}

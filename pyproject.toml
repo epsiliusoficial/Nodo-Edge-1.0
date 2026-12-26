@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nodo-edge"
+version = "1.0.0"
+description = "Nodo Edge 1.0, free local edition: a workspace of tools for people and AI assistants."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["fastapi==0.165.0", "starlette==1.11.2", "uvicorn[standard]==0.54.0", "paho-mqtt==2.2.0", "cryptography==50.0.2", "tzdata==2026.6", "python-dateutil==2.9.0.post0"]
+
+[project.optional-dependencies]
+test = ["httpx==0.28.1", "pytest==9.2.0", "Pillow==13.0.0", "hypothesis==6.177.3"]
+visual = ["Pillow==13.0.0"]
+desktop = ["Pillow==13.0.0", "pyautogui==0.9.54", "psutil==7.2.0"]
+desktop-windows = ["pywinauto==0.6.9"]
+release = ["PyInstaller==6.22.3"]
+
+[project.scripts]
+nodo-edge = "nodo_edge.cli:main"
+nodo-mcp = "nodo_edge.mcp_server:main"
+nodo-mcp-gateway = "nodo_edge.remote_gateway:main"
+nodo-android-worker = "nodo_edge.android_remote_worker:main"
+nodo-desktop-agent = "nodo_edge.desktop_agent:main"
+nodo-edge-install-check = "nodo_edge.install_check:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+nodo_edge = ["static/*", "static/modules/*", "static/showcase/*", "tool_maturity.json", "tool_titles.json", "connectors/*.json", "sandbox_runtime/*", "qa_runtime/*"]
+
+
+[tool.ruff.lint]
+# Fixed here so that a new Ruff version cannot change what CI rejects.
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E401", "E402", "E701", "E702", "E731"]  # layout only: the code base uses compact lines

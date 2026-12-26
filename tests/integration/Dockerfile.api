@@ -1,0 +1,12 @@
+ARG PYTHON_BASE_IMAGE=docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM ${PYTHON_BASE_IMAGE}
+WORKDIR /app
+COPY release-artifacts/requirements.lock /tmp/requirements.lock
+COPY release-artifacts/requirements-build.lock /tmp/requirements-build.lock
+RUN python -m pip install --no-cache-dir --require-hashes -r /tmp/requirements.lock -r /tmp/requirements-build.lock
+COPY pyproject.toml README.md ./
+COPY src ./src
+RUN python -m pip install --no-deps --no-build-isolation . && python -m pip uninstall -y setuptools wheel
+ENV NODO_HOST=0.0.0.0 NODO_PORT=8765 NODO_ALLOW_REMOTE=true NODO_TRUSTED_PROXIES=172.31.42.0/24 NODO_DATA_DIR=/var/lib/nodo
+ENV NODO_API_TOKEN=nodo-ci-test-token-please-never-use-in-production
+CMD ["python", "-m", "uvicorn", "nodo_edge.api:app", "--host", "0.0.0.0", "--port", "8765", "--workers", "1"]

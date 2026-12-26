@@ -1,0 +1,21 @@
+.app-catalog-search-form,.skill-catalog-search-form{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(180px,1fr) auto;align-items:end;gap:12px}
+.app-catalog-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:12px 0;color:var(--text-secondary);font-size:.85rem}
+.app-catalog-results,.skill-catalog-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px;margin-top:12px}
+.app-catalog-item,.skill-catalog-item{min-width:0;border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--surface-2);display:grid;gap:9px}
+.app-catalog-item h4,.skill-catalog-item h4{margin:0;font-size:.98rem;color:var(--text-primary)}
+.app-catalog-item p,.skill-catalog-item p{margin:0;color:var(--text-secondary);font-size:.84rem;line-height:1.5}
+.app-catalog-meta,.skill-catalog-meta{display:flex;flex-wrap:wrap;gap:6px}
+.app-catalog-meta span,.skill-catalog-meta span{font-size:.75rem;border:1px solid var(--border);border-radius:999px;padding:3px 8px;color:var(--text-secondary)}
+.app-catalog-item small,.skill-catalog-item small{color:var(--text-secondary);line-height:1.45}
+.device-agent-card{margin-top:14px}
+.device-agent-permissions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:14px 0}
+.device-agent-toggle{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);cursor:pointer}
+.device-agent-toggle input{margin-top:4px;accent-color:var(--accent)}
+.device-agent-toggle span{display:grid;gap:4px}.device-agent-toggle small{color:var(--text-secondary);line-height:1.4}
+.device-agent-result{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);font-size:.86rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.device-agent-command{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:9px 12px;border:1px solid var(--border);border-radius:10px}.device-agent-command code{overflow-wrap:anywhere;color:var(--text-primary)}
+.skill-detail-card{margin-top:16px}.skill-detail-body{display:grid;gap:10px;color:var(--text-secondary);line-height:1.5}.skill-detail-body ol{margin:0;padding-left:22px}.skill-detail-body li{margin:7px 0}.skill-detail-body ul{margin:0;padding-left:20px}
+.skill-risk{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:4px 8px;border:1px solid var(--border);color:var(--text-secondary)}
+@media(max-width:760px){.app-catalog-search-form,.skill-catalog-search-form{grid-template-columns:1fr}.app-catalog-summary{align-items:flex-start;flex-direction:column}.device-agent-command{align-items:stretch;flex-direction:column}}
+
+.device-app-register-card{margin-top:14px}.device-app-register-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}.device-app-register-form label{display:grid;gap:6px}.device-app-register-confirm{grid-column:1/-1}.device-app-register-form input:not([type=checkbox]){width:100%;min-width:0}.device-app-register-form button{justify-self:start}@media(max-width:760px){.device-app-register-form{grid-template-columns:1fr}}

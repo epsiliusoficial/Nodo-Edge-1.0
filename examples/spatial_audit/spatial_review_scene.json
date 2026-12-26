@@ -1,0 +1,233 @@
+{
+  "schema": "nodo.studio.scene.v1",
+  "scene_id": "spatial_review",
+  "title": "Spatial Review",
+  "dimension": "3d",
+  "engine": "godot4",
+  "version": 2,
+  "nodes": [
+    {
+      "id": "root",
+      "name": "Spatial Review",
+      "type": "node3d",
+      "parent_id": null,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [
+        "root"
+      ],
+      "metadata": {
+        "world_bounds": {
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            18,
+            12,
+            18
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage",
+      "name": "Main Stage",
+      "type": "node3d",
+      "parent_id": "root",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [],
+      "metadata": {}
+    },
+    {
+      "id": "crate_a",
+      "name": "Crate A",
+      "type": "mesh3d",
+      "parent_id": "stage",
+      "position": [
+        -0.45,
+        0.8,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [],
+      "metadata": {
+        "bounds_size": [
+          2.2,
+          1.6,
+          1.8
+        ]
+      }
+    },
+    {
+      "id": "crate_b",
+      "name": "Crate B",
+      "type": "mesh3d",
+      "parent_id": "stage",
+      "position": [
+        0.45,
+        0.8,
+        0.15
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [],
+      "metadata": {
+        "bounds_size": [
+          2.2,
+          1.6,
+          1.8
+        ]
+      }
+    },
+    {
+      "id": "platform",
+      "name": "Ground Platform",
+      "type": "mesh3d",
+      "parent_id": "stage",
+      "position": [
+        0.0,
+        -0.5,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [],
+      "metadata": {
+        "bounds_size": [
+          8,
+          0.5,
+          6
+        ],
+        "collision_group": "ground"
+      }
+    },
+    {
+      "id": "camera",
+      "name": "Camera Main",
+      "type": "camera3d",
+      "parent_id": "root",
+      "position": [
+        6.0,
+        5.0,
+        8.0
+      ],
+      "rotation": [
+        -20.0,
+        35.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [],
+      "metadata": {}
+    },
+    {
+      "id": "sun",
+      "name": "Key Light",
+      "type": "light3d",
+      "parent_id": "root",
+      "position": [
+        -4.0,
+        7.0,
+        2.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "asset_ref": null,
+      "material_ref": null,
+      "visible": true,
+      "tags": [],
+      "metadata": {}
+    }
+  ],
+  "created_at": "2026-12-14T20:11:57.594346+00:00",
+  "updated_at": "2026-12-14T20:11:57.595032+00:00",
+  "metadata": {
+    "coordinate_system": "Y-up",
+    "rotation_unit": "degrees",
+    "units": "meters"
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "templates": [
+    {
+      "id": "github-readonly",
+      "name": "GitHub · lectura",
+      "slug": "github",
+      "provider": "GitHub",
+      "base_url": "https://api.github.com",
+      "confirmed_host": "api.github.com",
+      "auth_mode": "bearer",
+      "auth_env_key": "NODO_INTEGRATION_SECRET_GITHUB",
+      "auth_header": "",
+      "notes": "Permite consultar tu perfil y repositorios. Creá un Personal Access Token con permisos mínimos de lectura; nunca lo pegues aquí. Configurá NODO_INTEGRATION_SECRET_GITHUB en el entorno del servidor. Operaciones GET solamente.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "GitHub REST API · read-only starter",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/user": {
+            "get": {
+              "operationId": "github_get_authenticated_user",
+              "summary": "Consultar el usuario autenticado",
+              "responses": {
+                "200": {
+                  "description": "Successful read response"
+                }
+              }
+            }
+          },
+          "/user/repos": {
+            "get": {
+              "operationId": "github_list_repositories",
+              "summary": "Listar repositorios accesibles",
+              "responses": {
+                "200": {
+                  "description": "Successful read response"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "visibility",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "affiliation",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "sort",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "direction",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "per_page",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "integer"
+                  }
+                },
+                {
+                  "name": "page",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gitlab-readonly",
+      "name": "GitLab · lectura",
+      "slug": "gitlab",
+      "provider": "GitLab",
+      "base_url": "https://gitlab.com/api/v4",
+      "confirmed_host": "gitlab.com",
+      "auth_mode": "bearer",
+      "auth_env_key": "NODO_INTEGRATION_SECRET_GITLAB",
+      "auth_header": "",
+      "notes": "Permite consultar el usuario y proyectos visibles para el token. Creá un token con alcance read_user y read_api mínimo necesario; guardalo en NODO_INTEGRATION_SECRET_GITLAB del entorno del servidor. Operaciones GET solamente.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "GitLab REST API · read-only starter",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/user": {
+            "get": {
+              "operationId": "gitlab_get_authenticated_user",
+              "summary": "Consultar el usuario autenticado",
+              "responses": {
+                "200": {
+                  "description": "Successful read response"
+                }
+              }
+            }
+          },
+          "/projects": {
+            "get": {
+              "operationId": "gitlab_list_projects",
+              "summary": "Listar proyectos accesibles",
+              "responses": {
+                "200": {
+                  "description": "Successful read response"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "membership",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "boolean"
+                  }
+                },
+                {
+                  "name": "owned",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "boolean"
+                  }
+                },
+                {
+                  "name": "order_by",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "sort",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "per_page",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "integer"
+                  }
+                },
+                {
+                  "name": "page",
+                  "in": "query",
+                  "required": false,
+                  "description": "",
+                  "schema": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "discord-readonly",
+      "name": "Discord · identidad OAuth2",
+      "slug": "discord",
+      "provider": "Discord",
+      "base_url": "https://discord.com/api/v10",
+      "confirmed_host": "discord.com",
+      "auth_mode": "bearer",
+      "auth_env_key": "NODO_INTEGRATION_SECRET_DISCORD",
+      "auth_header": "",
+      "notes": "Permite consultar la identidad de la cuenta autorizada mediante GET /users/@me. Usá un access token OAuth2 de usuario con el scope identify; no uses un token de bot. Guardalo en NODO_INTEGRATION_SECRET_DISCORD del entorno del servidor. No habilita mensajes ni acciones de servidor. Operación GET solamente.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "Discord API · OAuth2 identity read-only starter",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/users/@me": {
+            "get": {
+              "operationId": "discord_get_bot_identity",
+              "summary": "Consultar la identidad del bot",
+              "responses": {
+                "200": {
+                  "description": "Successful read response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "google-calendar-readonly",
+      "name": "Google Calendar · OAuth lectura",
+      "slug": "google-calendar",
+      "provider": "Google Calendar",
+      "base_url": "https://www.googleapis.com",
+      "confirmed_host": "www.googleapis.com",
+      "auth_mode": "none",
+      "auth_env_key": "",
+      "auth_header": "",
+      "oauth_provider_key": "google-calendar-readonly",
+      "notes": "Contrato de lectura de eventos del calendario principal. La consulta de eventos utiliza GET. Después de registrarlo, elegí la plantilla OAuth Google Calendar en el bloque de autorización, creá tu propio cliente web y autorizá el scope calendar.readonly. El token se conserva cifrado en el vault de OAuth de NODO.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "Google Calendar API · read-only",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/calendar/v3/calendars/primary/events": {
+            "get": {
+              "operationId": "google_calendar_list_primary_events",
+              "summary": "Listar eventos del calendario principal",
+              "parameters": [
+                {
+                  "name": "timeMin",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "timeMax",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "maxResults",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2500,
+                    "default": 1
+                  }
+                },
+                {
+                  "name": "orderBy",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "enum": [
+                      "startTime",
+                      "updated"
+                    ]
+                  }
+                },
+                {
+                  "name": "fields",
+                  "in": "query",
+                  "required": false,
+                  "description": "Sonda limitada de conexión; solo devuelve el identificador del evento.",
+                  "schema": {
+                    "type": "string",
+                    "default": "items(id),nextPageToken"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Calendar events"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "google-drive-metadata-readonly",
+      "name": "Google Drive · OAuth metadatos",
+      "slug": "google-drive-metadata",
+      "provider": "Google Drive",
+      "base_url": "https://www.googleapis.com/drive/v3",
+      "confirmed_host": "www.googleapis.com",
+      "auth_mode": "none",
+      "auth_env_key": "",
+      "auth_header": "",
+      "oauth_provider_key": "google-drive-metadata-readonly",
+      "notes": "Contrato de lectura de metadatos de archivos mediante GET. No descarga contenido ni permite escribir. Después de registrarlo, configurá OAuth con el scope drive.metadata.readonly. El token se conserva cifrado en el vault de OAuth de NODO.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "Google Drive API · metadata read-only",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/files": {
+            "get": {
+              "operationId": "google_drive_list_file_metadata",
+              "summary": "Listar metadatos de archivos accesibles",
+              "parameters": [
+                {
+                  "name": "pageSize",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "default": 1
+                  }
+                },
+                {
+                  "name": "pageToken",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "fields",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "default": "files(id),nextPageToken"
+                  }
+                },
+                {
+                  "name": "q",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "File metadata"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "microsoft-graph-calendar-readonly",
+      "name": "Microsoft Graph Calendar · OAuth lectura",
+      "slug": "ms-graph-calendar",
+      "provider": "Microsoft Graph",
+      "base_url": "https://graph.microsoft.com/v1.0",
+      "confirmed_host": "graph.microsoft.com",
+      "auth_mode": "none",
+      "auth_env_key": "",
+      "auth_header": "",
+      "oauth_provider_key": "microsoft-graph-calendar-readonly",
+      "notes": "Contrato de lectura del calendario del usuario mediante GET. Configurá OAuth con Calendars.Read y offline_access. El tenant puede exigir aprobación administrativa. El token se conserva cifrado en el vault de OAuth de NODO.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "Microsoft Graph Calendar · read-only",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/me/events": {
+            "get": {
+              "operationId": "microsoft_graph_list_calendar_events",
+              "summary": "Listar eventos del usuario",
+              "parameters": [
+                {
+                  "name": "$top",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000,
+                    "default": 1
+                  }
+                },
+                {
+                  "name": "$select",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "default": "id"
+                  }
+                },
+                {
+                  "name": "$orderby",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "name": "$filter",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Calendar events"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "slack-user-profile-readonly",
+      "name": "Slack · OAuth perfil de usuario",
+      "slug": "slack-user-profile",
+      "provider": "Slack",
+      "base_url": "https://slack.com/api",
+      "confirmed_host": "slack.com",
+      "auth_mode": "none",
+      "auth_env_key": "",
+      "auth_header": "",
+      "oauth_provider_key": "slack-user-profile-readonly",
+      "notes": "Consulta perfiles/usuarios mediante GET users.list con users:read, sin email ni scopes de bot. La prueba de conexión usa auth.test (POST de solo verificación), no lista miembros. Activá PKCE y token rotation en los ajustes de la app Slack; PKCE no se puede desactivar después. El token se conserva cifrado en el vault de OAuth de NODO.",
+      "spec": {
+        "openapi": "3.0.3",
+        "info": {
+          "title": "Slack Web API · user profile read-only",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/users.list": {
+            "get": {
+              "operationId": "slack_list_users_readonly",
+              "summary": "Listar usuarios visibles para la app",
+              "parameters": [
+                {
+                  "name": "limit",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 200,
+                    "default": 1
+                  }
+                },
+                {
+                  "name": "cursor",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Slack users response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

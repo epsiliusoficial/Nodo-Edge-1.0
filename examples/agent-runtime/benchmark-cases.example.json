@@ -1,0 +1,12 @@
+[
+  {
+    "case_id": "health-ok",
+    "input": {"mode": "health"},
+    "expected": {"status": "ok"}
+  },
+  {
+    "case_id": "reading-range",
+    "input": {"mode": "reading"},
+    "expected": {"value": 42}
+  }
+]

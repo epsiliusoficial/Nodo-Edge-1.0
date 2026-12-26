@@ -1,0 +1,37 @@
+{
+  "devices": [
+    {
+      "id": "plc-linea-01",
+      "name": "PLC de demostración - Línea 1",
+      "host": "192.168.10.20",
+      "port": 502,
+      "unit_id": 1,
+      "timeout_seconds": 2.0,
+      "points": [
+        {
+          "key": "temperature",
+          "function": "input_registers",
+          "address": 0,
+          "datatype": "u16",
+          "scale": 0.1,
+          "offset": 0.0,
+          "unit": "°C"
+        },
+        {
+          "key": "pressure",
+          "function": "holding_registers",
+          "address": 1,
+          "datatype": "f32",
+          "word_order": "big",
+          "unit": "bar"
+        },
+        {
+          "key": "running_feedback",
+          "function": "discrete_inputs",
+          "address": 0,
+          "datatype": "bool"
+        }
+      ]
+    }
+  ]
+}

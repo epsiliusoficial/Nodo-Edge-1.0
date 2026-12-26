@@ -1,0 +1,6 @@
+# CI/release tooling only; not installed in NODO runtime images.
+pip-audit==2.10.1
+cyclonedx-bom==8.0.1
+ruff==0.17.6
+build==1.6.1
+bandit==1.9.4

@@ -1,0 +1,7 @@
+fastapi==0.165.0
+starlette==1.11.2
+uvicorn[standard]==0.54.0
+paho-mqtt==2.2.0
+cryptography==50.0.2
+tzdata==2026.6
+python-dateutil==2.9.0.post0
