@@ -6,7 +6,7 @@ Esta es la **edición gratis y local**. No tiene cuentas, pagos ni servidor prop
 
 ## Descargar
 
-En [Releases](../../releases/latest) están los dos ejecutables y sus sumas SHA-256:
+Desde la [página oficial](https://nodo-edge.pages.dev/) o en [Releases](../../releases/latest). Ahí están los dos ejecutables y sus sumas SHA-256:
 
 | Sistema | Archivo |
 |---|---|

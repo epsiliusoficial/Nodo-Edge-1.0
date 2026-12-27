@@ -6,7 +6,7 @@ NODO Edge is a local-first application with optional remote integrations. Do not
 
 Please do not publish exploit details, secrets, tokens, customer data, or proof-of-concept payloads in public issues.
 
-Send reports privately to **epsiliusoficial@gmail.com** with the subject `SECURITY NODO Edge`. Project web: https://nodoedge.netlify.app/
+Send reports privately to **epsiliusoficial@gmail.com** with the subject `SECURITY NODO Edge`. Project web: https://nodo-edge.pages.dev/
 
 Include the affected release/commit, environment, impact, safe reproduction steps, and whether the issue is exploitable without authentication. Redact tokens, cookies, API keys, personal data, and hostnames that reveal private infrastructure.
 

@@ -10,7 +10,7 @@
 ## Where to ask
 
 - Email: epsiliusoficial@gmail.com
-- Web: https://nodoedge.netlify.app/
+- Web: https://nodo-edge.pages.dev/
 
 No response-time commitment (SLA) is offered. For security-sensitive issues, follow `SECURITY.md` and never post exploit details or secrets publicly.
 
