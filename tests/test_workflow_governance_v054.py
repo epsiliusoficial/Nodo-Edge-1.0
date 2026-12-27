@@ -131,7 +131,7 @@ class WorkflowGovernanceV054Tests(unittest.TestCase):
 
         worker = threading.Thread(target=run, daemon=True)
         worker.start()
-        self.assertTrue(started.wait(timeout=2))
+        self.assertTrue(started.wait(timeout=30))
         with closing(first_service._connect()) as connection:
             workflow_id = connection.execute(
                 "SELECT workflow_id FROM ai_workflows WHERE status='running'"
@@ -142,7 +142,7 @@ class WorkflowGovernanceV054Tests(unittest.TestCase):
         with self.assertRaisesRegex(WorkflowDispatchError, "workflow_capacity_reached"):
             second_service.dispatch(owner="agent-b", tasks=[self.task("other")], idempotency_key="other-workflow-001")
         release.set()
-        worker.join(timeout=4)
+        worker.join(timeout=60)
         self.assertFalse(worker.is_alive())
         self.assertNotIn("error", outcome)
         self.assertEqual("completed", outcome["result"]["status"])

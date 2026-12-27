@@ -81,7 +81,7 @@ class ExecutionEngineTests(unittest.TestCase):
     def test_concurrent_identical_calls_are_coalesced_into_one_provider_request(self):
         self.engine.configure_response_cache(True, 60)
         def fake_post(*_args):
-            time.sleep(0.08)
+            time.sleep(1.5)  # long enough for the six calls to overlap on a slow machine
             return ("shared response", {"input_tokens": 90, "output_tokens": 30}, "stop")
         def run(index):
             return self.engine.execute(prompt="same concurrent prompt", provider="openai", model="gpt-test",

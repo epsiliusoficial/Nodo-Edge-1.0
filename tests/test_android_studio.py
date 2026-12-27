@@ -104,7 +104,7 @@ class AndroidAppStudioTests(unittest.TestCase):
         self.assertTrue(cache.is_dir())
 
     def test_environment_reports_missing_local_android_toolchain_without_installing(self):
-        with patch("nodo_edge.android_studio.shutil.which", return_value=None):
+        with patch("nodo_edge.android_studio.shutil.which", return_value=None), patch.object(AndroidAppStudio, "_sdk_root", return_value=None):
             report = self.studio.environment()
         self.assertFalse(report["build_ready"])
         self.assertFalse(report["device_tools_ready"])
