@@ -80,7 +80,7 @@ jobs:
           python -c "import json; n=len(json.load(open('tools.json',encoding='utf-8'))['tools']); print(n,'tools'); assert n > 400"
           curl -fs http://127.0.0.1:18765/static/app.js -o /dev/null
       - name: Checksum
-        run: cd dist && python -c "import hashlib,sys;f=sys.argv[1];print(hashlib.sha256(open(f,'rb').read()).hexdigest()+'  '+f)" "${{ matrix.file }}" | tee "${{ matrix.file }}.sha256"
+        run: cd dist && python -c "import hashlib,sys;f=sys.argv[1];open(f+'.sha256','wb').write((hashlib.sha256(open(f,'rb').read()).hexdigest()+'  '+f+chr(10)).encode())" "${{ matrix.file }}" && sha256sum -c "${{ matrix.file }}.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ matrix.file }}
